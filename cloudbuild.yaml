@@ -1,0 +1,21 @@
+# Build + deploy the API to Cloud Run.
+# Used by `scripts/deploy-gcp.sh api`, and by a Cloud Build trigger on push to main
+# (replaces Railway auto-deploy). Env vars/secrets are set once by `deploy-gcp.sh setup`;
+# each deploy here only swaps the image and inherits the rest.
+substitutions:
+  _REGION: us-central1
+  _SERVICE: interviewready-api
+  _IMAGE: ${_REGION}-docker.pkg.dev/${PROJECT_ID}/app/${_SERVICE}:${BUILD_ID}
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, $_IMAGE, -f, InterviewPlatform.API/Dockerfile, .]
+  - name: gcr.io/cloud-builders/docker
+    args: [push, $_IMAGE]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: [run, deploy, $_SERVICE, --image, $_IMAGE, --region, $_REGION]
+
+options:
+  dynamicSubstitutions: true
+  logging: CLOUD_LOGGING_ONLY

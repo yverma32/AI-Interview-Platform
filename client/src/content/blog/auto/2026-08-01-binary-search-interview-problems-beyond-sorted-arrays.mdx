@@ -50,7 +50,7 @@ The brute force checks every possible speed from 1 to max(piles). That's O(max\_
 
 LeetCode 1011. You have packages with weights. A ship with capacity `c` ships them in order. Find the minimum capacity to ship everything in `d` days.
 
-`feasible(c)` here is: "can we ship all packages in d days with capacity c?" Greedy simulation: load packages greedily, count days. If days <= d, feasible. Binary search between max(weights) and sum(weights).
+`feasible(c)` here is: "can we ship all packages in d days with capacity c?" Greedy simulation: load packages greedily, count days. If `days <= d`, feasible. Binary search between max(weights) and sum(weights).
 
 This problem appears in Amazon India interviews. Not as a direct LeetCode copy, but as a variant. The interviewer changes "packages" to "orders" or "API request batches." If you know the shape, you adapt in two minutes. If you don't, you spend 20 minutes reinventing the greedy simulation and never get to the binary search insight. The greedy simulation inside `feasible` is also a common source of bugs, so practice writing it carefully. A common mistake is failing to count the final partial batch as a separate day.
 
@@ -58,7 +58,7 @@ This problem appears in Amazon India interviews. Not as a direct LeetCode copy, 
 
 Many binary search interview problems that use this technique announce themselves with a specific phrase: "minimize the maximum" or "maximize the minimum." When you see either of those, your first instinct should be: binary search on the answer.
 
-"Minimize the maximum sum of subarrays split into k parts" (LeetCode 410). "Maximize the minimum distance between placed elements" (LeetCode 2064 and variants). Both follow the same skeleton. `feasible(mid)` checks whether you can achieve the target with a greedy pass. The greedy pass for LeetCode 410 counts how many splits are needed if no subarray exceeds `mid`. If splits <= k, feasible.
+"Minimize the maximum sum of subarrays split into k parts" (LeetCode 410). "Maximize the minimum distance between placed elements" (LeetCode 2064 and variants). Both follow the same skeleton. `feasible(mid)` checks whether you can achieve the target with a greedy pass. The greedy pass for LeetCode 410 counts how many splits are needed if no subarray exceeds `mid`. If `splits <= k`, feasible.
 
 When you spot this signal in an interview, name it out loud: "This looks like a minimize-the-maximum problem. I think binary search on the answer applies here." Even if you're not 100% certain yet, naming the technique correctly buys you credibility while you work out the details.
 
