@@ -1,0 +1,102 @@
+/* Weekly challenge leaderboard */
+.leaderboard-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-6) var(--space-8);
+}
+
+.leaderboard-container {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.leaderboard-back { align-self: flex-start; }
+
+.leaderboard-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--accent);
+}
+
+.leaderboard-header h1 { color: var(--text-primary); margin: 0; }
+.leaderboard-header p { color: var(--text-tertiary); font-size: var(--text-sm); margin: 0; }
+
+.leaderboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.leaderboard-tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.leaderboard-tab.selected {
+  border-color: var(--neon-cyan);
+  color: var(--text-primary);
+}
+
+.leaderboard-me {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+.leaderboard-me-actions { display: flex; gap: var(--space-2); }
+.leaderboard-me-actions a { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+
+.leaderboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.leaderboard-list li {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.leaderboard-list li.me { border-color: var(--neon-magenta); }
+.lb-rank { color: var(--text-tertiary); font-weight: var(--font-bold); }
+.lb-name { color: var(--text-primary); }
+.lb-score { color: var(--accent); font-weight: var(--font-bold); }
+
+.leaderboard-empty { color: var(--text-tertiary); text-align: center; padding: var(--space-6) 0; }
+
+.leaderboard-optout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 768px) {
+  .leaderboard-page { padding: var(--space-4); }
+}

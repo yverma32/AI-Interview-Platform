@@ -15,6 +15,7 @@ interface AuthContextType {
     password: string;
     experienceLevel?: string;
     preferredTechnologies?: string;
+    referralCode?: string;
   }) => Promise<{ success: boolean; message?: string }>;
   logout: () => Promise<void>;
 }
@@ -90,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     password: string;
     experienceLevel?: string;
     preferredTechnologies?: string;
+    referralCode?: string;
   }) => {
     try {
       const response = await authService.register(data);

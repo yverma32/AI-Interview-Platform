@@ -201,7 +201,17 @@ PAYMENT
 
 PRICING (public)
   GET  /pricing/packs         — also used as Railway health check endpoint
+
+SHARING / GROWTH
+  GET  /share/{token}             — public; OG-tagged scorecard page (prepfinity.co/s/:token is a Vercel rewrite to it)
+  GET  /share/challenge/{token}   — public; info for the /challenge/:token landing page
+  GET  /leaderboard?round=        — [Authorize]; weekly best score per user (Mon 00:00 IST)
+  PUT  /leaderboard/visibility    — [Authorize]; leaderboard opt-out
+  POST /tools/resume-roast        — public, CSRF-exempt; "tools" rate limit (3/hr/IP) + 300/day global cap
 ```
+
+Share/challenge/referral tokens are HMAC-signed ids (`Services/ShareTokens.cs`, keyed on the JWT secret,
+purpose "s" | "c" | "r"). The LinkedIn preview image is the Vercel edge function `client/api/og.ts`.
 
 ---
 

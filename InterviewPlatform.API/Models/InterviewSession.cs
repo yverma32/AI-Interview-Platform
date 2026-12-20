@@ -34,6 +34,8 @@ public class InterviewSession
     public string? PersonaName { get; set; }
     /// <summary>service | startup | faang — added in Phase 7.</summary>
     public string? CompanyTrack { get; set; }
+    /// <summary>Set when this session is a "challenge a friend" attempt: same questions as that session.</summary>
+    public int? ChallengeOfSessionId { get; set; }
     /// <summary>True if this session ran through the OpenAI Realtime WebSocket pipeline.</summary>
     public bool UsedRealtimeAPI { get; set; }
     /// <summary>strong_yes | yes | no | strong_no — set by the end_interview tool call.</summary>

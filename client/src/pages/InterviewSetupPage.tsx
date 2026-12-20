@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Building2, Rocket, Sparkles,
   Code2, Calculator, Layers, MessageSquare, FileText,
@@ -84,7 +84,11 @@ export default function InterviewSetupPage() {
   const [technology, setTechnology] = useState('');
   const [experienceLevel, setExperienceLevel] = useState('');
   const [totalQuestions, setTotalQuestions] = useState(10);
-  const [roundType, setRoundType] = useState<RoundType>('tech');
+  // ?round= comes from a shared scorecard's "try this round" link.
+  const [searchParams] = useSearchParams();
+  const [roundType, setRoundType] = useState<RoundType>(
+    () => ROUND_TYPES.find((r) => r.id === searchParams.get('round'))?.id ?? 'tech'
+  );
   const [companyTrack, setCompanyTrack] = useState<CompanyTrack | ''>('');
   const [resume, setResume] = useState<ResumeResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -176,6 +180,8 @@ export default function InterviewSetupPage() {
         totalQuestions,
         focusTopics: selectedWeakTopics.length > 0 ? selectedWeakTopics : undefined,
         interviewMode: 'basic',
+        roundType,
+        ...(companyTrack && { companyTrack }),
       });
       navigate(`/interview/basic/${session.sessionId}`, {
         state: { firstResponse: session },

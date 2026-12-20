@@ -71,6 +71,9 @@ namespace InterviewPlatform.API.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("ChallengeOfSessionId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("CompanyTrack")
                         .HasColumnType("text");
 
@@ -139,6 +142,8 @@ namespace InterviewPlatform.API.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ChallengeOfSessionId");
 
                     b.HasIndex("UserId");
 
@@ -292,14 +297,22 @@ namespace InterviewPlatform.API.Migrations
                     b.Property<string>("RazorpayCustomerId")
                         .HasColumnType("text");
 
+                    b.Property<int?>("ReferredByUserId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<bool>("ShowOnLeaderboard")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
                         .IsUnique();
+
+                    b.HasIndex("ReferredByUserId");
 
                     b.ToTable("Users");
                 });

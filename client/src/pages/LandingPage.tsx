@@ -326,6 +326,7 @@ export default function LandingPage() {
         </Link>
         <nav className="landing-nav-links">
           <Link to="/blog" className="nav-link">Blog</Link>
+          <Link to="/roast" className="nav-link">Resume Roast</Link>
           <Link to="/pricing" className="nav-link">Pricing</Link>
           <Link to="/login" className="nav-link">Sign In</Link>
           <Link to="/register" className="nav-cta">Get Started</Link>
@@ -1326,6 +1327,7 @@ export default function LandingPage() {
             <ul>
               <li><Link to="/register">Get started</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
+              <li><Link to="/roast">Free resume roast</Link></li>
               <li><Link to="/login">Sign in</Link></li>
             </ul>
           </nav>

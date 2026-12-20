@@ -350,6 +350,54 @@
   border-color: var(--border-strong);
 }
 
+/* Links styled as buttons (LinkedIn / WhatsApp share) */
+.result-actions .primary-btn,
+.result-actions .secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+/* Challenge a friend */
+.challenge-card {
+  padding: var(--space-5);
+  background: var(--surface-1);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.challenge-card h3 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.challenge-versus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.challenge-versus > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.challenge-name { color: var(--text-secondary); font-size: var(--text-sm); }
+.challenge-score { font-size: var(--text-3xl); font-weight: var(--font-bold); color: var(--text-primary); }
+.challenge-vs { color: var(--text-tertiary); text-transform: uppercase; font-size: var(--text-sm); }
+.challenge-verdict { text-align: center; margin-top: var(--space-3); color: var(--text-secondary); }
+
+.challenge-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.challenge-list li { display: flex; justify-content: space-between; color: var(--text-secondary); }
+
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .result-page { padding: var(--space-4); }

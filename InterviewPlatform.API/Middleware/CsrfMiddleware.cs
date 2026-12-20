@@ -34,6 +34,7 @@ public class CsrfMiddleware
         "/api/auth/register",
         "/api/auth/refresh",
         "/api/payment/webhook",
+        "/api/tools/resume-roast", // anonymous free tool — no session to protect; rate limited instead
     };
 
     public CsrfMiddleware(RequestDelegate next, IConfiguration config)

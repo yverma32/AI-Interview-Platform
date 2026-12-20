@@ -24,6 +24,15 @@ public class StartInterviewRequest
     /// <summary>"basic" (text Q&amp;A) or "premium" (Realtime voice). Defaults to basic.</summary>
     [RegularExpression("^(basic|premium)$", ErrorMessage = "InterviewMode must be 'basic' or 'premium'.")]
     public string InterviewMode { get; set; } = "basic";
+
+    /// <summary>dsa | system_design | hr | tech | resume — optional; drives leaderboards and share cards.</summary>
+    public string? RoundType { get; set; }
+    /// <summary>service | startup | faang — optional.</summary>
+    public string? CompanyTrack { get; set; }
+
+    /// <summary>Signed "challenge a friend" token: replays that session's questions; overrides the fields above.</summary>
+    [StringLength(40)]
+    public string? ChallengeToken { get; set; }
 }
 
 public class SubmitAnswerRequest
@@ -87,8 +96,14 @@ public class InterviewDetailResponse
     public List<string>? Improvements { get; set; }
     public DateTime StartedAt { get; set; }
     public DateTime? CompletedAt { get; set; }
+    public string? ShareToken { get; set; } // set once the session is completed + scored
+    public string? ChallengeToken { get; set; } // same condition; lets the owner challenge friends
+    public ChallengeScore? ChallengedBy { get; set; } // this session was an attempt at someone's challenge
+    public List<ChallengeScore> ChallengeAttempts { get; set; } = new(); // friends who took this session's challenge
     public List<MessageResponse> Messages { get; set; } = new();
 }
+
+public record ChallengeScore(string Name, double? Score);
 
 public class MessageResponse
 {

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Target, CheckCircle2, AlertTriangle, NotebookPen, BarChart3, RotateCcw } from 'lucide-react';
+import { Target, CheckCircle2, AlertTriangle, NotebookPen, BarChart3, RotateCcw, Share2, Link2, Swords, MessageCircle } from 'lucide-react';
 import { interviewService } from '../services/interviewService';
+import { linkedInShareUrl, whatsAppShareUrl } from '../services/shareService';
 import type { InterviewDetail } from '../types/interview';
 import './InterviewResult.css';
 
@@ -11,6 +12,7 @@ export default function InterviewResultPage() {
   const [detail, setDetail] = useState<InterviewDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [copied, setCopied] = useState<'share' | 'challenge' | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -85,6 +87,15 @@ export default function InterviewResultPage() {
     return '#ef4444';
   };
 
+  const shareUrl = detail.shareToken ? `${window.location.origin}/s/${detail.shareToken}` : null;
+  const challengeUrl = detail.challengeToken ? `${window.location.origin}/challenge/${detail.challengeToken}` : null;
+  const copyLink = async (which: 'share' | 'challenge', url: string) => {
+    await navigator.clipboard.writeText(url);
+    setCopied(which);
+  };
+  const myScore = detail.overallScore ?? 0;
+  const theirScore = detail.challengedBy?.score ?? 0;
+
   const duration = detail.completedAt
     ? Math.round(
         (new Date(detail.completedAt).getTime() - new Date(detail.startedAt).getTime()) / 60000
@@ -125,6 +136,38 @@ export default function InterviewResultPage() {
             />
           </div>
         </div>
+
+        {/* Head-to-head result when this session was a friend's challenge */}
+        {detail.challengedBy && (
+          <div className="challenge-card">
+            <h3><Swords size={18} aria-hidden /> Challenge result</h3>
+            <div className="challenge-versus">
+              <div><span className="challenge-name">You</span><span className="challenge-score">{myScore.toFixed(1)}</span></div>
+              <span className="challenge-vs">vs</span>
+              <div><span className="challenge-name">{detail.challengedBy.name}</span><span className="challenge-score">{theirScore.toFixed(1)}</span></div>
+            </div>
+            <p className="challenge-verdict">
+              {myScore > theirScore ? `You beat ${detail.challengedBy.name}! 🎉`
+                : myScore === theirScore ? "It's a tie."
+                : `${detail.challengedBy.name} wins this one — rematch?`}
+            </p>
+          </div>
+        )}
+
+        {/* Friends who took this session's challenge */}
+        {detail.challengeAttempts.length > 0 && (
+          <div className="challenge-card">
+            <h3><Swords size={18} aria-hidden /> Friends who took your challenge</h3>
+            <ul className="challenge-list">
+              {detail.challengeAttempts.map((a, i) => (
+                <li key={i}>
+                  <span>{a.name}</span>
+                  <span style={{ color: scoreColor(a.score) }}>{a.score?.toFixed(1) ?? '—'} / 10</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Strengths & Improvements */}
         <div className="insight-grid">
@@ -196,6 +239,31 @@ export default function InterviewResultPage() {
 
         {/* Actions */}
         <div className="result-actions">
+          {shareUrl && (
+            <>
+              <a className="primary-btn" href={linkedInShareUrl(shareUrl)} target="_blank" rel="noopener noreferrer">
+                <Share2 size={16} aria-hidden /> Share on LinkedIn
+              </a>
+              <button className="secondary-btn" onClick={() => copyLink('share', shareUrl)}>
+                <Link2 size={16} aria-hidden /> {copied === 'share' ? 'Link copied' : 'Copy share link'}
+              </button>
+            </>
+          )}
+          {challengeUrl && (
+            <>
+              <a
+                className="secondary-btn"
+                href={whatsAppShareUrl(`I scored ${myScore.toFixed(1)}/10 on this mock interview. Same questions — can you beat me? ${challengeUrl}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={16} aria-hidden /> Challenge a friend
+              </a>
+              <button className="secondary-btn" onClick={() => copyLink('challenge', challengeUrl)}>
+                <Swords size={16} aria-hidden /> {copied === 'challenge' ? 'Challenge link copied' : 'Copy challenge link'}
+              </button>
+            </>
+          )}
           <button className="primary-btn" onClick={() => navigate('/interview/setup')}>
             <RotateCcw size={16} aria-hidden /> Try Again
           </button>

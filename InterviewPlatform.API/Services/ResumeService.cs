@@ -30,7 +30,8 @@ public class ResumeService : IResumeService
         _logger = logger;
     }
 
-    public async Task<ResumeResponse> UploadAsync(int userId, IFormFile file)
+    /// <summary>Validates a PDF/DOCX upload and returns its text. Shared with the public resume roast.</summary>
+    public static string ReadFileText(IFormFile file)
     {
         if (file is null || file.Length == 0)
             throw new ArgumentException("No file uploaded.");
@@ -39,13 +40,19 @@ public class ResumeService : IResumeService
         if (!AllowedContentTypes.Contains(file.ContentType))
             throw new ArgumentException("Only PDF or DOCX files are accepted.");
 
-        await using var stream = file.OpenReadStream();
+        using var stream = file.OpenReadStream();
         var rawText = file.ContentType == "application/pdf"
             ? ExtractPdfText(stream)
             : ExtractDocxText(stream);
 
         if (string.IsNullOrWhiteSpace(rawText))
             throw new InvalidOperationException("Could not extract any text from the file.");
+        return rawText;
+    }
+
+    public async Task<ResumeResponse> UploadAsync(int userId, IFormFile file)
+    {
+        var rawText = ReadFileText(file);
 
         var parsedJson = await _ai.ParseResumeAsync(rawText);
 

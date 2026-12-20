@@ -26,6 +26,19 @@ public class User
     /// </summary>
     public bool IsFoundingMember { get; set; } = false;
 
+    /// <summary>Who invited this user (referral link). Both got +1 Premium credit at signup.</summary>
+    public int? ReferredByUserId { get; set; }
+
+    /// <summary>Weekly leaderboard opt-out. Shown as first name + last initial only.</summary>
+    public bool ShowOnLeaderboard { get; set; } = true;
+
+    /// <summary>"Priya S." — the only form of a user's name shown to other users.</summary>
+    public static string PublicName(string fullName)
+    {
+        var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch { 0 => "Anonymous", 1 => parts[0], _ => $"{parts[0]} {char.ToUpperInvariant(parts[^1][0])}." };
+    }
+
     // --- Account lockout ---
     public int FailedLoginAttempts { get; set; } = 0;
     public DateTime? LockoutEnd { get; set; }

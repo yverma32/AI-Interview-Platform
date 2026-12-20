@@ -26,6 +26,7 @@ public class AppDbContext : DbContext
             entity.Property(e => e.FullName).IsRequired().HasMaxLength(100);
             entity.Property(e => e.PasswordHash).IsRequired();
             entity.Ignore(e => e.IsLocked); // Computed property, not a column
+            entity.HasIndex(e => e.ReferredByUserId);
         });
 
         modelBuilder.Entity<RefreshToken>(entity =>
@@ -43,6 +44,7 @@ public class AppDbContext : DbContext
                   .WithMany()
                   .HasForeignKey(e => e.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(e => e.ChallengeOfSessionId);
         });
 
         modelBuilder.Entity<InterviewMessage>(entity =>

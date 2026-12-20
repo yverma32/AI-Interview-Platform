@@ -14,7 +14,8 @@ public interface IAIService
         int currentQuestion,
         List<ChatMessage> conversationHistory,
         List<string>? previousTopics = null,
-        List<string>? focusTopics = null);
+        List<string>? focusTopics = null,
+        string? scriptedQuestion = null);
 
     /// <summary>
     /// Generate interview questions for a given technology/topic (no answers).
@@ -30,4 +31,7 @@ public interface IAIService
     /// Parse a raw resume text blob into structured JSON. Returns the JSON string verbatim from GPT.
     /// </summary>
     Task<string> ParseResumeAsync(string rawText);
+
+    /// <summary>Public "resume roast": returns the model's JSON verbatim ({score, headline, roasts[], fixes[]}).</summary>
+    Task<string> RoastResumeAsync(string rawText);
 }

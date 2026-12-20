@@ -7,6 +7,7 @@ export interface User {
   preferredTechnologies?: string;
   basicCredits: number;
   premiumCredits: number;
+  referralCode?: string;
 }
 
 export interface AuthResponse {
@@ -28,4 +29,5 @@ export interface RegisterRequest {
   password: string;
   experienceLevel?: string;
   preferredTechnologies?: string;
+  referralCode?: string;
 }

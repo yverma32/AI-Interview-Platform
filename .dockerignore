@@ -14,6 +14,8 @@
 
 # Local secrets / dev-only config
 **/appsettings.Development.json
+# appsettings.json holds real keys locally; prod config comes from env vars / Secret Manager
+**/appsettings.json
 **/.env.local
 **/.env.development
 

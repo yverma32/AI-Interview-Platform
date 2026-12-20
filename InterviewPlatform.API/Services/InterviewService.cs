@@ -11,16 +11,58 @@ public class InterviewService : IInterviewService
     private readonly AppDbContext _db;
     private readonly IAIService _ai;
     private readonly ILogger<InterviewService> _logger;
+    private readonly IConfiguration _config;
 
-    public InterviewService(AppDbContext db, IAIService ai, ILogger<InterviewService> logger)
+    public InterviewService(AppDbContext db, IAIService ai, ILogger<InterviewService> logger, IConfiguration config)
     {
+        _config = config;
         _db = db;
         _ai = ai;
         _logger = logger;
     }
 
+    private string Secret => _config["Jwt:Secret"] ?? throw new InvalidOperationException("JWT Secret not configured");
+
+    /// <summary>The source session's questions in order: first interviewer message per question number.</summary>
+    private async Task<List<(string Content, string? Topic)>> GetChallengeScriptAsync(int sourceSessionId) =>
+        (await _db.InterviewMessages
+            .Where(m => m.SessionId == sourceSessionId && m.Role == "interviewer" && m.QuestionNumber != null)
+            .OrderBy(m => m.QuestionNumber).ThenBy(m => m.CreatedAt)
+            .Select(m => new { m.QuestionNumber, m.Content, m.QuestionTopic })
+            .ToListAsync())
+        .DistinctBy(m => m.QuestionNumber)
+        .Select(m => (m.Content, m.QuestionTopic))
+        .ToList();
+
     public async Task<InterviewStartResponse> StartInterviewAsync(int userId, StartInterviewRequest request)
     {
+        // Challenge a friend: validate before charging, then replay the source session's questions.
+        int? challengeOf = null;
+        List<(string Content, string? Topic)>? script = null;
+        if (!string.IsNullOrEmpty(request.ChallengeToken))
+        {
+            if (!ShareTokens.TryVerify(request.ChallengeToken, "c", Secret, out var sourceId))
+                throw new InvalidOperationException("This challenge link is invalid.");
+            var source = await _db.InterviewSessions.AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == sourceId && s.Status == "Completed");
+            if (source == null)
+                throw new InvalidOperationException("This challenge is no longer available.");
+            if (source.UserId == userId)
+                throw new InvalidOperationException("You can't take your own challenge — send the link to a friend.");
+            script = await GetChallengeScriptAsync(source.Id);
+            if (script.Count == 0)
+                throw new InvalidOperationException("This challenge is no longer available.");
+
+            challengeOf = source.Id;
+            request.Technology = source.Technology;
+            request.ExperienceLevel = source.ExperienceLevel;
+            request.TotalQuestions = script.Count;
+            request.RoundType = source.RoundType;
+            request.CompanyTrack = source.CompanyTrack;
+            request.FocusTopics = null;
+            request.InterviewMode = "basic"; // challenges are text-only so the questions are exactly replayable
+        }
+
         // Credit gate: verify and atomically deduct the right credit type for the chosen mode.
         var creditCheck = await CheckCreditsAsync(userId, request.InterviewMode);
         if (!creditCheck.HasCredits)
@@ -54,21 +96,27 @@ public class InterviewService : IInterviewService
             CreditsConsumed = 1,
             FocusTopics = request.FocusTopics != null && request.FocusTopics.Count > 0
                 ? JsonSerializer.Serialize(request.FocusTopics) : null,
+            RoundType = request.RoundType,
+            CompanyTrack = request.CompanyTrack,
+            ChallengeOfSessionId = challengeOf,
             StartedAt = DateTime.UtcNow
         };
 
         _db.InterviewSessions.Add(session);
         await _db.SaveChangesAsync();
 
-        // Ask AI for the first question (empty conversation history, with past topic history for variety)
-        var aiResponse = await _ai.GetInterviewResponseAsync(
-            session.Technology,
-            session.ExperienceLevel,
-            session.TotalQuestions,
-            1,
-            new List<ChatMessage>(),
-            previousTopics.Count > 0 ? previousTopics : null,
-            request.FocusTopics);
+        // First question: replayed verbatim for a challenge (no AI call), otherwise asked by the AI
+        // (empty conversation history, with past topic history for variety).
+        var aiResponse = script != null
+            ? new AIInterviewResponse { Message = script[0].Content, Topic = script[0].Topic, QuestionNumber = 1 }
+            : await _ai.GetInterviewResponseAsync(
+                session.Technology,
+                session.ExperienceLevel,
+                session.TotalQuestions,
+                1,
+                new List<ChatMessage>(),
+                previousTopics.Count > 0 ? previousTopics : null,
+                request.FocusTopics);
 
         // Store the interviewer's opening message
         var interviewerMessage = new InterviewMessage
@@ -132,13 +180,21 @@ public class InterviewService : IInterviewService
         var focusTopics = !string.IsNullOrWhiteSpace(session.FocusTopics)
             ? JsonSerializer.Deserialize<List<string>>(session.FocusTopics) : null;
 
+        string? scriptedQuestion = null;
+        if (session.ChallengeOfSessionId is { } sourceId && !isLastAnswer)
+        {
+            var script = await GetChallengeScriptAsync(sourceId);
+            if (nextQuestion <= script.Count) scriptedQuestion = script[nextQuestion - 1].Content;
+        }
+
         var aiResponse = await _ai.GetInterviewResponseAsync(
             session.Technology,
             session.ExperienceLevel,
             session.TotalQuestions,
             isLastAnswer ? session.TotalQuestions : nextQuestion,
             conversationHistory,
-            focusTopics: focusTopics);
+            focusTopics: focusTopics,
+            scriptedQuestion: scriptedQuestion);
 
         // 5. Store the AI's response as an interviewer message
         var interviewerMessage = new InterviewMessage
@@ -221,6 +277,27 @@ public class InterviewService : IInterviewService
 
         if (session == null) return null;
 
+        var shareable = session.Status == "Completed" && session.OverallScore != null;
+
+        ChallengeScore? challengedBy = null;
+        if (session.ChallengeOfSessionId is { } sourceId)
+        {
+            var source = await _db.InterviewSessions
+                .Where(s => s.Id == sourceId)
+                .Select(s => new { s.User.FullName, s.OverallScore })
+                .FirstOrDefaultAsync();
+            if (source != null) challengedBy = new ChallengeScore(User.PublicName(source.FullName), source.OverallScore);
+        }
+
+        var attempts = (await _db.InterviewSessions
+                .Where(s => s.ChallengeOfSessionId == session.Id && s.Status == "Completed")
+                .OrderByDescending(s => s.OverallScore)
+                .Select(s => new { s.User.FullName, s.OverallScore })
+                .Take(20)
+                .ToListAsync())
+            .Select(s => new ChallengeScore(User.PublicName(s.FullName), s.OverallScore))
+            .ToList();
+
         return new InterviewDetailResponse
         {
             Id = session.Id,
@@ -236,6 +313,11 @@ public class InterviewService : IInterviewService
                 ? JsonSerializer.Deserialize<List<string>>(session.Improvements) : null,
             StartedAt = session.StartedAt,
             CompletedAt = session.CompletedAt,
+            ShareToken = shareable ? ShareTokens.Sign(session.Id, "s", Secret) : null,
+            ChallengeToken = shareable && session.InterviewMode is "basic" or "premium"
+                ? ShareTokens.Sign(session.Id, "c", Secret) : null,
+            ChallengedBy = challengedBy,
+            ChallengeAttempts = attempts,
             Messages = session.Messages.Select(m => new MessageResponse
             {
                 Role = m.Role,

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Target, AlertTriangle, Eye, EyeOff, Check, FileText, SkipForward, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import SeoHead from '../components/SeoHead';
@@ -8,6 +8,7 @@ import './Auth.css';
 import './InterviewSetup.css';
 
 const EXPERIENCE_LEVELS = ['Junior (0-2 yrs)', 'Mid (2-5 yrs)', 'Senior (5+ yrs)', 'Lead / Architect'];
+const ROUND_TYPES = ['dsa', 'system_design', 'hr', 'tech', 'resume'];
 const TECHNOLOGIES = ['.NET', 'React', 'Java', 'Angular', 'Python', 'Node.js', 'SQL', 'AWS', 'Azure', 'Docker'];
 
 interface FieldErrors {
@@ -52,6 +53,16 @@ export default function RegisterPage() {
   const [step, setStep] = useState<'form' | 'resume'>('form');
 
   const { register, isAuthenticated, isLoading: authLoading } = useAuth();
+  const [searchParams] = useSearchParams();
+  const referralCode = searchParams.get('ref') || undefined;
+  // Where to go after signup: a friend's challenge, the round from a shared scorecard, or the dashboard.
+  const challenge = searchParams.get('challenge');
+  const round = searchParams.get('round');
+  const nextPath = challenge
+    ? `/challenge/${encodeURIComponent(challenge)}`
+    : round && ROUND_TYPES.includes(round)
+      ? `/interview/setup?round=${round}`
+      : '/dashboard';
   const navigate = useNavigate();
 
   // If a returning user (with a valid session cookie) lands on /register, bounce them to
@@ -157,6 +168,7 @@ export default function RegisterPage() {
         preferredTechnologies: form.preferredTechnologies.length
           ? form.preferredTechnologies.join(',')
           : undefined,
+        referralCode,
       });
 
       if (result.success) {
@@ -191,14 +203,14 @@ export default function RegisterPage() {
             <button
               type="button"
               className="auth-btn auth-btn-ghost"
-              onClick={() => navigate('/dashboard', { replace: true })}
+              onClick={() => navigate(nextPath, { replace: true })}
             >
               <SkipForward size={16} aria-hidden /> Skip for now
             </button>
             <button
               type="button"
               className="auth-btn"
-              onClick={() => navigate('/dashboard', { replace: true })}
+              onClick={() => navigate(nextPath, { replace: true })}
             >
               Continue to Dashboard
             </button>

@@ -1,6 +1,7 @@
 using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -185,6 +186,9 @@ builder.Services.AddRateLimiter(options =>
     // Realtime session creation — tight cap to prevent ephemeral-key farming.
     options.AddPolicy("realtime", context => BuildPartition(context, "realtime", 5, TimeSpan.FromHours(1), 0));
 
+    // Free no-signup tools (resume roast) — anonymous OpenAI spend, so tight per IP (plus a global daily cap in ToolsController).
+    options.AddPolicy("tools", context => BuildPartition(context, "tools", 3, TimeSpan.FromHours(1), 0));
+
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.OnRejected = async (context, cancellationToken) =>
     {
@@ -230,15 +234,19 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
-
-    // Credit-system backfill: grant 2 basic + 1 premium to any user still on the legacy 0/0 state.
-    // Safe to re-run — the WHERE clause guarantees idempotency.
-    db.Database.ExecuteSqlRaw(
-        "UPDATE \"Users\" SET \"BasicCreditsBalance\" = 2, \"PremiumCreditsBalance\" = 1 " +
-        "WHERE \"BasicCreditsBalance\" = 0 AND \"PremiumCreditsBalance\" = 0");
+    // (Removed the legacy 0/0 → 2/1 credit backfill: it re-ran on every cold start and refilled anyone
+    // who had spent all their credits. New users get 2/1 from the User entity defaults.)
 }
 
 // ---------- Middleware Pipeline (order matters!) ----------
+
+// 0. Real client IP from Cloud Run's front end. Without this RemoteIpAddress is Google's proxy, so every
+//    "per-IP" rate limit was shared by all users. ForwardLimit=1 reads only the right-most X-Forwarded-For
+//    entry — the one Google appends — so a client can't spoof its IP by sending its own header.
+var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor, ForwardLimit = 1 };
+forwarded.KnownIPNetworks.Clear();
+forwarded.KnownProxies.Clear();
+app.UseForwardedHeaders(forwarded);
 
 // 1. Global exception handler (outermost)
 app.UseMiddleware<GlobalExceptionMiddleware>();

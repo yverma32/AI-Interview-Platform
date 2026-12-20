@@ -21,6 +21,9 @@ public class RegisterRequest
 
     public string? ExperienceLevel { get; set; }
     public string? PreferredTechnologies { get; set; }
+
+    [StringLength(40)]
+    public string? ReferralCode { get; set; }
 }
 
 public class LoginRequest
@@ -58,4 +61,5 @@ public class UserProfile
     public string? PreferredTechnologies { get; set; }
     public int BasicCredits { get; set; }
     public int PremiumCredits { get; set; }
+    public string ReferralCode { get; set; } = string.Empty;
 }

@@ -22,6 +22,7 @@ const today = new Date().toISOString().slice(0, 10);
 const staticRoutes = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/pricing', changefreq: 'weekly', priority: '0.9' },
+  { path: '/roast', changefreq: 'monthly', priority: '0.9' },
   { path: '/contact', changefreq: 'yearly', priority: '0.4' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8' },
 ];

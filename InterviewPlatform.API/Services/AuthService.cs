@@ -17,6 +17,8 @@ public class AuthService : IAuthService
     private readonly ILogger<AuthService> _logger;
 
     private const int MaxFailedAttempts = 5;
+    // ponytail: flat cap stops one account farming Premium credits via throwaway signups; add email verification if abuse shows up
+    private const int MaxRewardedReferrals = 10;
     private static readonly TimeSpan LockoutDuration = TimeSpan.FromMinutes(15);
 
     public AuthService(AppDbContext db, IConfiguration config, ILogger<AuthService> logger)
@@ -44,6 +46,15 @@ public class AuthService : IAuthService
             PreferredTechnologies = request.PreferredTechnologies,
             CreatedAt = DateTime.UtcNow
         };
+
+        if (ShareTokens.TryVerify(request.ReferralCode, "r", JwtSecret, out var referrerId)
+            && await _db.Users.CountAsync(u => u.ReferredByUserId == referrerId) < MaxRewardedReferrals
+            && await _db.Users.FindAsync(referrerId) is { } referrer)
+        {
+            user.ReferredByUserId = referrer.Id;
+            user.PremiumCreditsBalance += 1;
+            referrer.PremiumCreditsBalance += 1;
+        }
 
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
@@ -167,7 +178,9 @@ public class AuthService : IAuthService
 
     // ---------- Private helpers ----------
 
-    private static UserProfile MapToProfile(User user) => new()
+    private string JwtSecret => _config["Jwt:Secret"] ?? throw new InvalidOperationException("JWT Secret not configured");
+
+    private UserProfile MapToProfile(User user) => new()
     {
         Id = user.Id,
         FullName = user.FullName,
@@ -176,7 +189,8 @@ public class AuthService : IAuthService
         ExperienceLevel = user.ExperienceLevel,
         PreferredTechnologies = user.PreferredTechnologies,
         BasicCredits = user.BasicCreditsBalance,
-        PremiumCredits = user.PremiumCreditsBalance
+        PremiumCredits = user.PremiumCreditsBalance,
+        ReferralCode = ShareTokens.Sign(user.Id, "r", JwtSecret)
     };
 
     private string GenerateJwtToken(User user)

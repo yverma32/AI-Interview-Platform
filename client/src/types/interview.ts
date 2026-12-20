@@ -48,6 +48,10 @@ export interface InterviewDetail {
   improvements?: string[];
   startedAt: string;
   completedAt?: string;
+  shareToken?: string;
+  challengeToken?: string;
+  challengedBy?: ChallengeScore;
+  challengeAttempts: ChallengeScore[];
   messages: MessageResponse[];
 }
 
@@ -67,6 +71,15 @@ export interface StartInterviewRequest {
   totalQuestions: number;
   focusTopics?: string[];
   interviewMode: InterviewMode;
+  roundType?: string;
+  companyTrack?: string;
+  /** Replays a friend's session questions; the server overrides the other fields. */
+  challengeToken?: string;
+}
+
+export interface ChallengeScore {
+  name: string;
+  score?: number;
 }
 
 export interface SubmitAnswerRequest {

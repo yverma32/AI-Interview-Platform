@@ -5,6 +5,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/s/:token",
+      "destination": "https://interviewready-api-1040820517141.us-central1.run.app/api/share/:token"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Target, Bot, BookOpen, BarChart3, Gem, Hand, Receipt } from 'lucide-react';
+import { Target, Bot, BookOpen, BarChart3, Gem, Hand, Receipt, Gift, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCredits } from '../hooks/useCredits';
 import CreditBalanceBadge from '../components/CreditBalanceBadge';
@@ -18,6 +19,12 @@ export default function DashboardPage() {
   const handleLogout = async () => {
     await logout();
     navigate('/');
+  };
+
+  const [inviteCopied, setInviteCopied] = useState(false);
+  const copyInvite = async () => {
+    await navigator.clipboard.writeText(`${window.location.origin}/register?ref=${user?.referralCode}`);
+    setInviteCopied(true);
   };
 
   const technologies = user?.preferredTechnologies?.split(',').filter(Boolean) || [];
@@ -77,12 +84,32 @@ export default function DashboardPage() {
         </section>
 
         <section className="action-cards">
+          {user?.referralCode && (
+            <div className="action-card">
+              <div className="action-icon"><Gift size={24} aria-hidden /></div>
+              <h3>Invite a Friend</h3>
+              <p>When a friend signs up with your link, you both get 1 free Premium (voice) interview.</p>
+              <button className="btn-primary" onClick={copyInvite}>
+                {inviteCopied ? 'Link copied' : 'Copy Invite Link'}
+              </button>
+            </div>
+          )}
+
           <div className="action-card">
             <div className="action-icon"><Bot size={24} aria-hidden /></div>
             <h3>AI Interview</h3>
             <p>Start a simulated interview with our AI interviewer. Get real-time feedback and scoring.</p>
             <button className="btn-primary" onClick={() => navigate('/interview/setup')}>
               Start Interview
+            </button>
+          </div>
+
+          <div className="action-card">
+            <div className="action-icon"><Trophy size={24} aria-hidden /></div>
+            <h3>Weekly Challenge</h3>
+            <p>System Design Sunday and more — see where your best score this week ranks.</p>
+            <button className="btn-primary" onClick={() => navigate('/leaderboard')}>
+              View Leaderboard
             </button>
           </div>
 
