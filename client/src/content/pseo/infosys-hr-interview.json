@@ -1,0 +1,69 @@
+{
+  "slug": "infosys-hr-interview",
+  "company": "Infosys",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Infosys HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Infosys HR interview questions for freshers — why Infosys, what you know about the company, training, relocation and pressure — with sample answers.",
+  "intro": "The Infosys HR round confirms that you communicate well, understand what the company does, and will commit to its training and placement process. Most questions are predictable, so preparation shows.",
+  "process": [
+    "HR questions are often asked in the same sitting as the technical interview, or as a short separate round.",
+    "It typically lasts 10–15 minutes.",
+    "Expect questions about yourself, Infosys, relocation and training, and a behavioural question or two.",
+    "The interviewer may verify academic details, gaps and backlogs.",
+    "New joiners usually go through a training programme, often at the Mysuru campus, before being assigned to projects."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about Infosys?",
+      "topic": "Company Knowledge",
+      "answer": "Show that you know the basics and something about what the company does today.\n\n\"Infosys was founded in 1981 by N. R. Narayana Murthy and six co-founders and is headquartered in Bengaluru. It is one of India's largest IT services companies, working with clients worldwide on consulting, software development, cloud and digital transformation. I also know about its Mysuru campus, which is one of the largest corporate training centres, and that's a big part of why I'm interested. I want my first role to come with strong structured training.\"\n\nAvoid reciting revenue figures unless you are sure of them; a wrong number hurts more than leaving it out."
+    },
+    {
+      "question": "Why do you want to join Infosys?",
+      "topic": "Motivation",
+      "answer": "Link what Infosys offers to your own goals.\n\n\"I'm looking for a company where I can build strong fundamentals and then work on real client systems. Infosys's training programme is known for exactly that, and the range of clients means I can learn different domains without changing companies. I'm also interested in cloud and data, and Infosys has a lot of work in those areas. Finally, I've spoken to seniors from my college who joined Infosys, and they talked about how much they learned in their first two years.\"\n\nMentioning a conversation with someone who works there makes the answer personal and believable."
+    },
+    {
+      "question": "Are you comfortable training in Mysuru and then relocating to any location?",
+      "topic": "Flexibility",
+      "answer": "Infosys commonly trains new joiners centrally and then assigns locations based on project needs, so the expected answer is yes.\n\n\"Yes. I'm actually looking forward to the training at Mysuru, because spending a few months focused only on learning with other new joiners is a great start. After that I'm open to any location. I'd prefer Bengaluru or Pune if there is a choice, but it won't affect my decision.\"\n\nIf you have a genuine constraint, mention it honestly. Declining a posting after training is worse for both sides."
+    },
+    {
+      "question": "Tell me about a time you failed.",
+      "topic": "Behavioural",
+      "answer": "Pick a real but recoverable failure and focus on what changed afterwards.\n\n\"In my third year I entered a hackathon with two friends and we didn't finish. We spent the first twelve hours building an impressive login and UI, and ran out of time for the core feature, a route-planning algorithm. We demoed screens with nothing behind them.\n\nI learned to build the hardest, most important part first. In our final-year project I insisted we get the core recommendation logic working in the first two weeks, before any styling, and we finished with time to spare.\"\n\nThe interviewer wants self-awareness and a concrete change in behaviour, not a story where it wasn't really your fault."
+    },
+    {
+      "question": "How do you handle pressure and tight deadlines?",
+      "topic": "Behavioural",
+      "answer": "Give your method, then a short example.\n\n\"I break the work into small pieces, do the most important part first, and tell people early if something is at risk. During exams last semester I also had a project submission due the same week. I listed every task, estimated each one, and saw that the documentation could be done in parallel by a teammate while I finished the code. We submitted a day early and I still prepared properly for my exams.\"\n\nAvoid saying you \"work well under pressure\" without evidence. Every candidate says that."
+    },
+    {
+      "question": "Why should we hire you?",
+      "topic": "Self-pitch",
+      "answer": "Summarise three things: skills, evidence of learning, and attitude.\n\n\"I have solid fundamentals in Java and SQL, which I've used in a real project with a working backend and database. I learn new tools quickly: I picked up Spring Boot on my own in a month for that project. And I'm committed to starting my career here, including the training and relocation, so you'd get someone who will stay and grow, not someone treating this as a stopgap.\"\n\nKeep it under a minute and avoid comparing yourself to other candidates."
+    },
+    {
+      "question": "What if you are assigned to a technology you haven't worked with?",
+      "topic": "Flexibility",
+      "answer": "Infosys assigns projects based on business needs, so the interviewer wants to hear that you're adaptable.\n\n\"I'd treat it as a chance to learn something new. In college I learned Python just for a data analysis course project, even though my main language was Java, and I was comfortable in about three weeks. Programming fundamentals carry over, so I'd focus on learning the new stack's conventions quickly and ask experienced teammates for guidance.\"\n\nA specific example of learning something new on your own makes the answer credible."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Ask one or two thoughtful questions about the role.\n\n\"How are new joiners assigned to projects after training, and can performance in training influence that?\"\n\"What skills do you see freshers most often needing to build in their first year?\"\n\nThese show you're already thinking about doing well. Save questions about salary, leave or bonds for after you have an offer, unless the interviewer raises them."
+    }
+  ],
+  "tips": [
+    "Learn the basics about Infosys: founding, headquarters, what it does and its training model. 'What do you know about us?' is near-certain.",
+    "Prepare STAR stories for failure, teamwork, pressure and conflict.",
+    "Be consistent with what you said in the technical round and on your resume.",
+    "Say yes to relocation and training only if you mean it.",
+    "Keep answers under a minute unless asked for more detail.",
+    "Practise speaking aloud; clear, calm communication is the main thing being assessed."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

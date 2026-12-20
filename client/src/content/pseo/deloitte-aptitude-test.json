@@ -1,0 +1,69 @@
+{
+  "slug": "deloitte-aptitude-test",
+  "company": "Deloitte",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Deloitte Aptitude Test Questions & Answers (2026)",
+  "description": "Deloitte aptitude test questions — percentages, profit and loss, time and work, ratios, probability, logical reasoning and verbal ability — with worked solutions.",
+  "intro": "Deloitte's campus hiring for technology roles typically begins with an online assessment covering quantitative aptitude, logical reasoning and verbal ability, often with a technical or coding section too. The questions are moderate, but speed and accuracy decide who's shortlisted.",
+  "process": [
+    "The online assessment typically includes quantitative, logical and verbal sections.",
+    "Technical MCQs or a coding section may be included, depending on the role and drive.",
+    "Sections are timed, so pace matters as much as accuracy.",
+    "Shortlisted candidates may have a group discussion, then technical and HR interviews.",
+    "The exact pattern varies between hiring drives, so check the latest instructions."
+  ],
+  "questions": [
+    {
+      "question": "A shopkeeper marks an item 40% above cost price and offers a 20% discount. What is the profit percentage?",
+      "topic": "Profit and Loss",
+      "answer": "Let the cost price be 100. The marked price is 140. A 20% discount gives a selling price of 140 × 0.8 = 112.\n\nProfit = 112 − 100 = 12, so the profit is 12%.\n\nShortcut: for a markup of a% and a discount of d%, the net change is a − d − (a × d / 100) = 40 − 20 − 8 = 12%.\n\nAssuming a cost price of 100 makes percentage questions fast and reduces errors."
+    },
+    {
+      "question": "A can finish a job in 12 days and B in 18 days. They work together for 4 days, then A leaves. How long does B take to finish the rest?",
+      "topic": "Time and Work",
+      "answer": "Use the total work as the LCM of 12 and 18, which is 36 units. A does 3 units per day; B does 2 units per day.\n\nTogether for 4 days: (3 + 2) × 4 = 20 units. Remaining: 36 − 20 = 16 units.\n\nB alone: 16 / 2 = 8 days.\n\nThe LCM method avoids fractions. Variations add a third worker, pipes filling and emptying tanks, or workers joining partway through, but the units approach handles them all."
+    },
+    {
+      "question": "The ratio of boys to girls in a class is 3 : 5. If 6 more boys join, the ratio becomes 1 : 1. How many students were there originally?",
+      "topic": "Ratio and Proportion",
+      "answer": "Let boys = 3x and girls = 5x. After 6 boys join: (3x + 6) / 5x = 1, so 3x + 6 = 5x, giving x = 3.\n\nBoys = 9, girls = 15, total = 24 students.\n\nCheck: after 6 boys join, there are 15 boys and 15 girls, a 1 : 1 ratio.\n\nSetting quantities as multiples of a variable, then forming one equation, solves most ratio problems quickly."
+    },
+    {
+      "question": "Two dice are rolled. What is the probability that the sum is 8?",
+      "topic": "Probability",
+      "answer": "There are 6 × 6 = 36 equally likely outcomes.\n\nPairs that sum to 8: (2,6), (3,5), (4,4), (5,3) and (6,2), which is 5 outcomes.\n\nProbability = 5/36.\n\nUseful facts: the most likely sum is 7, with 6 outcomes, so probability 1/6. The probability of a sum of at least 10 is 6/36 = 1/6: three ways to make 10, two to make 11 and one to make 12.\n\nList outcomes systematically to avoid missing any."
+    },
+    {
+      "question": "A sum of money doubles in 8 years at simple interest. In how many years will it become four times itself?",
+      "topic": "Simple Interest",
+      "answer": "Doubling means the interest earned equals the principal in 8 years, so the rate is 100% / 8 = 12.5% per year.\n\nTo become four times, the interest must equal three times the principal: 300% / 12.5% = 24 years.\n\nShortcut: with simple interest, the growth is linear. Doubling adds 1× in 8 years, so adding 3× takes 24 years.\n\nWith compound interest the answer differs: if money doubles in 8 years, it quadruples in 16, because each 8-year period doubles the amount again."
+    },
+    {
+      "question": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+      "topic": "Number Series",
+      "answer": "Each term is double the previous term plus 1: 3 × 2 + 1 = 7, 7 × 2 + 1 = 15, and so on.\n\nNext: 63 × 2 + 1 = 127.\n\nAlternatively, each term is 2ⁿ − 1: 3 = 2² − 1, 7 = 2³ − 1, …, 63 = 2⁶ − 1, so the next is 2⁷ − 1 = 127.\n\nFor series questions, check differences first (here 4, 8, 16, 32, doubling each time), then ratios, squares, cubes and alternating patterns."
+    },
+    {
+      "question": "Statements: All managers are graduates. Some graduates are engineers. Conclusions: I. Some managers are engineers. II. Some engineers are graduates. Which follows?",
+      "topic": "Logical Reasoning / Syllogisms",
+      "answer": "Draw Venn diagrams. Managers lie entirely inside graduates. Engineers overlap with graduates, but the overlap may not include any managers.\n\nConclusion I doesn't necessarily follow, because the engineers among the graduates could all be outside the managers circle.\n\nConclusion II follows: \"Some graduates are engineers\" can be reversed to \"Some engineers are graduates\".\n\nAnswer: only conclusion II follows.\n\nIn syllogisms, look for a diagram where the conclusion is false. If one exists, the conclusion doesn't definitely follow."
+    },
+    {
+      "question": "Choose the correctly spelt word: (a) Accomodate (b) Acommodate (c) Accommodate (d) Acomodate.",
+      "topic": "Verbal Ability",
+      "answer": "The correct spelling is (c) Accommodate, with a double 'c' and a double 'm'.\n\nOther commonly misspelt words in such tests: occurrence, separate, necessary, definitely, embarrass, millennium and conscientious.\n\nVerbal sections also include reading comprehension, sentence correction, fill in the blanks, synonyms and antonyms, and para-jumbles.\n\nFor reading comprehension, read the questions first, then scan the passage for the relevant parts. For sentence correction, check subject-verb agreement, tense consistency and prepositions."
+    }
+  ],
+  "tips": [
+    "Practise quant shortcuts for percentages, ratios and time and work.",
+    "Use assumed values such as 100 for percentage problems.",
+    "Draw Venn diagrams for syllogisms.",
+    "Read regularly to improve verbal speed and vocabulary.",
+    "Take timed mock tests to build pace.",
+    "Skip difficult questions and return to them if time allows."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

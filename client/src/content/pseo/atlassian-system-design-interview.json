@@ -1,0 +1,69 @@
+{
+  "slug": "atlassian-system-design-interview",
+  "company": "Atlassian",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Atlassian System Design Interview Questions (2026)",
+  "description": "Atlassian system design questions — issue trackers, collaborative editing, multi-tenancy, permissions, webhooks and search — with model answers.",
+  "intro": "Atlassian builds collaboration software used by teams of every size, so its system design questions centre on issue tracking, documents, permissions and integrations. Expect to discuss multi-tenancy, consistency and extensibility.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often relate to collaboration tools, such as issue trackers or wikis.",
+    "Interviewers expect requirements, high-level design and deep dives.",
+    "Multi-tenancy, permissions and reliability come up often."
+  ],
+  "questions": [
+    {
+      "question": "Design an issue tracker where teams create, assign and move issues through workflows.",
+      "topic": "System Design",
+      "answer": "Core entities: tenants (organisations), projects, issues, workflows (states and allowed transitions), users and comments.\n\nStorage: a relational database suits issues, with tenant ID on every row and indexes on (tenant, project, status) and (tenant, assignee). Issue history is an append-only change log, used for the activity view and audits.\n\nWorkflows: store configurable state machines per project; the transition service validates moves and runs automation rules.\n\nSearch and boards: index issues into a search engine for flexible queries, updated asynchronously from change events.\n\nNotifications: changes publish events; a notification service fans out to watchers via email or in-app.\n\nScale: shard by tenant, and isolate very large tenants so they don't affect others."
+    },
+    {
+      "question": "Design real-time collaborative editing for documents.",
+      "topic": "System Design",
+      "answer": "Several users edit the same document at once and must see each other's changes quickly, with everyone ending on the same content.\n\nConflict resolution: operational transformation (OT) transforms concurrent operations against each other, usually with a central server ordering operations. CRDTs give each character a unique position ID so edits merge without central ordering. Both are proven; OT with a central server is simpler to reason about.\n\nArchitecture: clients connect over WebSockets to a collaboration service that owns each active document session, routed so all editors of a document reach the same server. The server orders operations, broadcasts them and periodically snapshots the document to storage.\n\nAlso handle presence (cursors), offline edits replayed on reconnect, and version history built from snapshots."
+    },
+    {
+      "question": "How would you design a multi-tenant SaaS platform?",
+      "topic": "Architecture",
+      "answer": "Isolation options: a database per tenant gives strong isolation but is costly at many tenants; a shared database with a tenant ID column is efficient but needs strict filtering; a hybrid places small tenants together and big tenants on dedicated shards.\n\nEnforce tenant isolation centrally: derive tenant ID from the authenticated request and apply it in the data access layer automatically, or use database row-level security, so no query forgets the filter.\n\nNoisy neighbours: rate-limit per tenant and move heavy tenants to their own resources.\n\nOperations: migrations must run across all tenant databases or shards safely; backups and restores per tenant are often requested.\n\nCompliance: data residency means storing some tenants' data in specific regions."
+    },
+    {
+      "question": "Design a permissions system for spaces, pages and projects.",
+      "topic": "System Design / Security",
+      "answer": "Model: permissions grant actions (view, edit, admin) on resources to principals (users, groups, roles). Resources form a hierarchy, such as space → page → child page, and permissions inherit down unless restricted.\n\nChecks happen on every request, so they must be fast. Precompute effective permissions, or cache per (user, resource) decisions, invalidating on changes to groups or restrictions.\n\nRelationship-based access control, as in Google's Zanzibar paper, stores tuples like \"group:eng is editor of space:42\" and evaluates them as a graph, which handles inheritance and groups well.\n\nSearch results must also respect permissions: filter at query time using indexed permission data, rather than fetching and filtering afterwards.\n\nAudit permission changes, and default to denying access."
+    },
+    {
+      "question": "Design a webhook system that notifies third-party apps when issues change.",
+      "topic": "System Design",
+      "answer": "Registration: apps register a URL and the events they want, per tenant, with a secret for signing.\n\nDelivery: change events go to a queue; dispatchers look up matching subscriptions and send HTTP POSTs with a signature header, so receivers can verify authenticity.\n\nReliability: retry failed deliveries with exponential backoff for a limited period; after repeated failures, disable the subscription and notify the owner. Delivery is at least once, so include an event ID for deduplication.\n\nIsolation: a slow or failing endpoint mustn't block others; use per-endpoint queues or concurrency limits and short timeouts.\n\nSecurity: block internal network addresses to prevent server-side request forgery.\n\nObservability: show app developers a delivery log with responses."
+    },
+    {
+      "question": "Design search across issues and documents for a large organisation.",
+      "topic": "System Design / Search",
+      "answer": "Indexing: change events from issues and pages feed an indexing pipeline that writes to a search engine such as Elasticsearch or OpenSearch. Index text, titles, labels, authors and timestamps, plus permission data.\n\nTenancy: separate indexes per large tenant, or shared indexes with tenant filters for small ones.\n\nQuery: combine full-text relevance with recency and popularity; support filters and a structured query language for power users.\n\nPermissions: filter results by what the user can see, using indexed access-control data, so counts and results never leak hidden content.\n\nFreshness: users expect new content to be searchable within seconds; monitor indexing lag.\n\nRelevance improves with click data and synonyms per organisation."
+    },
+    {
+      "question": "Design an automation engine: when an issue changes, run user-defined rules such as assigning it or sending a message.",
+      "topic": "System Design",
+      "answer": "Rules: each rule has a trigger (issue created, field changed, scheduled time), conditions (such as priority is high) and actions (assign, comment, call a webhook). Store rules per project as structured data.\n\nExecution: change events go to a queue; a rule engine finds rules matching the trigger, evaluates conditions and runs actions through workers.\n\nSafety: rules can trigger other rules, creating loops. Track a chain depth or execution ID and stop beyond a limit. Rate-limit rule executions per tenant.\n\nReliability: actions should be idempotent and retried on failure; log every execution so users can debug their rules.\n\nScheduled rules use a distributed scheduler.\n\nIsolation ensures one tenant's runaway rules don't slow down others."
+    },
+    {
+      "question": "How would you migrate customers from a self-hosted product to a cloud version?",
+      "topic": "Migration",
+      "answer": "Assessment: inventory what the customer uses, including data size, plugins and custom configuration, and flag incompatibilities early.\n\nData migration: export from the self-hosted system, transform to the cloud data model and import into the tenant. Large customers need incremental migration: move bulk data first, then sync recent changes, and cut over with a short freeze.\n\nIdentity: map users to cloud accounts and connect single sign-on.\n\nValidation: compare counts and sample records, and let the customer test in a trial tenant before the final migration.\n\nRollback: keep the self-hosted system read-only, not deleted, until the customer confirms.\n\nTooling and clear progress reporting matter, since migrations can take days for big customers."
+    }
+  ],
+  "tips": [
+    "Think multi-tenant from the start: isolation, noisy neighbours and residency.",
+    "Design permissions carefully, including search filtering.",
+    "Know OT and CRDT concepts for collaborative editing.",
+    "Design integrations such as webhooks for unreliable receivers.",
+    "Discuss extensibility, since Atlassian products are heavily customised.",
+    "State assumptions and trade-offs clearly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

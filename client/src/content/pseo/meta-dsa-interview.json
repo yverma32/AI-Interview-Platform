@@ -1,0 +1,69 @@
+{
+  "slug": "meta-dsa-interview",
+  "company": "Meta",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Meta DSA Interview Questions & Answers (2026)",
+  "description": "Meta coding interview questions — strings, trees, heaps, intervals and arrays — with fast, clean approaches suited to two problems in 45 minutes.",
+  "intro": "Meta's coding interviews are known for speed: typically two medium problems in about 45 minutes. You need to recognise patterns quickly, write correct code on the first attempt and explain it clearly, with little time for long exploration.",
+  "process": [
+    "After a recruiter call, there is usually a technical screen with one or two coding problems.",
+    "The onsite loop typically includes two coding interviews, a behavioural interview and, for experienced roles, system or product design.",
+    "Each coding interview is around 45 minutes, often with two problems.",
+    "You code in a shared editor without running your code.",
+    "Interviewers expect you to discuss complexity and test your code by walking through examples."
+  ],
+  "questions": [
+    {
+      "question": "Can a string become a palindrome after deleting at most one character?",
+      "topic": "Two Pointers",
+      "answer": "Use two pointers from both ends. While the characters match, move both inward. At the first mismatch, you can delete either the left or the right character, so check whether the substring skipping the left character, or the one skipping the right, is a palindrome.\n\nEach check is a simple two-pointer scan, so total time is O(n) with O(1) space.\n\nFor \"abca\", the mismatch is b and c; skipping c leaves \"aba\", which works. A follow-up allows deleting up to k characters, which turns it into a DP problem on the longest palindromic subsequence."
+    },
+    {
+      "question": "Remove the minimum number of parentheses to make a string valid.",
+      "topic": "Stacks / Strings",
+      "answer": "Scan left to right with a stack of indices of unmatched '('. For '(', push its index. For ')', if the stack has an unmatched '(', pop it; otherwise this ')' is invalid, so mark it for removal. After the scan, any indices left in the stack are unmatched '(' and also need removal.\n\nBuild the result by skipping marked indices. Time and space are O(n).\n\nFor \"lee(t(c)o)de)\" the result is \"lee(t(c)o)de\". A space-saving variant uses two passes with a counter instead of a stack: one left to right removing extra ')' and one right to left removing extra '('."
+    },
+    {
+      "question": "Return the values visible from the right side of a binary tree.",
+      "topic": "Trees / BFS",
+      "answer": "Do a level-order traversal with a queue. For each level, the last node processed is the one visible from the right, so add its value to the result.\n\nAlternatively, use DFS visiting the right child before the left, and record a node's value when its depth equals the current result length, meaning it's the first node seen at that depth.\n\nBoth are O(n) time. BFS uses O(w) space for the widest level, DFS uses O(h) for the recursion.\n\nA common mistake is only following right children, which misses nodes on the left that are visible because the right side is shorter."
+    },
+    {
+      "question": "Find the k points closest to the origin.",
+      "topic": "Heaps",
+      "answer": "Use a max-heap of size k keyed by squared distance, x² + y². Skip the square root, since comparing squared distances gives the same order. For each point, push it; if the heap exceeds k, pop the farthest. The heap ends with the k closest.\n\nTime is O(n log k) and space is O(k).\n\nQuickselect on distance gives O(n) average time, partitioning until the kth position is found, which is worth mentioning for large n. Sorting everything is O(n log n), fine as a first answer but less efficient."
+    },
+    {
+      "question": "Pick an index randomly, with probability proportional to its weight.",
+      "topic": "Prefix Sums / Binary Search",
+      "answer": "Build a prefix sum array of the weights. For weights [1, 3, 2], the prefix sums are [1, 4, 6], so index 0 owns the range 1–1, index 1 owns 2–4, and index 2 owns 5–6.\n\nTo pick, generate a random integer from 1 to the total (6), then binary-search for the first prefix sum greater than or equal to it. That index is the answer.\n\nSetup is O(n), and each pick is O(log n). Off-by-one errors are the main risk, so walk through the example ranges with the interviewer. If weights change frequently, a Fenwick tree supports updates and lookups in O(log n)."
+    },
+    {
+      "question": "Return the vertical order traversal of a binary tree.",
+      "topic": "Trees / BFS",
+      "answer": "Assign each node a column: the root is column 0, a left child is column − 1 and a right child is column + 1. Traverse with BFS so nodes in the same column appear from top to bottom, and store values in a map from column to a list.\n\nTrack the minimum and maximum column during the traversal so you can output columns in order without sorting the keys.\n\nTime and space are O(n). Clarify the ordering rule for nodes at the same row and column; some versions require sorting those by value, which means storing (row, value) pairs and sorting within each column."
+    },
+    {
+      "question": "Find the intersections of two lists of sorted, disjoint intervals.",
+      "topic": "Two Pointers / Intervals",
+      "answer": "Use one pointer per list. For the current pair of intervals, the overlap starts at the larger start and ends at the smaller end. If start ≤ end, record [start, end].\n\nThen advance the pointer whose interval ends first, because it can't overlap anything further in the other list.\n\nTime is O(m + n), and the output can have up to m + n intervals.\n\nFor A = [[0,2],[5,10]] and B = [[1,5],[8,12]], the result is [[1,2],[5,5],[8,10]]. Clarify whether touching endpoints, like [5,5], count as an intersection."
+    },
+    {
+      "question": "Return an array where each element is the product of all other elements, without using division.",
+      "topic": "Arrays / Prefix Products",
+      "answer": "For each index, the answer is the product of everything to its left times everything to its right.\n\nFirst pass, left to right: result[i] = product of all elements before i, keeping a running product. Second pass, right to left: multiply result[i] by a running product of all elements after i.\n\nThis is O(n) time and O(1) extra space, since the output array doesn't count.\n\nWithout the division restriction, you'd still need care: division fails when the array contains zeros. With one zero, only that index has a non-zero product; with two or more, every product is zero."
+    }
+  ],
+  "tips": [
+    "Practise solving two medium problems in 45 minutes; speed is the main challenge at Meta.",
+    "Learn common patterns well enough to recognise them within a minute or two.",
+    "Write correct code first time, then walk through a test case before declaring done.",
+    "Explain your approach briefly before coding, then code steadily.",
+    "Prioritise arrays, strings, trees, graphs, heaps and intervals.",
+    "Don't neglect the behavioural interview; it carries real weight in the decision."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

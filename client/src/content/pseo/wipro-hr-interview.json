@@ -1,0 +1,69 @@
+{
+  "slug": "wipro-hr-interview",
+  "company": "Wipro",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Wipro HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Wipro HR interview questions for freshers — company knowledge, why Wipro, shifts, service agreement and achievements — with natural sample answers.",
+  "intro": "The Wipro HR round checks communication, attitude and commitment. Interviewers want to know that you understand the company, accept the terms of the offer, and will join and stay.",
+  "process": [
+    "The HR interview follows the technical round, often on the same day.",
+    "It typically lasts 10–15 minutes with one HR representative.",
+    "Questions cover your background, why Wipro, flexibility on location and shifts, and the terms of the offer.",
+    "Your documents, academic record and gaps may be verified.",
+    "Offer letters are issued after the selection process and background checks."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about Wipro?",
+      "topic": "Company Knowledge",
+      "answer": "Show that you know its history and what it does now.\n\n\"Wipro started in 1945 as Western India Vegetable Products, making vegetable oil, and later moved into IT under Azim Premji's leadership. Today it is one of India's largest IT services companies, headquartered in Bengaluru, working with clients worldwide on consulting, cloud, cybersecurity and digital transformation. I also know the Azim Premji Foundation is known for its work in education, which is one reason I respect the company.\"\n\nThe unusual origin story is memorable and shows you did real research. Avoid quoting figures you aren't sure about."
+    },
+    {
+      "question": "Why do you want to work at Wipro?",
+      "topic": "Motivation",
+      "answer": "Connect Wipro to your goals.\n\n\"I want to start my career in a large company where I can learn how enterprise software is built and maintained, and Wipro's client base across industries gives that exposure. I'm particularly interested in cloud, and Wipro does a lot of cloud and infrastructure work. I also value the company's reputation for ethics and its long history; it feels like a place to build a career, not just get a first job.\"\n\nPick reasons you can talk about for a minute if the interviewer follows up."
+    },
+    {
+      "question": "Are you comfortable signing a service agreement?",
+      "topic": "Offer Terms",
+      "answer": "Some fresher offers include a service agreement, a commitment to stay for a set period after joining. The terms vary by programme and year, so read your offer letter carefully.\n\nA good answer: \"Yes. I'm joining to build my career here for the long term, so committing to a period of service isn't a concern for me. I'd like to understand the exact terms in the offer letter before signing, but in principle I'm comfortable with it.\"\n\nDon't agree to something you plan to break. If you have doubts, it's fine to ask HR to clarify the terms."
+    },
+    {
+      "question": "Are you willing to work in night shifts?",
+      "topic": "Flexibility",
+      "answer": "Many projects support clients in other time zones, so this comes up often.\n\n\"Yes. I understand some projects need support during the client's working hours. I'm adaptable, and early in my career I'd rather take on whatever the project needs. I'd just want to know in advance so I can plan.\"\n\nIf you genuinely cannot work nights for health or family reasons, say so politely now. It's better than accepting and leaving later."
+    },
+    {
+      "question": "What is your biggest achievement so far?",
+      "topic": "Behavioural",
+      "answer": "Choose something specific, recent and relevant, and quantify it if you can.\n\n\"My biggest achievement was leading our team to second place in a state-level hackathon among about 120 teams. We built an app that helps farmers check crop prices at nearby markets. I designed the backend and coordinated the team of four, and the hardest part was getting live data working in 24 hours. It taught me how to split work under pressure and keep the team focused on what mattered for the demo.\"\n\nAvoid achievements from too far back, like school marks, unless you have nothing more recent."
+    },
+    {
+      "question": "How do you keep your technical skills up to date?",
+      "topic": "Learning",
+      "answer": "Give concrete habits, not just \"I read articles\".\n\n\"I learn by building. When I wanted to understand cloud deployment, I deployed my project on AWS's free tier and broke it a few times in the process. I also solve a couple of coding problems a week and I'm working through an online course on SQL performance. When I come across a new tool, I try it on a small side project rather than just reading about it.\"\n\nInterviewers want evidence that you'll keep learning without being pushed, since technologies on projects change often."
+    },
+    {
+      "question": "Do you prefer working alone or in a team?",
+      "topic": "Teamwork",
+      "answer": "The best answer shows you can do both, with a preference for teamwork.\n\n\"I enjoy working in a team because I learn faster from others and can contribute where I'm strongest. In our final-year project, I handled the backend while others did the frontend and testing, and we reviewed each other's work. That said, I'm comfortable working independently when a task needs focus, such as debugging a tricky issue, and then sharing what I found with the team.\"\n\nAvoid saying you prefer working alone; IT services work is almost entirely team-based."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Ask one or two questions that show interest in doing well.\n\n\"What does the training look like for new joiners, and how are we assigned to projects afterwards?\"\n\"What do you think separates freshers who grow quickly at Wipro from the rest?\"\n\nKeep salary and benefits questions for later unless HR brings them up."
+    }
+  ],
+  "tips": [
+    "Know Wipro's background, including its origin as a vegetable oil company. It makes your 'what do you know about us' answer stand out.",
+    "Read about the terms of the offer, including any service agreement, before the interview.",
+    "Answer relocation and shift questions honestly.",
+    "Prepare STAR stories for achievement, teamwork, conflict and failure.",
+    "Keep your answers consistent with your resume and the technical round.",
+    "Practise speaking clearly and calmly; communication is what HR is mainly judging."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "zepto-backend-interview",
+  "company": "Zepto",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Zepto Backend Interview Questions & Answers (2026)",
+  "description": "Zepto backend interview questions — low-latency APIs, inventory consistency, Redis atomics, geospatial store mapping, hot keys, background jobs and incident response — with answers.",
+  "intro": "Quick commerce depends on fast APIs and accurate inventory across many small dark stores. Zepto's backend interviews test how you keep services quick and correct under heavy, bursty traffic.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover performance, databases, caching, concurrency and operations.",
+    "Many questions are framed around inventory, orders and delivery.",
+    "Interviewers ask about production incidents you've handled.",
+    "Expect follow-ups on trade-offs and failure modes."
+  ],
+  "questions": [
+    {
+      "question": "How would you keep an API's p99 latency under 100 milliseconds?",
+      "topic": "Performance",
+      "answer": "Start by measuring where time goes, using distributed tracing to see the cost of each database query, cache call and downstream request.\n\nCommon fixes: cache hot reads in memory or Redis; add the right indexes and avoid N+1 queries; run independent downstream calls in parallel instead of one after another; precompute expensive results; and keep payloads small.\n\nTail latency needs specific attention: set tight timeouts on dependencies, avoid long GC pauses, keep connection pools warm, and consider hedged requests for critical reads.\n\nRemove work from the request path: anything not needed for the response, such as analytics events or notifications, goes onto a queue.\n\nSet latency budgets per dependency and alert on p99, not averages, because averages hide the slow requests users notice."
+    },
+    {
+      "question": "How do you prevent selling items that are out of stock in a dark store?",
+      "topic": "Consistency",
+      "answer": "Each store's stock per SKU is the source of truth. At checkout, reserve stock atomically: a conditional decrement (stock ≥ quantity) in the database or in Redis with a Lua script, for all items in the cart together.\n\nReservations expire if payment doesn't complete within a few minutes, releasing stock. On payment success, the reservation becomes a confirmed deduction.\n\nPhysical stock drifts from system stock through damage, misplacement and picking errors. Pickers report shortages, triggering partial refunds or substitutions, and regular cycle counts correct the numbers.\n\nThe catalogue and app can show cached availability, since slightly stale display is acceptable, but the reservation step must be strongly consistent.\n\nAlso keep a small safety buffer for fast-selling items to reduce disappointing shortages."
+    },
+    {
+      "question": "Why use Lua scripts in Redis, and what are the caveats?",
+      "topic": "Redis",
+      "answer": "Redis runs each Lua script atomically: no other command runs in the middle. That makes multi-step operations safe without locks, such as checking stock for several items and decrementing all of them only if every one is available, or implementing a rate limiter that reads, updates and sets an expiry.\n\nIt also saves round trips, since the logic runs on the server.\n\nCaveats: a slow script blocks the whole Redis instance, because Redis executes commands on a single thread, so keep scripts short. In Redis Cluster, all keys a script touches must be in the same hash slot, which you control with hash tags such as {store42}:sku1.\n\nRedis persistence is asynchronous by default, so a crash can lose recent writes; for money or critical stock, keep the database as the source of truth."
+    },
+    {
+      "question": "How would you find which store should serve a user's location?",
+      "topic": "Geospatial",
+      "answer": "Each store has a delivery area, usually a polygon shaped by roads and delivery time rather than a simple circle.\n\nStore polygons in a geospatial database such as PostGIS with a spatial index, and query which polygon contains the user's point. Cache results by geohash cell, since many users share nearby locations and polygons rarely change.\n\nIf areas overlap, choose by distance, current load or stock availability.\n\nHandle edge cases: addresses outside every area, so show that the service isn't available; inaccurate GPS, so confirm the address; and stores temporarily closed or overloaded, which shrinks or removes their areas.\n\nThe lookup happens on every app open, so it must be fast and highly available."
+    },
+    {
+      "question": "One key in your cache receives far more traffic than others. What do you do?",
+      "topic": "Caching",
+      "answer": "A hot key, such as a popular product during a flash sale or a global config, can overload a single cache node or shard.\n\nOptions: add a small local in-memory cache in each application instance with a short TTL, which absorbs most reads; replicate the key across several cache keys, such as key#1 to key#10, and read a random copy; and use read replicas for the cache.\n\nFor hot keys that are written often, such as a counter, split writes across several sub-counters and sum them on read.\n\nAlso prevent cache stampedes when a hot key expires: let only one request rebuild it, using a lock or request coalescing, while others serve the stale value.\n\nMonitor key access patterns to detect hot keys early."
+    },
+    {
+      "question": "How would you design background job processing for tasks such as sending invoices and updating analytics?",
+      "topic": "Async Processing",
+      "answer": "Producers publish jobs to a queue or log such as SQS, RabbitMQ or Kafka; worker pools consume them.\n\nReliability: jobs must be idempotent, because at-least-once delivery means duplicates happen. Retry failures with exponential backoff, and move repeatedly failing jobs to a dead-letter queue for inspection.\n\nPriorities: separate queues for urgent jobs, such as order notifications, and bulk jobs, such as analytics, so a backlog of one doesn't delay the other.\n\nScheduling: delayed jobs, such as a reminder in an hour, can use delay queues or a scheduler service.\n\nObservability: monitor queue depth, processing time and failure rates, and alert when the backlog grows.\n\nScale workers based on queue depth."
+    },
+    {
+      "question": "What does an API gateway do, and what are the risks of using one?",
+      "topic": "Architecture",
+      "answer": "An API gateway is the single entry point for client requests. It routes requests to backend services, and centralises cross-cutting concerns: authentication, rate limiting, TLS termination, request logging, response compression and sometimes response aggregation for mobile clients.\n\nThis keeps services simpler and gives one place to enforce policies.\n\nRisks: it's a single point of failure, so run it redundantly; it adds a network hop and latency; and if too much business logic moves into it, it becomes a bottleneck that every team must change.\n\nKeep it thin: routing and policy, not domain logic. A backend-for-frontend layer, owned by the app team, is a better place for screen-specific aggregation."
+    },
+    {
+      "question": "Orders are failing in production during peak hours. Walk through how you'd respond.",
+      "topic": "Incident Response",
+      "answer": "First, assess impact: what share of orders fail, which regions and since when. Communicate early in the incident channel and assign roles if it's serious.\n\nMitigate before diagnosing fully: if a recent deploy lines up with the start, roll it back. If a dependency is failing, use fallbacks or feature flags to bypass non-essential calls. Scale up if it's capacity.\n\nDiagnose with dashboards and traces: error rates by service, latency, saturation of databases and connection pools, and logs for the failing requests.\n\nAfter recovery, verify that metrics are back to normal and handle the damage, such as refunds for failed payments.\n\nThen write a blameless postmortem: timeline, root cause, why detection took as long as it did, and concrete follow-up actions with owners."
+    }
+  ],
+  "tips": [
+    "Know how to keep latency low and measure it with percentiles.",
+    "Understand atomic inventory reservation with expiry.",
+    "Be comfortable with Redis features and their limits.",
+    "Prepare a real incident story with mitigation and follow-up.",
+    "Think about bursty traffic and hot keys during sales.",
+    "Explain trade-offs between consistency, speed and cost."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

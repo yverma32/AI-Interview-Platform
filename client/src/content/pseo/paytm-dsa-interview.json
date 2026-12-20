@@ -1,0 +1,69 @@
+{
+  "slug": "paytm-dsa-interview",
+  "company": "Paytm",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Paytm DSA Interview Questions & Answers (2026)",
+  "description": "Paytm coding interview questions — stock profit, cycle detection, min stack, LCS, tree diameter, binary search and 3Sum — with clear solutions.",
+  "intro": "Paytm's coding rounds focus on well-known data structures and algorithms problems of easy-to-medium difficulty. Interviewers look for a correct, optimal solution, clean code and the ability to explain complexity and edge cases.",
+  "process": [
+    "The process often starts with an online coding test.",
+    "There are typically one or two technical rounds mixing coding with CS fundamentals.",
+    "Problems usually cover arrays, linked lists, trees, stacks and dynamic programming.",
+    "Backend and project discussions follow for experienced roles.",
+    "A final round with a manager or HR covers fit and expectations."
+  ],
+  "questions": [
+    {
+      "question": "Find the maximum profit from buying and selling a stock once, given daily prices.",
+      "topic": "Arrays",
+      "answer": "Track the lowest price seen so far and the best profit. For each day, update the best profit with price − lowest, then update the lowest price.\n\nThis is one pass: O(n) time and O(1) space.\n\nFor [7, 1, 5, 3, 6, 4], buy at 1 and sell at 6 for a profit of 5. If prices only fall, the answer is 0.\n\nCommon follow-ups: unlimited transactions, where you sum every positive day-to-day increase; at most two transactions, solved with DP tracking four states; and a cooldown after selling, which adds another DP state."
+    },
+    {
+      "question": "An array of n + 1 integers contains values from 1 to n with one repeated value. Find it without modifying the array, using O(1) extra space.",
+      "topic": "Two Pointers / Cycle Detection",
+      "answer": "Treat the array as a linked list where index i points to nums[i]. Because one value repeats, two indices point to the same place, forming a cycle, and the cycle's entrance is the duplicate.\n\nUse Floyd's algorithm: move slow one step and fast two steps until they meet. Then reset one pointer to the start and move both one step at a time; where they meet is the duplicate.\n\nThis is O(n) time and O(1) space, meeting both constraints. A hash set uses O(n) space and sorting modifies the array, which the constraints rule out. Binary search on the value range, counting elements ≤ mid, is another valid O(n log n) approach."
+    },
+    {
+      "question": "Design a stack that supports push, pop, top and getMin in O(1) time.",
+      "topic": "Stacks",
+      "answer": "Keep a second stack of minimums. On push, push the value onto the main stack, and push it onto the min stack if the min stack is empty or the value is ≤ its top. On pop, if the popped value equals the min stack's top, pop the min stack too. getMin returns the min stack's top.\n\nUsing ≤ rather than < is essential, so duplicate minimums are tracked correctly.\n\nAn alternative stores pairs of (value, current minimum) in a single stack, which is simpler but uses more memory. Both give O(1) for every operation."
+    },
+    {
+      "question": "Find the length of the longest common subsequence of two strings.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i][j] be the LCS length of the first i characters of a and the first j of b. If a[i−1] equals b[j−1], dp[i][j] = dp[i−1][j−1] + 1; otherwise dp[i][j] = max(dp[i−1][j], dp[i][j−1]).\n\nTime is O(m × n). Space can be reduced to O(min(m, n)) with two rows.\n\nFor \"abcde\" and \"ace\", the LCS is \"ace\", length 3. To print the subsequence itself, keep the full table and trace back from the bottom-right. LCS underlies diff tools, and edit distance is a closely related follow-up."
+    },
+    {
+      "question": "Find the diameter of a binary tree: the length of the longest path between any two nodes.",
+      "topic": "Trees",
+      "answer": "Write a recursive function that returns the height of a subtree. At each node, the longest path passing through it is leftHeight + rightHeight (counting edges). Track the maximum of this across all nodes as you compute heights.\n\nThis visits each node once: O(n) time and O(h) space for recursion.\n\nComputing the height separately at every node gives O(n²), the common inefficient answer. Clarify whether the diameter is measured in edges or nodes, since problems differ. The longest path doesn't have to pass through the root."
+    },
+    {
+      "question": "Find a peak element, one that's greater than its neighbours, in O(log n) time.",
+      "topic": "Binary Search",
+      "answer": "Binary search works even though the array isn't sorted. At mid, compare nums[mid] with nums[mid + 1]. If nums[mid] < nums[mid + 1], a peak must exist to the right, because the values rise and must eventually stop rising or hit the end, which counts as a peak. Otherwise a peak exists at mid or to its left.\n\nNarrow the range accordingly until low equals high, which is a peak index.\n\nThis is O(log n) time and O(1) space. The edges are treated as negative infinity, which guarantees a peak exists. Explaining why the search direction is safe is the key part of the answer."
+    },
+    {
+      "question": "Find all unique triplets in an array that sum to zero.",
+      "topic": "Two Pointers",
+      "answer": "Sort the array. For each index i, skipping duplicate values of nums[i], use two pointers, left = i + 1 and right = end, to find pairs summing to −nums[i]. If the sum is too small, move left up; if too large, move right down; if it matches, record the triplet and move both pointers past duplicates.\n\nTime is O(n²) and extra space is O(1) apart from sorting and output.\n\nSkipping duplicates at all three positions is what makes the triplets unique; forgetting it is the most common bug. You can also stop early once nums[i] > 0, since no triplet can then sum to zero."
+    },
+    {
+      "question": "Rotate a linked list to the right by k places.",
+      "topic": "Linked Lists",
+      "answer": "Find the length n and the tail in one pass. Compute k = k % n; if it's 0, return the list unchanged. Connect the tail to the head to form a ring. Then walk n − k − 1 steps from the head to find the new tail; the node after it is the new head. Break the ring after the new tail.\n\nThis is O(n) time and O(1) space.\n\nFor 1→2→3→4→5 with k = 2, the result is 4→5→1→2→3. Handle the empty list and a single node first. Without k % n, a huge k would loop for a very long time."
+    }
+  ],
+  "tips": [
+    "Practise classic problems thoroughly; Paytm's rounds lean on well-known questions.",
+    "Explain the brute-force approach briefly, then optimise.",
+    "Handle edge cases explicitly: empty input, one element, duplicates.",
+    "Know Floyd's cycle detection and two-pointer patterns well.",
+    "Expect CS fundamentals questions in the same round.",
+    "Write readable code and dry-run it with an example."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

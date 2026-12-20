@@ -1,0 +1,69 @@
+{
+  "slug": "meesho-system-design-interview",
+  "company": "Meesho",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "Meesho System Design Interview Questions (2026)",
+  "description": "Meesho system design questions — seller catalogue upload, cash on delivery and returns, cold-start feeds, reseller sharing, settlements and duplicate detection — with model answers.",
+  "intro": "Meesho's system design questions revolve around a marketplace of small sellers and value-conscious buyers. Expect problems about catalogues, feeds, cash on delivery, logistics partners and seller payments, with attention to cost and scale.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems are often based on marketplace and e-commerce scenarios.",
+    "Interviewers expect requirements, a high-level design and deep dives.",
+    "Cost efficiency and handling unreliable partners come up often."
+  ],
+  "questions": [
+    {
+      "question": "Design the system that lets sellers upload products and gets them moderated and live.",
+      "topic": "System Design",
+      "answer": "Upload: sellers add products one by one or in bulk; images go directly to object storage through pre-signed URLs. Each product enters a pending state.\n\nModeration pipeline: an event triggers automated checks: image quality, prohibited items detected by ML models, pricing sanity, category correctness and duplicate detection. Clear passes go live; clear violations are rejected with reasons; uncertain cases go to a human review queue, prioritised by seller reputation and category risk.\n\nPublishing: approved products are indexed into search and the catalogue read store.\n\nFeedback: sellers see the status and rejection reasons per product and can fix and resubmit.\n\nScale: the pipeline is asynchronous and horizontally scalable, with separate queues so a bulk upload doesn't delay others."
+    },
+    {
+      "question": "Design cash on delivery and reduce returns where the buyer refuses the parcel.",
+      "topic": "System Design",
+      "answer": "Undelivered COD orders (return to origin) cost shipping both ways, so the design aims to predict and prevent them.\n\nRisk scoring at checkout: a model uses order history, refusal rate, address quality, pincode and order value to score each order. High-risk orders may be offered only prepaid, asked to confirm, or given a small prepaid incentive.\n\nAddress verification: validate pincodes and flag incomplete addresses before shipping.\n\nConfirmation: an automated call or message confirms the order before dispatch, and unconfirmed orders are held.\n\nDelivery: logistics partners report attempts; failed attempts trigger rescheduling contact with the buyer.\n\nCash reconciliation: partners collect cash and remit it; reconcile collections per order against remittances to catch gaps.\n\nFeed outcomes back into the risk model."
+    },
+    {
+      "question": "Design a home feed for a brand-new user with no history.",
+      "topic": "System Design / Recommendations",
+      "answer": "Cold start uses whatever signals exist: location, device, language, app install source and time of day. Show popular and trending products for similar users in that region, with diversity across categories.\n\nOnboarding: optionally ask for a few interests to seed preferences.\n\nLearn fast: every view, click and add-to-cart updates a short-term session profile in real time, and the next page of the feed reranks using it. Within a few interactions, personalisation takes over.\n\nArchitecture: candidate generation from several sources (popular, regional, category-based, similar to recent clicks), then a ranking model, then business rules such as removing out-of-stock items.\n\nBalance exploration and exploitation: show some new products to learn preferences and give new sellers visibility. Measure with click-through and orders per session."
+    },
+    {
+      "question": "Design a feature for resellers to share products on social apps and earn a margin.",
+      "topic": "System Design",
+      "answer": "Sharing: a reseller picks products and sets their margin; the system generates shareable content, such as images with prices and a deep link containing a signed reseller and product reference.\n\nOrdering: either the reseller places the order on behalf of the customer, entering the customer's address and collecting the higher price, or the customer orders through the link. Either way, the order records the reseller and their margin.\n\nEarnings: margins are credited to the reseller's ledger after the delivery and return window closes, since returns reverse the margin.\n\nPayouts: periodic bank transfers with idempotent references and status tracking.\n\nAnalytics: show resellers which shares converted. Fraud controls watch for fake orders placed to earn margins."
+    },
+    {
+      "question": "Design the integration with several third-party logistics partners.",
+      "topic": "System Design",
+      "answer": "Allocation: for each order, choose a partner based on serviceability for the pincode, cost, historical delivery performance and current capacity.\n\nAbstraction: define an internal shipment model and adapters per partner for creating shipments, cancelling, printing labels and receiving tracking updates.\n\nTracking: partners push status updates through webhooks or are polled. Normalise their varied statuses into a standard state machine, and ignore duplicates or out-of-order updates using event timestamps.\n\nFailures: partner APIs fail or are slow. Use retries with backoff, circuit breakers and a fallback partner for new shipments.\n\nSLA monitoring: track pickup and delivery times per partner and region, and feed this into allocation. Reconcile partner invoices against shipment records."
+    },
+    {
+      "question": "Design seller settlements: paying sellers for delivered orders after deductions.",
+      "topic": "System Design",
+      "answer": "Ledger: each order generates entries: sale amount, commission, shipping fees, penalties and adjustments for returns. All entries are immutable; corrections are new entries.\n\nEligibility: an order becomes payable after delivery and the return window, so a scheduled job moves eligible amounts into the payable balance.\n\nPayout runs: on a schedule, such as weekly, create payout batches per seller for the payable balance, and transfer via bank rails with idempotent references. Track each payout's status and retry failures safely after checking status.\n\nStatements: sellers see a breakdown per order and per payout, which reduces support queries.\n\nReconciliation: match bank confirmations to payouts and investigate mismatches. Hold payouts for sellers flagged for fraud or with incomplete KYC."
+    },
+    {
+      "question": "Design a system to detect duplicate product listings.",
+      "topic": "System Design / ML",
+      "answer": "Duplicates come from sellers listing the same item several times or many sellers listing the same supplier product, which clutters search.\n\nSignals: image similarity using perceptual hashes or image embeddings; text similarity of titles and descriptions using embeddings; and matching attributes such as category, price and specifications.\n\nPipeline: on upload, compute embeddings and search a vector index for near neighbours. Combine similarities into a score; above a threshold, mark as a duplicate.\n\nActions: for the same seller, block or merge listings. For different sellers selling the same item, group them into one product cluster and show the best offer, rather than deleting.\n\nTune thresholds using human-labelled samples, since false positives hurt honest sellers."
+    },
+    {
+      "question": "Design product search that handles Hinglish and regional-language queries.",
+      "topic": "System Design / Search",
+      "answer": "Users type in mixed and transliterated forms, such as \"ladies kurti cotton\" or a misspelt phonetic version, and in native scripts.\n\nQuery understanding: normalise text, correct spelling with a dictionary built from catalogue terms and past queries, transliterate native scripts to a common form, and map synonyms. Extract attributes such as colour, size, price ranges and categories.\n\nIndexing: index product text in its original form plus transliterations and synonyms; also index attributes for filtering.\n\nRanking: combine text relevance with popularity, conversion rate, price and seller quality. Personalise lightly.\n\nLearn from behaviour: queries with no results or no clicks show gaps, feeding new synonyms and corrections. Voice search helps users less comfortable typing."
+    }
+  ],
+  "tips": [
+    "Think about small sellers and value-conscious buyers when making trade-offs.",
+    "Design for unreliable third parties such as logistics partners.",
+    "Use ledgers and idempotency for any money flow.",
+    "Handle cold start and multilingual search thoughtfully.",
+    "Mention cost efficiency; it matters at Meesho's scale.",
+    "State requirements and scale assumptions before designing."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

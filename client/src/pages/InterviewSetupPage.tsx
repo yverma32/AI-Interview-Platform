@@ -89,7 +89,9 @@ export default function InterviewSetupPage() {
   const [roundType, setRoundType] = useState<RoundType>(
     () => ROUND_TYPES.find((r) => r.id === searchParams.get('round'))?.id ?? 'tech'
   );
-  const [companyTrack, setCompanyTrack] = useState<CompanyTrack | ''>('');
+  const [companyTrack, setCompanyTrack] = useState<CompanyTrack | ''>(
+    () => COMPANY_TRACKS.find((t) => t.id === searchParams.get('track'))?.id ?? ''
+  );
   const [resume, setResume] = useState<ResumeResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');

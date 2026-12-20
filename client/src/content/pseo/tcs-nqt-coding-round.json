@@ -1,0 +1,69 @@
+{
+  "slug": "tcs-nqt-coding-round",
+  "company": "TCS",
+  "round": "NQT Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "TCS NQT Coding Round Questions & Solutions (2026)",
+  "description": "The TCS NQT coding questions freshers see most — arrays, strings and number problems — with the approach and complexity explained for each.",
+  "intro": "The NQT coding section is where Ninja, Digital and Prime candidates separate. Problems are usually array, string and number manipulation, and the hidden test cases punish solutions that miss edge cases or read input wrongly.",
+  "process": [
+    "Coding questions appear in the Advanced part of the NQT; clearing them well is what puts you in contention for Digital and Prime roles.",
+    "You typically get two problems of increasing difficulty in an online editor.",
+    "Common languages such as C, C++, Java and Python are supported; input comes from standard input and output goes to standard output.",
+    "Your code is run against visible and hidden test cases, and partial credit for passing some cases is common.",
+    "The interviewers may later ask you to explain the solution you submitted."
+  ],
+  "questions": [
+    {
+      "question": "Find the second largest element in an array without sorting it.",
+      "topic": "Arrays",
+      "answer": "Keep two variables, largest and second, both starting at negative infinity. Walk the array once. If the current value is greater than largest, move largest into second and set largest to the current value. Otherwise, if it is greater than second and not equal to largest, update second.\n\nThis is one pass, so O(n) time and O(1) space, which beats sorting at O(n log n).\n\nThe edge cases the hidden tests check are duplicates, such as [5, 5, 3], where the answer is 3, and arrays where every element is equal or there is only one element. Decide with the problem statement what to print in that case, often -1."
+    },
+    {
+      "question": "Given an array containing numbers from 1 to n with one number missing, find the missing number.",
+      "topic": "Arrays",
+      "answer": "The sum of 1 to n is n(n + 1)/2. Subtract the sum of the array from it and what is left is the missing number.\n\nThat is O(n) time and O(1) space. For very large n, the sum can overflow a 32-bit integer, so use a long in Java or C++. An overflow-safe alternative is XOR: XOR all numbers from 1 to n and all array elements together. Every number that appears in both cancels out, leaving the missing one.\n\nMentioning the overflow issue and the XOR trick is an easy way to show depth if the interviewer asks you to explain your submission."
+    },
+    {
+      "question": "Reverse the order of words in a sentence. For example, \"I love coding\" becomes \"coding love I\".",
+      "topic": "Strings",
+      "answer": "The simple approach is to split the sentence on spaces, reverse the list of words and join them with single spaces. In Python that is one line; in Java, split on \"\\\\s+\" after trimming so multiple spaces do not create empty words.\n\nIt runs in O(n) time and O(n) space for the word list.\n\nIf the interviewer asks for an in-place version on a character array, reverse the whole array first, then reverse each word individually. \"I love coding\" becomes \"gnidoc evol I\", and reversing each word gives \"coding love I\". Handle leading, trailing and repeated spaces, which hidden tests often include."
+    },
+    {
+      "question": "Check whether a number is an Armstrong number.",
+      "topic": "Number Problems",
+      "answer": "An Armstrong number equals the sum of its digits, each raised to the power of the number of digits. 153 is one: 1³ + 5³ + 3³ = 153.\n\nCount the digits first, either by converting to a string or by dividing by 10 repeatedly. Then extract each digit with % 10, add digit^count to a running sum, and divide by 10. Finally compare the sum with the original number, so keep a copy before you modify it.\n\nTime is O(d), where d is the number of digits. The usual bug is using a fixed power of 3, which only works for three-digit numbers; 9474 is a four-digit Armstrong number."
+    },
+    {
+      "question": "Rotate an array to the right by k positions.",
+      "topic": "Arrays",
+      "answer": "First take k modulo n, because rotating by n leaves the array unchanged and k can be larger than n.\n\nThe neat in-place method uses three reversals: reverse the whole array, reverse the first k elements, then reverse the remaining n − k elements. For [1,2,3,4,5] with k = 2: reverse all gives [5,4,3,2,1], reverse the first two gives [4,5,3,2,1], reverse the rest gives [4,5,1,2,3].\n\nThat is O(n) time and O(1) extra space. The alternative of copying into a new array at index (i + k) % n is also O(n) but uses O(n) space. Forgetting k % n is the most common reason for failing hidden tests."
+    },
+    {
+      "question": "Find the first non-repeating character in a string.",
+      "topic": "Strings / Hashing",
+      "answer": "Make two passes. In the first, count the frequency of every character in a hash map, or in an int array of size 256 for ASCII. In the second pass, go through the string in its original order and return the first character whose count is 1.\n\nThe second pass must follow the string's order, not the map's, or you may return the wrong character. Time is O(n) and space is O(1) for a fixed alphabet.\n\nFor \"swiss\", the counts are s:3, w:1, i:1, so the answer is 'w'. If no character is unique, return or print whatever the problem specifies, often -1."
+    },
+    {
+      "question": "Print all prime numbers up to n.",
+      "topic": "Number Problems",
+      "answer": "Checking each number by trial division up to its square root works, but for large n the Sieve of Eratosthenes is the expected answer.\n\nCreate a boolean array of size n + 1, all marked true, then set 0 and 1 to false. For each i from 2 while i × i ≤ n, if i is still marked prime, mark every multiple of i starting from i × i as not prime. Finally print every index still marked true.\n\nThe sieve runs in O(n log log n) time with O(n) space. Starting the inner loop at i × i, not 2 × i, is the detail interviewers listen for, because smaller multiples were already marked by smaller primes."
+    },
+    {
+      "question": "Find the sum of digits of a number repeatedly until a single digit remains.",
+      "topic": "Number Problems",
+      "answer": "The direct approach loops: while the number has more than one digit, replace it with the sum of its digits. For 9875: 9 + 8 + 7 + 5 = 29, then 2 + 9 = 11, then 1 + 1 = 2.\n\nThere is a constant-time formula called the digital root. For n > 0, the answer is 1 + (n − 1) % 9, and for n = 0 it is 0. For 9875, (9875 − 1) % 9 = 1, so the answer is 2, which matches.\n\nSubmit whichever you can explain confidently, but mentioning the O(1) formula, and why it works (a number and its digit sum leave the same remainder mod 9), stands out."
+    }
+  ],
+  "tips": [
+    "Practise reading input exactly as the problem describes, including multiple test cases and lines with several space-separated values. Input bugs fail more submissions than wrong logic.",
+    "Before submitting, test empty input, a single element, duplicates, negative numbers and the largest values allowed.",
+    "Use long or 64-bit integers whenever sums or products could exceed about two billion.",
+    "Solve the easier problem completely before attempting the harder one. Partial credit on both beats a perfect score on neither.",
+    "Know the standard patterns cold: two pointers, prefix sums, hashing for frequencies, and the sieve.",
+    "Be ready to explain your submitted code in the interview. Panels often ask why you chose your approach."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "amazon-sde1-dsa-interview",
+  "company": "Amazon",
+  "round": "SDE1 DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Amazon SDE1 DSA Interview Questions & Answers (2026)",
+  "description": "Amazon SDE1 coding interview questions — graphs, heaps, trees, DP and LRU cache — with the approach, complexity and follow-ups interviewers expect.",
+  "intro": "Amazon's SDE1 coding interviews test whether you can turn a medium-difficulty problem into clean, working code while explaining your thinking. Graphs, heaps, trees and hash maps dominate, and every round also includes Leadership Principles questions.",
+  "process": [
+    "Most candidates start with an online assessment, typically two coding problems plus a work style survey.",
+    "The interview loop usually has three or four rounds, each about an hour.",
+    "A typical round is 15–20 minutes of Leadership Principles questions followed by one or two coding problems.",
+    "You code in a shared editor without running the code, so you're expected to dry-run it yourself.",
+    "One interviewer is often a Bar Raiser from another team, who weighs whether you raise the hiring bar."
+  ],
+  "questions": [
+    {
+      "question": "Count the number of islands in a 2D grid of '1's (land) and '0's (water).",
+      "topic": "Graphs / DFS",
+      "answer": "Scan every cell. When you find a '1' that hasn't been visited, increment the island count and flood-fill from it with DFS or BFS, marking every connected land cell (up, down, left, right) as visited, for example by setting it to '0'.\n\nEach cell is visited a constant number of times, so time is O(m × n). Space is O(m × n) in the worst case for the recursion stack or queue.\n\nMention that recursive DFS can overflow the stack on a huge all-land grid, so BFS with a queue is safer in production. Ask whether you may modify the input; if not, use a separate visited array. Follow-ups include counting distinct island shapes or handling a stream of land additions with union-find."
+    },
+    {
+      "question": "Design and implement an LRU cache with O(1) get and put.",
+      "topic": "Hash Map / Linked List",
+      "answer": "Combine a hash map with a doubly linked list. The map goes from key to list node, and the list keeps nodes in order of use, most recent at the head.\n\nget: look up the node; if found, move it to the head and return its value. put: if the key exists, update the value and move it to the head. Otherwise create a node at the head and add it to the map; if the size exceeds capacity, remove the tail node and delete its key from the map.\n\nDummy head and tail nodes remove edge cases when the list is empty. All operations are O(1). Interviewers often ask how you'd make it thread-safe; a single lock is the simple answer, with segmented locks for higher throughput."
+    },
+    {
+      "question": "Given a list of words, return the k most frequent words.",
+      "topic": "Heaps / Hashing",
+      "answer": "Count frequencies with a hash map. Then keep a min-heap of size k ordered by frequency, with ties broken by reverse alphabetical order so the right word gets evicted. Push each word; if the heap exceeds k, pop. Finally pop everything and reverse to get the most frequent first.\n\nTime is O(n log k) and space is O(n) for the counts.\n\nAn alternative is bucket sort: create buckets indexed by frequency from 1 to n and read from the highest bucket down, which is O(n) but needs care with the alphabetical tie-break. Clarify the tie rule with the interviewer early, since it is easy to get wrong."
+    },
+    {
+      "question": "Merge k sorted linked lists into one sorted list.",
+      "topic": "Heaps / Linked Lists",
+      "answer": "Put the head of each list into a min-heap keyed by node value. Repeatedly pop the smallest node, append it to the result, and push that node's next node if it exists.\n\nWith N total nodes, each push and pop costs O(log k), so time is O(N log k) and the heap uses O(k) space.\n\nAnother approach is divide and conquer: merge lists in pairs, then merge the results in pairs, which is also O(N log k) with no heap. Merging lists one by one into a growing result is O(N × k) and is the answer interviewers want you to improve on."
+    },
+    {
+      "question": "In a grid, fresh oranges next to rotten ones rot every minute. Return the minutes until no fresh orange remains, or -1 if impossible.",
+      "topic": "Graphs / Multi-source BFS",
+      "answer": "Use multi-source BFS. Put every initially rotten orange into the queue and count the fresh ones. Process the queue level by level, where each level is one minute: for each rotten orange, rot its fresh neighbours, decrement the fresh count and add them to the queue.\n\nWhen the queue empties, return the number of minutes elapsed if the fresh count is 0, otherwise -1.\n\nTime and space are O(m × n). Starting BFS from all sources at once is the key insight; running a separate BFS from each rotten orange is much slower. Be careful not to count a final minute in which nothing rotted."
+    },
+    {
+      "question": "Given heights of bars, compute how much rainwater they can trap.",
+      "topic": "Two Pointers",
+      "answer": "Water above each bar equals min(highest bar to its left, highest bar to its right) − its own height.\n\nThe O(1) space solution uses two pointers at both ends, plus leftMax and rightMax. Move the pointer with the smaller max inward. If leftMax < rightMax, the water at the left pointer is bounded by leftMax, so add leftMax − height[left] (after updating leftMax), and move left. Otherwise do the same on the right.\n\nThis is O(n) time and O(1) space. A simpler version precomputes leftMax and rightMax arrays in O(n) space; it's a good first answer before optimising, and explaining why the two-pointer version is correct is what earns credit."
+    },
+    {
+      "question": "Find the lowest common ancestor of two nodes in a binary tree.",
+      "topic": "Trees / Recursion",
+      "answer": "Recurse from the root. If the current node is null or equals either target, return it. Otherwise recurse into the left and right subtrees. If both return non-null, the current node is the LCA, because the targets are on different sides. If only one side returns non-null, pass that result up.\n\nTime is O(n) and space is O(h) for the recursion, where h is the tree height.\n\nThis assumes both nodes exist in the tree; if that isn't guaranteed, track whether each was actually found. For a binary search tree, you can do better by walking down from the root using the values: go left if both are smaller, right if both are larger, otherwise you've found the LCA."
+    },
+    {
+      "question": "Given a string and a dictionary, determine whether the string can be split into dictionary words.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i] be true if the first i characters can be segmented. dp[0] is true. For each i from 1 to n, check every j < i: if dp[j] is true and s[j..i) is in the dictionary (stored as a hash set), set dp[i] to true and stop checking.\n\nThe answer is dp[n]. This is O(n²) substring checks, each costing up to O(n) to hash, so about O(n³) in the worst case, but limiting j to the maximum dictionary word length makes it much faster in practice.\n\nPlain recursion without memoisation is exponential on inputs like \"aaaa…b\". A follow-up asks you to return all possible sentences, which needs backtracking with memoisation."
+    }
+  ],
+  "tips": [
+    "Prepare Leadership Principles stories as seriously as coding. Every round includes them, and they can decide the outcome.",
+    "Practise coding without running your code, then dry-run it on a small example out loud.",
+    "Prioritise graphs (BFS/DFS), heaps, trees, hash maps and common DP patterns.",
+    "Talk through a brute-force approach and its complexity before optimising.",
+    "Ask clarifying questions about input size, duplicates and edge cases before coding.",
+    "Write clean code with good names. Interviewers judge readability as well as correctness."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

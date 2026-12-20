@@ -1,0 +1,69 @@
+{
+  "slug": "meesho-backend-interview",
+  "company": "Meesho",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Meesho Backend Interview Questions & Answers (2026)",
+  "description": "Meesho backend interview questions — large catalogues, low-bandwidth users, cloud cost, bulk uploads, zero-downtime migrations and async I/O — with model answers.",
+  "intro": "Meesho serves a very large catalogue to price-conscious users, many on budget phones and patchy networks. Backend interviews test how you build services that are fast, cheap to run and reliable at scale.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover databases, caching, queues, performance and cost.",
+    "Many questions are framed around catalogues, sellers and orders.",
+    "Interviewers dig into systems you've built and the trade-offs you made.",
+    "Expect follow-ups on failure handling and monitoring."
+  ],
+  "questions": [
+    {
+      "question": "How would you store and serve a catalogue of tens of millions of products?",
+      "topic": "Data Modelling",
+      "answer": "Split the data by access pattern. The source of truth for products, variants, prices and stock lives in a relational or document database, sharded by product or seller ID.\n\nReads dominate, so serve product pages from a cache or a denormalised read store, rebuilt from change events whenever a product updates. Search and filtering go to a search engine such as Elasticsearch, fed by the same events.\n\nImages are stored in object storage and served through a CDN in several sizes.\n\nKeep frequently changing fields, such as price and stock, separate from rarely changing ones, such as descriptions, so updates don't invalidate everything. Accept that search results may lag the source of truth by seconds, and check price and stock again at checkout."
+    },
+    {
+      "question": "Many users are on low-end phones and slow 2G or 3G networks. How does that affect backend design?",
+      "topic": "Performance",
+      "answer": "Payload size matters most. Return only the fields each screen needs, paginate lists, compress responses with gzip or Brotli, and avoid deeply nested JSON.\n\nCut round trips: one well-designed API call per screen is better than five chatty ones, so an aggregation layer or backend-for-frontend helps.\n\nImages are the biggest cost: serve resized, compressed formats such as WebP, sized for the device, through a CDN with caching headers.\n\nDesign for flaky connections: idempotent writes so retries are safe, short timeouts with retries on the client, and cacheable responses so the app can show something offline.\n\nMeasure on real conditions, tracking p90 latency and payload size by network type rather than only averages from fast connections."
+    },
+    {
+      "question": "Your cloud bill has doubled. How would you reduce it without hurting reliability?",
+      "topic": "Cost Optimisation",
+      "answer": "First find where the money goes, by tagging resources per service and team.\n\nCompute: right-size instances using actual CPU and memory usage, autoscale with demand instead of sizing for peak, and use spot instances for fault-tolerant batch work.\n\nStorage: move old data to cheaper tiers, set retention on logs and backups, and delete orphaned volumes and snapshots.\n\nData transfer: keep chatty services in the same zone where possible and serve static content through a CDN.\n\nDatabases: add missing indexes, which reduces the instance size you need, and cache hot reads.\n\nCode: profile the hottest endpoints, since inefficient queries or serialisation often waste the most.\n\nMake cost visible per team, so savings are kept, and change one thing at a time while watching error rates and latency."
+    },
+    {
+      "question": "Sellers upload catalogues as CSV files with thousands of rows. How would you process them?",
+      "topic": "Batch Processing",
+      "answer": "Upload: the seller uploads the file directly to object storage using a pre-signed URL, so large files don't pass through API servers. The API creates a job record and returns a job ID.\n\nProcessing: a worker picks up the job, streams the file row by row instead of loading it all into memory, and validates each row: required fields, price ranges, category and image links. Valid rows are written in batches; invalid rows are collected with the reason.\n\nIdempotency: key each row by the seller's SKU, so re-uploading the same file updates products rather than duplicating them.\n\nFeedback: track progress on the job record and give the seller a downloadable report of failed rows they can fix and re-upload.\n\nLimit concurrent jobs per seller so one huge upload doesn't starve others."
+    },
+    {
+      "question": "How do you run database schema migrations without downtime?",
+      "topic": "Databases",
+      "answer": "Use the expand-and-contract pattern, so every step works with both the old and new code.\n\nTo rename a column, for example: add the new column, which is backward compatible. Deploy code that writes to both columns. Backfill the new column in small batches to avoid long locks. Switch reads to the new column. Stop writing the old one. Finally drop the old column.\n\nWatch for operations that lock big tables: adding a column with a default, or creating an index without the concurrent option, can block writes on some databases. Use online schema change tools or concurrent index creation for large tables.\n\nKeep each step deployable and reversible, and run migrations separately from code deploys so a failed migration doesn't take down a release."
+    },
+    {
+      "question": "When would you use batch processing, and when stream processing?",
+      "topic": "Data Processing",
+      "answer": "Batch processing handles data in large chunks on a schedule, such as a nightly job computing seller payouts or rebuilding recommendation models. It's simpler, easier to rerun and cheaper, but results are hours old.\n\nStream processing handles events as they arrive, using tools like Kafka with Flink or Kafka Streams. Use it when freshness matters: fraud detection, live inventory, trending products or real-time dashboards.\n\nStreaming adds complexity: out-of-order events, windowing, exactly-once processing and state management.\n\nMany systems use both: streaming for fresh, approximate results and batch for complete, correct ones that reconcile them later. Start with batch unless the business actually needs low latency, since a simpler pipeline is easier to keep correct."
+    },
+    {
+      "question": "Explain how async I/O differs from using a thread pool, and when each fits.",
+      "topic": "Concurrency",
+      "answer": "With a thread per request, each request holds a thread while it waits for the database or another service. Threads use memory and context switching costs CPU, so thousands of concurrent slow requests can exhaust the pool even when the CPU is idle.\n\nAsync I/O, using event loops, futures or coroutines, releases the thread while waiting, so a few threads can handle many concurrent requests. It suits I/O-heavy services such as API gateways and aggregators that call many downstream services.\n\nTrade-offs: async code is harder to read and debug, and a single blocking call on the event loop stalls everything. Virtual threads in modern Java give async-like scalability with simple blocking-style code.\n\nCPU-heavy work, such as image processing, needs a separate bounded pool either way."
+    },
+    {
+      "question": "How would you support product content in several Indian languages?",
+      "topic": "Internationalisation",
+      "answer": "Store text as UTF-8 throughout: database, APIs and search.\n\nModel translations separately from the base product, such as a table keyed by product ID and language code, so you can add languages without changing the schema. Fall back to the original language when no translation exists.\n\nThe client sends the preferred language, and APIs return the right version; cache keys must include the language.\n\nTranslation can be automated with machine translation for scale, with human review for high-traffic categories, and sellers can supply their own text.\n\nSearch is the hardest part: users may type in native scripts, transliterated English (Hinglish) or mixed text, so index transliterations and synonyms.\n\nAlso localise UI strings, numbers, dates and currency formatting."
+    }
+  ],
+  "tips": [
+    "Think about cost and low-end devices; Meesho's users and margins make both important.",
+    "Explain how you'd process large seller uploads asynchronously and safely.",
+    "Know zero-downtime migration patterns.",
+    "Be clear about when batch or streaming fits.",
+    "Use real numbers from your past systems where you can.",
+    "Discuss monitoring and failure handling, not just the happy path."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

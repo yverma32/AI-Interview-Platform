@@ -25,7 +25,25 @@ const staticRoutes = [
   { path: '/roast', changefreq: 'monthly', priority: '0.9' },
   { path: '/contact', changefreq: 'yearly', priority: '0.4' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8' },
+  { path: '/interview-questions', changefreq: 'weekly', priority: '0.8' },
 ];
+
+// Company × round pages. Unreviewed drafts are noindex, so they stay out of the sitemap too.
+function collectPseoPages() {
+  const dir = join(root, 'src/content/pseo');
+  let files = [];
+  try { files = readdirSync(dir).filter((f) => f.endsWith('.json')); } catch { return []; }
+  const pages = files.map((f) => ({ file: f, ...JSON.parse(readFileSync(join(dir, f), 'utf8')) }));
+  // Fail the build on a malformed page rather than ship a broken or thin one.
+  const required = ['slug', 'company', 'round', 'roundType', 'track', 'title', 'description', 'intro', 'process', 'questions', 'tips', 'updated'];
+  for (const p of pages) {
+    const missing = required.filter((k) => !p[k] || (Array.isArray(p[k]) && p[k].length === 0));
+    if (missing.length) throw new Error(`[pseo] ${p.file}: missing ${missing.join(', ')}`);
+    if (p.file !== `${p.slug}.json`) throw new Error(`[pseo] ${p.file}: slug "${p.slug}" does not match file name`);
+    if (p.questions.length < 8) throw new Error(`[pseo] ${p.file}: only ${p.questions.length} questions (min 8)`);
+  }
+  return pages.filter((p) => p.reviewed);
+}
 
 // Parse `slug` and `date` out of an MDX frontmatter block.
 function parseFrontmatter(raw) {
@@ -77,6 +95,9 @@ const entries = [
   ),
   ...collectPosts().map((p) =>
     urlEntry({ loc: `${SITE_URL}/blog/${p.slug}`, lastmod: p.date, changefreq: 'monthly', priority: '0.7' }),
+  ),
+  ...collectPseoPages().map((p) =>
+    urlEntry({ loc: `${SITE_URL}/interview-questions/${p.slug}`, lastmod: p.updated, changefreq: 'monthly', priority: '0.8' }),
   ),
 ];
 

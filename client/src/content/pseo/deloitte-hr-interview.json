@@ -1,0 +1,69 @@
+{
+  "slug": "deloitte-hr-interview",
+  "company": "Deloitte",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Deloitte HR Interview Questions & Answers (2026)",
+  "description": "Deloitte HR interview questions — why Deloitte, why consulting, teamwork, client handling, leadership, ethics and flexibility — with sample answers.",
+  "intro": "Deloitte's HR interview assesses communication, professionalism and fit for a client-facing consulting environment. Expect questions on teamwork, handling pressure, working with clients and your interest in Deloitte.",
+  "process": [
+    "The HR interview usually follows the technical round, and is sometimes combined with it.",
+    "Some drives include a group discussion before interviews.",
+    "Questions cover motivation, teamwork, leadership and ethics.",
+    "Interviewers assess communication and professional presence.",
+    "Location, joining dates and documents are confirmed at the end."
+  ],
+  "questions": [
+    {
+      "question": "Why do you want to join Deloitte?",
+      "topic": "Motivation",
+      "answer": "Show that you understand Deloitte's business: it's one of the Big Four professional services firms, offering audit, tax, consulting, risk advisory and technology services.\n\nExample: \"I'm interested in using technology to solve business problems, and Deloitte's consulting work spans many industries and technologies. Early in my career, that variety will help me learn quickly. I also value Deloitte's focus on learning and development and its collaborative culture.\"\n\nMention a specific service area that interests you, such as cloud transformation or cyber, to show you've researched the firm."
+    },
+    {
+      "question": "Why consulting rather than a product company?",
+      "topic": "Career Choice",
+      "answer": "Be honest and positive.\n\nExample: \"I enjoy understanding different problems and working with people, not just writing code. Consulting exposes me to many industries and technologies, and I'll learn how business decisions shape technical solutions. I think that breadth will make me a better technologist over time.\"\n\nAvoid criticising product companies. Focus on what you'll gain from consulting: variety, client interaction and faster exposure to business context."
+    },
+    {
+      "question": "Tell me about a time you worked in a team with a difficult member.",
+      "topic": "Teamwork",
+      "answer": "Use STAR and show empathy and problem solving.\n\nExample: \"In a group project, one member rarely joined meetings and missed deadlines. Instead of complaining, I spoke with him privately and learned he was juggling a part-time job. We moved meetings to evenings and gave him tasks with flexible timing, such as documentation and testing. His contribution improved, and we finished on time.\"\n\nAvoid blaming the other person. Show that you sought to understand, then found a practical solution."
+    },
+    {
+      "question": "How would you handle a client who is unhappy with your work?",
+      "topic": "Client Handling",
+      "answer": "Show professionalism and a structured approach.\n\n\"I'd listen carefully to understand exactly what they're unhappy with, without being defensive. I'd acknowledge their concern and clarify their expectations, since unhappiness often comes from a mismatch in expectations. Then I'd discuss a plan to fix it with my manager, agree on next steps and timelines with the client, and follow up to make sure they're satisfied. Afterwards, I'd reflect on what we could do differently to prevent it.\"\n\nIf you have a real example from an internship or a freelance project, use it."
+    },
+    {
+      "question": "Give an example of when you showed leadership.",
+      "topic": "Leadership",
+      "answer": "Example: \"As coordinator of our college technical fest, I led a team of 15 volunteers. Two weeks before the event, our main sponsor withdrew. I organised the team to approach local businesses, divided the list among us and prepared a short pitch. We secured enough sponsorship to run the event as planned.\"\n\nShow initiative, organising others and achieving a result under pressure. Leadership examples can come from college, sports, volunteering or internships."
+    },
+    {
+      "question": "What would you do if you were asked to do something you felt was unethical?",
+      "topic": "Ethics",
+      "answer": "Professional services firms depend on trust and integrity, so be clear.\n\n\"I'd first make sure I understood the request correctly; sometimes there's context I'm missing. If it still seemed unethical, I'd raise my concern respectfully with the person, and if needed escalate to my manager or use the firm's ethics channels. I wouldn't go ahead with something I believed was wrong.\"\n\nShow that you know firms have formal ethics processes and that you'd use them."
+    },
+    {
+      "question": "Are you comfortable with travel, relocation and changing projects?",
+      "topic": "Flexibility",
+      "answer": "Consulting often involves moving between projects and sometimes travelling to client sites.\n\nIf you're flexible: \"Yes, I see moving between projects as a great way to learn, and I'm comfortable with travel and relocation when needed.\"\n\nIf you have constraints, be honest: \"I'm open to travel. For relocation, I'd prefer Hyderabad or Bengaluru, but I'm flexible if the role requires it.\"\n\nHonesty about constraints helps the firm place you well."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show ambition that fits a consulting career.\n\nExample: \"I'd like to be a consultant who combines strong technical skills with an understanding of the business, trusted to lead parts of client engagements and guide junior team members. I'd also like to build expertise in an area such as cloud or data.\"\n\nAvoid saying you plan to leave for an MBA soon, unless you can explain how it fits a long-term path with the firm."
+    }
+  ],
+  "tips": [
+    "Understand Deloitte's service lines and the consulting business model.",
+    "Prepare STAR stories on teamwork, leadership, conflict and pressure.",
+    "Show client focus and professionalism in your answers.",
+    "Be clear and firm on ethics questions.",
+    "Be honest about travel and relocation preferences.",
+    "Dress and speak professionally; presence matters in consulting."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

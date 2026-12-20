@@ -1,0 +1,69 @@
+{
+  "slug": "swiggy-backend-interview",
+  "company": "Swiggy",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Swiggy Backend Interview Questions & Answers (2026)",
+  "description": "Swiggy backend interview questions — caching, sharding, Kafka, CAP, sagas, surge traffic and observability — with model answers for backend engineers.",
+  "intro": "Swiggy's backend interviews focus on running microservices at scale with sharp traffic peaks at lunch and dinner. Expect questions on caching, databases, messaging, distributed transactions and keeping services healthy under load.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover databases, caching, messaging, microservices and reliability.",
+    "Interviewers often ground questions in real scenarios, such as handling dinner-time peaks.",
+    "Expect follow-ups that test depth and trade-offs.",
+    "Past projects are discussed in detail, including decisions you made."
+  ],
+  "questions": [
+    {
+      "question": "What caching strategies do you know, and how do you keep a cache consistent with the database?",
+      "topic": "Caching",
+      "answer": "Cache-aside: the application reads from the cache, and on a miss reads the database and fills the cache. On writes, update the database and then delete the cache entry. This is the most common pattern.\n\nWrite-through: writes go to the cache and database together, so the cache is always fresh, at the cost of slower writes. Write-behind: writes go to the cache and are flushed to the database asynchronously, which is fast but risks losing data.\n\nConsistency: deleting rather than updating the cache on writes avoids races where an old value overwrites a new one. TTLs bound how stale data can get. For menus and restaurant details, a short TTL plus deletion on change usually works well.\n\nAlso handle cache stampedes on popular keys with request coalescing or slightly randomised expiry."
+    },
+    {
+      "question": "How do you shard a database, and how do you choose a shard key?",
+      "topic": "Databases",
+      "answer": "Sharding splits data across multiple database instances so each holds a subset, letting writes and storage scale beyond one machine.\n\nShard key choice is the most important decision. A good key spreads data and traffic evenly and keeps data that's queried together on the same shard. For orders, sharding by customer ID makes \"my orders\" queries single-shard; sharding by restaurant ID suits restaurant dashboards. You often need both, solved with a secondary index or a separate read model.\n\nStrategies: hash-based sharding spreads load evenly; range-based sharding makes range queries easy but risks hot spots, for example when sharding by date.\n\nCosts: cross-shard queries and transactions become hard, and resharding is painful, so consistent hashing or many logical shards mapped to fewer physical ones helps."
+    },
+    {
+      "question": "Explain Kafka partitions, consumer groups and ordering guarantees.",
+      "topic": "Messaging",
+      "answer": "A Kafka topic is split into partitions, each an ordered, append-only log. Producers choose a partition, usually by hashing a key, so all messages with the same key, such as an order ID, land in the same partition.\n\nKafka guarantees order only within a partition, not across a topic. So to process all events for an order in sequence, key messages by order ID.\n\nA consumer group shares the work: each partition is consumed by exactly one consumer in the group, so the number of partitions limits parallelism. Different groups consume the same topic independently.\n\nConsumers track offsets; committing an offset after processing gives at-least-once delivery, so handlers should be idempotent. Rebalancing happens when consumers join or leave, which can briefly pause consumption."
+    },
+    {
+      "question": "Explain the CAP theorem with a practical example.",
+      "topic": "Distributed Systems",
+      "answer": "The CAP theorem says that when a network partition occurs, a distributed system must choose between consistency (every read sees the latest write) and availability (every request gets a response). Partitions can't be avoided in real networks, so the real choice is what to give up during one.\n\nExamples from a delivery app: a restaurant's menu and ratings can favour availability; showing slightly stale data is better than an error. Payments and order placement favour consistency; it's better to reject a request than to charge twice or confirm an order the restaurant never received.\n\nPACELC extends this: even without partitions, systems trade latency against consistency. Most real systems choose different trade-offs for different data rather than one global choice."
+    },
+    {
+      "question": "How do you handle a transaction that spans multiple microservices, like order, payment and restaurant confirmation?",
+      "topic": "Microservices",
+      "answer": "Two-phase commit gives atomicity across services, but it's slow, blocks while waiting and couples services tightly, so it's rarely used between microservices.\n\nThe saga pattern breaks the transaction into local steps, each with a compensating action. Placing an order: create the order as pending, charge the payment, request restaurant confirmation. If the restaurant rejects, the compensations run: refund the payment and cancel the order.\n\nSagas can be choreographed, with each service reacting to events, or orchestrated, with a central coordinator directing the steps. Orchestration is easier to follow and debug for complex flows like orders.\n\nThe system is eventually consistent, so the UI must show intermediate states such as \"waiting for restaurant\". Every step and compensation must be idempotent."
+    },
+    {
+      "question": "How would you prepare a service for traffic that spikes several times over at dinner time?",
+      "topic": "Scalability",
+      "answer": "Capacity: autoscale stateless services on CPU and request metrics, and scale ahead of known peaks with scheduled scaling, because reactive autoscaling can lag behind a sudden spike.\n\nProtect dependencies: databases don't scale as easily, so lean on caching for reads, read replicas, and connection pooling.\n\nSmooth the load: move non-urgent work, such as analytics events and some notifications, onto queues processed asynchronously.\n\nDegrade gracefully: use load shedding and rate limits so that under extreme load, non-critical features such as recommendations are switched off while ordering keeps working. Feature flags help here.\n\nPrepare: load-test at peak-plus-margin traffic, and use circuit breakers so one slow dependency doesn't take everything down."
+    },
+    {
+      "question": "When would you use synchronous versus asynchronous communication between services?",
+      "topic": "Microservices",
+      "answer": "Synchronous calls (REST or gRPC) suit cases where the caller needs the answer to continue, such as checking whether a restaurant is open before showing checkout. They're simple to reason about, but they couple availability: if the callee is down or slow, the caller suffers too.\n\nAsynchronous messaging (queues or event streams) suits work that can happen later or that several services care about, such as sending a confirmation, updating analytics or notifying delivery assignment after an order is placed. It decouples services and absorbs spikes, but adds eventual consistency and makes debugging harder.\n\nFor synchronous calls, use timeouts, retries with backoff and circuit breakers. A common rule is to keep the user-facing critical path synchronous and minimal, and move everything else to events."
+    },
+    {
+      "question": "How would you debug a latency increase in a system of microservices?",
+      "topic": "Observability",
+      "answer": "Start with metrics: which endpoints got slower, since when, and whether it correlates with a deployment, traffic change or dependency.\n\nUse distributed tracing to follow slow requests across services. Traces show which service or call contributes the extra time, such as a database query or a downstream service.\n\nThen dig into that component: database slow query logs and query plans, connection pool exhaustion, garbage collection pauses, CPU throttling, or a cache whose hit rate dropped.\n\nCheck percentiles, not averages: p99 latency often reveals problems that averages hide.\n\nAfter fixing it, add an alert on the signal that would have caught it earlier. Good observability, meaning structured logs with request IDs, metrics and traces, is what makes this process quick."
+    }
+  ],
+  "tips": [
+    "Know caching patterns and cache consistency deeply.",
+    "Understand sharding, replication and shard key trade-offs.",
+    "Be comfortable explaining Kafka's partitioning and ordering.",
+    "Prepare to discuss sagas and eventual consistency in microservices.",
+    "Think about traffic peaks and graceful degradation.",
+    "Bring real examples from your own projects to support your answers."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

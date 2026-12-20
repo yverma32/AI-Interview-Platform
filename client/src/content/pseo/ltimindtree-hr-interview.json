@@ -1,0 +1,69 @@
+{
+  "slug": "ltimindtree-hr-interview",
+  "company": "LTIMindtree",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "LTIMindtree HR Interview Questions & Answers (2026)",
+  "description": "LTIMindtree HR interview questions — introductions, why LTIMindtree, relocation, teamwork, handling failure, learning attitude and career goals — with sample answers.",
+  "intro": "LTIMindtree's HR interview is usually short and friendly. It assesses communication, attitude and flexibility, and confirms practical details such as location and joining. Prepared, honest answers help you stand out.",
+  "process": [
+    "The HR interview usually follows the technical round.",
+    "It typically lasts 10–25 minutes.",
+    "Questions cover your background, motivation, teamwork and flexibility.",
+    "Location preferences, joining dates and documents are discussed.",
+    "Interviewers look for confidence, honesty and a positive attitude."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about yourself.",
+      "topic": "Introduction",
+      "answer": "Keep it brief and structured: education, technical skills, a project or achievement, and why you're interested in LTIMindtree.\n\nExample: \"I recently completed my B.Tech in computer science. I'm comfortable with Java, SQL and basic web development, and my final-year project was a library management system with online book reservations. I also led our college's coding club for a year. I'm interested in LTIMindtree because of its work in cloud and digital transformation for global clients.\"\n\nPractise until it sounds natural, not memorised."
+    },
+    {
+      "question": "What do you know about LTIMindtree?",
+      "topic": "Company Knowledge",
+      "answer": "Show that you've done basic research.\n\nKey points: LTIMindtree was formed in 2022 by merging Larsen & Toubro Infotech (LTI) and Mindtree, both part of the Larsen & Toubro group. It provides IT services, consulting and digital transformation across industries such as banking, manufacturing, retail and media, with clients worldwide.\n\nExample: \"LTIMindtree combines LTI's enterprise strengths with Mindtree's digital expertise, and works on areas such as cloud, data and AI for global clients. Being part of the L&T group also gives it a strong engineering reputation.\"\n\nCheck the latest company information before your interview."
+    },
+    {
+      "question": "Why should we hire you?",
+      "topic": "Value Proposition",
+      "answer": "Connect two or three of your strengths to what the role needs, with evidence.\n\nExample: \"I have a solid foundation in programming and databases, shown through my projects. I learn quickly: I picked up React in two weeks to build our project's frontend. I also work well in teams; as coding club lead, I organised weekly sessions and helped juniors prepare for contests. I'm eager to learn and ready to take on whatever technology the project needs.\"\n\nBe confident but not arrogant, and don't compare yourself to other candidates."
+    },
+    {
+      "question": "Are you willing to relocate to any LTIMindtree location?",
+      "topic": "Location",
+      "answer": "LTIMindtree has offices in several Indian cities, and freshers are often placed based on project needs.\n\nIf flexible: \"Yes, I'm willing to relocate to any location. I'm focused on learning and starting my career.\"\n\nIf you have a preference: \"I'm open to any location. Pune, Mumbai or Bengaluru would be ideal for me, but I'm flexible.\"\n\nBe honest; agreeing now and refusing a posting later reflects badly on you."
+    },
+    {
+      "question": "Tell me about a time you failed and what you learned.",
+      "topic": "Self-awareness",
+      "answer": "Choose a genuine example and focus on the lesson.\n\nExample: \"In my second year, I entered a coding competition without much preparation and solved only one problem out of five. I realised I'd been reading solutions instead of practising. I started solving problems regularly on my own and tracking my progress. A year later, I placed in the top 20 at an inter-college contest.\"\n\nShow responsibility, a clear lesson and how you changed your approach."
+    },
+    {
+      "question": "How do you handle working under pressure?",
+      "topic": "Work Style",
+      "answer": "Give a method and an example.\n\n\"I stay calm by breaking work into smaller tasks and prioritising what matters most. During my final semester, our project demo and exams fell in the same week. I made a day-by-day plan, completed the core project features first, and studied in focused blocks. Both went well.\"\n\nShow organisation and composure. Mentioning that you'd communicate early if a deadline was at risk shows maturity."
+    },
+    {
+      "question": "Do you prefer working alone or in a team?",
+      "topic": "Teamwork",
+      "answer": "Show that you can do both, with a slight emphasis on teamwork, since most project work is collaborative.\n\nExample: \"I'm comfortable with both. I like focusing independently on a well-defined task, but I enjoy working in teams because ideas improve with discussion and we can achieve more together. In my final-year project, I worked on my own module independently but met the team regularly to integrate our work and solve problems together.\"\n\nAvoid saying you strongly dislike either; both matter in a services company."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show realistic ambition and commitment.\n\nExample: \"I'd like to become a skilled engineer with expertise in a technology such as cloud or data engineering, trusted to own important parts of client projects and to mentor new joiners. I'd also like to keep earning relevant certifications as I grow at LTIMindtree.\"\n\nAvoid suggesting you'll leave soon, and keep your answer focused on growth and contribution."
+    }
+  ],
+  "tips": [
+    "Learn basic facts about LTIMindtree and the L&T group.",
+    "Prepare a natural one-minute introduction.",
+    "Use short STAR stories for failure, pressure and teamwork.",
+    "Be honest about location preferences and joining dates.",
+    "Show a positive attitude towards learning new technologies.",
+    "Prepare one or two questions for the interviewer."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

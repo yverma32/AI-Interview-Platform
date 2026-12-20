@@ -1,0 +1,69 @@
+{
+  "slug": "hcl-hr-interview",
+  "company": "HCLTech",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "HCLTech HR Interview Questions & Answers for Freshers (2026)",
+  "description": "HCLTech HR interview questions for freshers — company knowledge, hobbies, self-improvement, rejection and relocation — with natural sample answers.",
+  "intro": "HCLTech's HR round checks communication, attitude and commitment. Questions are mostly predictable, and interviewers look for genuine, specific answers rather than polished scripts.",
+  "process": [
+    "The HR interview follows the technical round, often on the same day.",
+    "It typically lasts 10–15 minutes.",
+    "Expect questions about yourself, HCLTech, your interests and flexibility on location and terms.",
+    "HR may confirm your academic records, gaps and backlogs.",
+    "Offers are issued after the selection process and document verification."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about HCLTech?",
+      "topic": "Company Knowledge",
+      "answer": "\"HCLTech was founded in 1976 by Shiv Nadar and is headquartered in Noida. It started in hardware and grew into one of India's largest IT services companies, working in software services, infrastructure management, engineering and R&D services, and digital transformation. It rebranded from HCL Technologies to HCLTech in 2022. I'm especially interested in its infrastructure and cloud work, which is an area I want to build skills in.\"\n\nThe hardware origins and its strength in infrastructure services make the answer specific to HCLTech."
+    },
+    {
+      "question": "Why do you want to join HCLTech?",
+      "topic": "Motivation",
+      "answer": "\"I want to work somewhere with strong engineering and infrastructure depth, and HCLTech is known for both. Its range, from software services to engineering and R&D work, means I can find the area I'm best at. I've also read about its focus on training freshers, and that matters to me because I want strong fundamentals before I specialise.\"\n\nKeep it to three reasons you can expand on if asked."
+    },
+    {
+      "question": "What are your hobbies?",
+      "topic": "Personality",
+      "answer": "Choose real hobbies and say what you get from them. Be ready for follow-up questions, so don't invent anything.\n\n\"I play badminton three or four times a week; it keeps me fit and clears my head after a long day. I also enjoy solving puzzles like Sudoku and chess problems, which I think helps with the patience I need for debugging. Recently I started a small blog where I explain programming concepts I've learned, which helps me understand them better.\"\n\nHobbies that show discipline, teamwork or learning make a good impression."
+    },
+    {
+      "question": "What is one thing you would like to improve about yourself?",
+      "topic": "Self-awareness",
+      "answer": "Name a genuine area and what you're doing about it.\n\n\"Public speaking. In my first college presentation I rushed and read from my slides. Since then I've volunteered to present in every group project and joined our college's debate club. I'm more comfortable now, but I still prepare a lot before speaking to large groups, and I want to keep improving because explaining work clearly to clients and teams will matter in my career.\"\n\nAvoid weaknesses that are central to the job, such as \"I'm not good with computers\"."
+    },
+    {
+      "question": "How would you handle it if you were not selected today?",
+      "topic": "Resilience",
+      "answer": "This tests maturity, not whether you'd be upset.\n\n\"I'd be disappointed, but I'd treat it as feedback. I'd think about which questions I struggled with, work on those areas, and keep applying, including to HCLTech in a future drive. During placements I didn't clear my first two interviews, and both times I identified gaps, once in SQL and once in explaining my project clearly, and fixed them. That's why I feel much better prepared today.\"\n\nA calm, constructive answer is what interviewers want to hear."
+    },
+    {
+      "question": "Are you comfortable with the terms of the offer, including any service agreement?",
+      "topic": "Offer Terms",
+      "answer": "Some fresher offers include a service agreement or training commitment. Terms vary by programme, so read your offer letter.\n\n\"Yes, in principle. I'm looking to build my career here for the long term, so a commitment period isn't a concern. I'd like to read the exact terms in the offer letter before signing, but I don't expect any issue.\"\n\nDon't agree to something you know you'll break, and ask HR if anything is unclear."
+    },
+    {
+      "question": "Are you willing to relocate to any of HCLTech's locations?",
+      "topic": "Flexibility",
+      "answer": "\"Yes. I'm open to any location, including Noida, Chennai, Bengaluru or wherever the project is. I lived away from home during college and adapted well. If I had a choice I'd prefer Noida because I have family nearby, but it won't affect my decision to join.\"\n\nGiving a reason for a preference is fine, as long as it's clearly not a condition."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "\"What kind of projects do freshers usually start on at HCLTech?\"\n\"Are there opportunities to get certified in areas like cloud during the first year?\"\n\nThese show interest in growing and contributing."
+    }
+  ],
+  "tips": [
+    "Learn HCLTech's basics: founder, Noida headquarters, hardware origins and the 2022 rebrand.",
+    "Talk about real hobbies and be ready for follow-up questions.",
+    "Prepare honest answers about self-improvement, failure and rejection.",
+    "Read about the offer terms before the interview.",
+    "Keep your answers consistent with your resume and technical round.",
+    "Speak clearly and keep answers under a minute."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

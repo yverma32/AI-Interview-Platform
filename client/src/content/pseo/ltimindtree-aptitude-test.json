@@ -1,0 +1,69 @@
+{
+  "slug": "ltimindtree-aptitude-test",
+  "company": "LTIMindtree",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "LTIMindtree Aptitude Test Questions & Answers (2026)",
+  "description": "LTIMindtree aptitude test questions — boats and streams, mixtures, compound interest, clocks, seating arrangements, data sufficiency and English — with worked solutions.",
+  "intro": "LTIMindtree, formed by the merger of Larsen & Toubro Infotech and Mindtree, typically screens freshers with an online assessment covering quantitative aptitude, logical reasoning and verbal ability, often with coding or technical sections. Practice and speed make the biggest difference.",
+  "process": [
+    "The online assessment typically includes quantitative, logical and verbal sections.",
+    "Coding or technical MCQ sections may be included, depending on the drive and role.",
+    "Sections are timed, and some tests have no negative marking, so attempt every question.",
+    "Shortlisted candidates move to technical and HR interviews.",
+    "Check the latest instructions for your drive, since patterns change."
+  ],
+  "questions": [
+    {
+      "question": "A boat goes 30 km downstream in 2 hours and returns in 3 hours. Find the speed of the boat in still water and the speed of the stream.",
+      "topic": "Boats and Streams",
+      "answer": "Downstream speed = 30 / 2 = 15 km/h. Upstream speed = 30 / 3 = 10 km/h.\n\nBoat speed in still water = (downstream + upstream) / 2 = (15 + 10) / 2 = 12.5 km/h.\n\nStream speed = (downstream − upstream) / 2 = (15 − 10) / 2 = 2.5 km/h.\n\nRemember: downstream speed = boat + stream; upstream speed = boat − stream. These two formulas solve almost every boats-and-streams question."
+    },
+    {
+      "question": "In what ratio must rice at ₹40 per kg be mixed with rice at ₹55 per kg to get a mixture worth ₹45 per kg?",
+      "topic": "Mixtures and Alligation",
+      "answer": "Use the alligation rule. Write the cheaper price (40) and the dearer price (55), with the mean price (45) between them.\n\nCheaper quantity : dearer quantity = (dearer − mean) : (mean − cheaper) = (55 − 45) : (45 − 40) = 10 : 5 = 2 : 1.\n\nCheck: 2 kg at ₹40 plus 1 kg at ₹55 costs ₹135 for 3 kg, which is ₹45 per kg.\n\nAlligation also works for mixing solutions of different concentrations and for average speeds over equal times."
+    },
+    {
+      "question": "Find the compound interest on ₹10,000 at 10% per year for 2 years, compounded annually.",
+      "topic": "Compound Interest",
+      "answer": "Amount = P × (1 + r/100)ⁿ = 10,000 × (1.1)² = 10,000 × 1.21 = ₹12,100.\n\nCompound interest = 12,100 − 10,000 = ₹2,100.\n\nSimple interest for the same period would be ₹2,000. The difference, ₹100, is the interest earned on the first year's interest: P × (r/100)² for two years.\n\nFor half-yearly compounding, halve the rate and double the number of periods: 5% for 4 periods."
+    },
+    {
+      "question": "What is the angle between the hour and minute hands of a clock at 3:40?",
+      "topic": "Clocks",
+      "answer": "Use the formula: angle = |30H − 5.5M|, where H is the hour and M the minutes.\n\nAt 3:40: |30 × 3 − 5.5 × 40| = |90 − 220| = 130°.\n\nWhy it works: the hour hand moves 30° per hour plus 0.5° per minute; the minute hand moves 6° per minute. The difference simplifies to 30H − 5.5M.\n\nIf the result exceeds 180°, subtract it from 360° to get the smaller angle. Related questions ask when the hands overlap or are at right angles."
+    },
+    {
+      "question": "Six people A, B, C, D, E and F sit in a row facing north. C is to the immediate right of B. A is at the left end. D sits next to both A and B. F is not next to C. Who sits at the right end?",
+      "topic": "Seating Arrangement",
+      "answer": "Number the seats 1 to 6 from left to right; for people facing north, their right is towards seat 6. A is in seat 1. D is next to both A and B, so D is in seat 2 and B in seat 3. C is immediately right of B, so C is in seat 4.\n\nThe remaining positions 5 and 6 go to E and F. F isn't next to C, so F can't be in position 5. So E is in position 5 and F in position 6.\n\nArrangement: A, D, B, C, E, F. F sits at the right end.\n\nDraw the seats and fill in the fixed clues first. Watch the wording: \"between\" doesn't always mean \"immediately between\", and a loose clue can allow several arrangements, so check that your answer is the only one possible."
+    },
+    {
+      "question": "Is x a positive number? Statement I: x² > 0. Statement II: x³ > 0. Which statements are sufficient?",
+      "topic": "Data Sufficiency",
+      "answer": "Statement I: x² > 0 only tells us x isn't zero; x could be positive or negative. Not sufficient.\n\nStatement II: x³ > 0 means x is positive, because cubing keeps the sign. Sufficient.\n\nAnswer: Statement II alone is sufficient, but Statement I alone isn't.\n\nIn data sufficiency, you don't need to find the value; just decide whether each statement, alone or together, answers the question definitively. Test with positive, negative, zero and fractional values."
+    },
+    {
+      "question": "Find the next term: 2, 6, 12, 20, 30, ?",
+      "topic": "Number Series",
+      "answer": "The differences are 4, 6, 8, 10, increasing by 2 each time. The next difference is 12, so the next term is 30 + 12 = 42.\n\nAnother way: each term is n × (n + 1): 1 × 2, 2 × 3, 3 × 4, 4 × 5, 5 × 6, so the next is 6 × 7 = 42.\n\nCheck differences first, then second differences, products of consecutive numbers, squares and cubes, and alternating patterns."
+    },
+    {
+      "question": "Identify the error: \"Neither the manager nor the employees was present at the meeting.\"",
+      "topic": "Verbal Ability / Grammar",
+      "answer": "With \"neither … nor\" and \"either … or\", the verb agrees with the subject closer to it. Here the closer subject is \"the employees\", which is plural, so the verb should be \"were\".\n\nCorrect: \"Neither the manager nor the employees were present at the meeting.\"\n\nOther common error types: subject-verb agreement with phrases in between (\"The list of items is long\"), incorrect prepositions (\"discuss about\" should be \"discuss\"), and tense consistency.\n\nReading regularly helps you notice errors that sound wrong."
+    }
+  ],
+  "tips": [
+    "Learn formulas for boats and streams, mixtures, interest and clocks.",
+    "Practise seating arrangement puzzles by drawing positions.",
+    "In data sufficiency, test several values, including negatives and zero.",
+    "Revise grammar rules for error-spotting questions.",
+    "Take timed mock tests to build speed.",
+    "Check your drive's instructions for negative marking."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

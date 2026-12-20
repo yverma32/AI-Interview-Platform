@@ -9,6 +9,7 @@ import './InterviewSetup.css';
 
 const EXPERIENCE_LEVELS = ['Junior (0-2 yrs)', 'Mid (2-5 yrs)', 'Senior (5+ yrs)', 'Lead / Architect'];
 const ROUND_TYPES = ['dsa', 'system_design', 'hr', 'tech', 'resume'];
+const TRACKS = ['service', 'startup', 'faang'];
 const TECHNOLOGIES = ['.NET', 'React', 'Java', 'Angular', 'Python', 'Node.js', 'SQL', 'AWS', 'Azure', 'Docker'];
 
 interface FieldErrors {
@@ -58,10 +59,11 @@ export default function RegisterPage() {
   // Where to go after signup: a friend's challenge, the round from a shared scorecard, or the dashboard.
   const challenge = searchParams.get('challenge');
   const round = searchParams.get('round');
+  const track = searchParams.get('track');
   const nextPath = challenge
     ? `/challenge/${encodeURIComponent(challenge)}`
     : round && ROUND_TYPES.includes(round)
-      ? `/interview/setup?round=${round}`
+      ? `/interview/setup?round=${round}${track && TRACKS.includes(track) ? `&track=${track}` : ''}`
       : '/dashboard';
   const navigate = useNavigate();
 
@@ -70,7 +72,7 @@ export default function RegisterPage() {
   // succeeded and we've moved to the resume step, isAuthenticated is true *because we
   // just signed up*; the resume step needs to render.
   if (!authLoading && isAuthenticated && step === 'form') {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={nextPath} replace />;
   }
 
   const passwordStrength = form.password ? getPasswordStrength(form.password) : null;

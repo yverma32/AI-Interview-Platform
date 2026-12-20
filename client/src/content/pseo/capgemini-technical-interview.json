@@ -1,0 +1,69 @@
+{
+  "slug": "capgemini-technical-interview",
+  "company": "Capgemini",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Capgemini Technical Interview Questions & Answers (2026)",
+  "description": "Capgemini technical interview questions for freshers on Java, OOP, DBMS, SQL vs NoSQL, HashMap internals and testing, with model answers to practise.",
+  "intro": "Capgemini's technical interview for freshers covers programming fundamentals, OOP, databases and testing, plus your project. Interviewers often follow up on one topic until you reach the edge of what you know, so understanding beats memorisation.",
+  "process": [
+    "Candidates who clear the online assessment are invited to an interview, often combining technical and HR questions.",
+    "The technical part typically lasts 20–30 minutes.",
+    "Expect questions on your project, a programming language, OOP, DBMS and software testing.",
+    "You may be asked to write a short program or explain code.",
+    "The HR discussion follows, sometimes with the same interviewer."
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between SQL and NoSQL databases?",
+      "topic": "Databases",
+      "answer": "SQL databases, such as MySQL and PostgreSQL, are relational. Data lives in tables with a fixed schema, relationships are expressed with foreign keys and joins, and they offer strong ACID transactions.\n\nNoSQL databases store data in other models: documents (MongoDB), key-value pairs (Redis), wide columns (Cassandra) or graphs (Neo4j). Schemas are flexible, and many are designed to scale horizontally across servers, sometimes trading strict consistency for availability.\n\nUse SQL when data is structured and relationships and transactions matter, such as banking or orders. Use NoSQL for flexible or rapidly changing data, very high write volumes, or caching."
+    },
+    {
+      "question": "Why doesn't Java support multiple inheritance with classes?",
+      "topic": "OOP / Java",
+      "answer": "Mainly to avoid the diamond problem. If class C extended both A and B, and both had a method greet() with different implementations, it would be ambiguous which one C inherits.\n\nJava avoids this by allowing a class to extend only one class but implement many interfaces. Since Java 8, interfaces can have default methods, which brings the diamond problem back in a limited form; Java resolves it by requiring the class to override the conflicting method explicitly, and it can call a specific one with A.super.greet().\n\nC++ does allow multiple inheritance and uses virtual inheritance to handle the diamond problem."
+    },
+    {
+      "question": "What does the static keyword mean in Java?",
+      "topic": "Java",
+      "answer": "static means something belongs to the class rather than to any instance.\n\nA static variable has one copy shared by all objects, such as a counter of how many objects were created. A static method can be called without an object, like Math.max(), but it can't access instance variables or use this. A static block runs once when the class is loaded, often to initialise static data. A static nested class doesn't need an instance of the outer class.\n\nThe main method is static so the JVM can call it without creating an object. Overusing static mutable state makes code hard to test and unsafe across threads."
+    },
+    {
+      "question": "How does a HashMap work internally in Java?",
+      "topic": "Data Structures",
+      "answer": "A HashMap stores entries in an array of buckets. To put a key, it calls the key's hashCode(), spreads the bits, and maps the result to a bucket index. The entry is stored in that bucket.\n\nIf two keys land in the same bucket, a collision, they are stored together, as a linked list, and since Java 8 the list becomes a balanced tree when it grows beyond eight entries, keeping lookups fast. To get a value, it finds the bucket by hash, then uses equals() to find the exact key.\n\nWhen the number of entries exceeds the capacity times the load factor (0.75 by default), the array doubles in size and entries are rehashed. That's why keys must override hashCode() and equals() consistently."
+    },
+    {
+      "question": "What is the difference between black-box and white-box testing?",
+      "topic": "Software Testing",
+      "answer": "Black-box testing checks behaviour without looking at the code. The tester knows the inputs and expected outputs, from requirements, and verifies the software meets them. Techniques include equivalence partitioning and boundary value analysis, such as testing an age field with 17, 18 and 60 if the valid range is 18 to 60.\n\nWhite-box testing is based on the internal code structure. Developers write tests to cover statements, branches and paths, typically as unit tests.\n\nBoth are needed. White-box testing catches logic errors inside the code, while black-box testing catches cases where the code works as written but doesn't do what the user needs."
+    },
+    {
+      "question": "What are the access modifiers in Java?",
+      "topic": "Java",
+      "answer": "There are four levels, from most to least restrictive.\n\nprivate: accessible only within the same class.\nDefault (no modifier, package-private): accessible within the same package.\nprotected: accessible within the same package and in subclasses, even in other packages.\npublic: accessible from anywhere.\n\nA good practice is to make fields private and expose behaviour through public methods, which is encapsulation. Top-level classes can only be public or package-private."
+    },
+    {
+      "question": "What is recursion, and what are its risks?",
+      "topic": "Programming Fundamentals",
+      "answer": "Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. Every recursive function needs a base case that stops the calls, and each call must move closer to it.\n\nFactorial is the simplest example: factorial(n) = n × factorial(n − 1), with factorial(0) = 1. Recursion fits naturally for trees, divide-and-conquer algorithms like merge sort, and backtracking.\n\nThe risks are stack overflow, since every call uses stack space, and repeated work, as in naive recursive Fibonacci, which is exponential. Memoisation fixes the repeated work, and converting to a loop fixes the stack depth."
+    },
+    {
+      "question": "What is the difference between DBMS and RDBMS?",
+      "topic": "DBMS",
+      "answer": "A DBMS is any software that stores and manages data, which can include file-based or hierarchical systems where data may not be organised in related tables.\n\nAn RDBMS is a type of DBMS that stores data in tables made of rows and columns, with relationships defined by keys. It supports SQL, enforces integrity constraints such as primary and foreign keys, supports normalisation to reduce redundancy, and provides ACID transactions and multi-user access.\n\nExamples of RDBMS are MySQL, PostgreSQL, Oracle and SQL Server. In practice, most databases people work with in enterprise projects are relational."
+    }
+  ],
+  "tips": [
+    "Revise Java fundamentals deeply: static, access modifiers, inheritance rules and collections.",
+    "Understand how HashMap works internally; it is a very common follow-up question.",
+    "Learn basic testing concepts, since Capgemini does a lot of testing and QA work.",
+    "Know when to choose SQL or NoSQL, with an example of each.",
+    "Prepare a clear explanation of your project and your contribution.",
+    "If you don't know an answer, say so and explain what you would do to find out."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

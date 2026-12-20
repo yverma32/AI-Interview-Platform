@@ -1,0 +1,69 @@
+{
+  "slug": "razorpay-system-design-interview",
+  "company": "Razorpay",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "Razorpay System Design Interview Questions (2026)",
+  "description": "Razorpay system design questions — payment gateway, payouts, ledger, reconciliation, subscriptions and fraud detection — with model answers and trade-offs.",
+  "intro": "Razorpay's system design round focuses on payments infrastructure, where correctness matters more than anything. Interviewers look for designs that never lose or duplicate money, handle unreliable banks gracefully, and scale through traffic spikes.",
+  "process": [
+    "System design rounds are standard for SDE2 and above, and sometimes appear for SDE1.",
+    "A round typically lasts about an hour.",
+    "Expect payments-domain problems, though general design questions also appear.",
+    "Interviewers focus on consistency, failure handling, idempotency and auditability.",
+    "Clarify requirements and scale first, then go deep on the hardest parts."
+  ],
+  "questions": [
+    {
+      "question": "Design a payment gateway.",
+      "topic": "System Design",
+      "answer": "Flow: the merchant creates an order; the customer chooses a method (card, UPI, netbanking) on a checkout page; the gateway routes the payment to an acquiring bank or UPI partner; the result comes back via a callback; the merchant is notified.\n\nComponents: an orders and payments service storing state in a relational database, with a strict state machine (created, authorized, captured, failed); a routing service choosing the best bank or partner based on success rates and cost; connectors for each bank's API; a webhook service; and a reconciliation service.\n\nReliability: idempotency keys on every API, timeouts treated as pending rather than failed, status checks for pending payments, and fallback routing when a bank degrades.\n\nSecurity: card data handled in a PCI DSS compliant vault with tokenisation. Everything is audited."
+    },
+    {
+      "question": "Design a payouts system that sends money to thousands of bank accounts.",
+      "topic": "System Design",
+      "answer": "Requirements: businesses send payouts (salaries, vendor payments, refunds) via API or bulk file; each payout must happen exactly once; status must be tracked.\n\nFlow: validate the request and beneficiary details, check the business has enough balance and reserve it, then queue the payout. Workers send payouts through banking channels such as IMPS, NEFT or UPI, chosen by amount, speed and availability.\n\nExactly once: each payout has an idempotency key from the client and a unique reference sent to the bank. Before retrying a timed-out payout, query the bank with that reference, because retrying blindly could pay twice.\n\nStatus: payouts move through queued, processing, processed, reversed or failed. Failures release the reserved balance.\n\nScale bulk uploads by processing files asynchronously, and rate-limit per bank channel."
+    },
+    {
+      "question": "Design a ledger for tracking money movement.",
+      "topic": "System Design",
+      "answer": "Use double-entry bookkeeping: every movement creates at least two entries, a debit from one account and a credit to another, that sum to zero. For a payment, debit the customer-funds account and credit the merchant's account, with a separate entry for fees.\n\nEntries are immutable and append-only. Mistakes are fixed with reversing entries, never by editing, which gives a complete audit trail.\n\nBalances: computing balances by summing all entries is slow, so maintain balance snapshots updated in the same transaction as the entries, or derive them periodically and verify against the entries.\n\nConsistency: write all entries of a transaction atomically, and enforce that they balance. Use integers in the smallest currency unit.\n\nRun regular checks that the sum of all accounts is zero, and that balances match entries."
+    },
+    {
+      "question": "Design a reconciliation system that matches internal records with bank settlement files.",
+      "topic": "System Design",
+      "answer": "Banks and payment networks send daily settlement files listing transactions they processed. Reconciliation ensures our records match theirs.\n\nIngestion: fetch files via SFTP or API, parse each bank's format into a standard record format, and store them.\n\nMatching: match bank records to internal payments by reference ID, then compare amount, status and date. Categories: matched; in our records only (perhaps not yet settled); in the bank's only (perhaps a missed callback); and mismatched amounts or statuses.\n\nResolution: automatic rules handle common cases, such as marking a payment successful if the bank shows it settled. Others go to an operations queue for manual review.\n\nScale: process large files in parallel partitions. Track reconciliation rates per bank as a health metric, since a sudden drop often signals a problem."
+    },
+    {
+      "question": "Design a subscriptions system for recurring payments.",
+      "topic": "System Design",
+      "answer": "Requirements: merchants create plans (monthly, yearly), customers subscribe with a mandate (card or UPI AutoPay), and charges happen automatically on schedule.\n\nSetup: the customer authorises a mandate with their bank, following RBI's rules for recurring payments, such as pre-debit notifications and limits above which extra authentication is needed.\n\nScheduling: store the next charge date for each subscription. A scheduler finds subscriptions due each day and enqueues charge jobs, spreading them out to avoid overloading banks.\n\nCharging: send pre-debit notifications in advance, charge using the mandate, and handle failures with retries over several days (dunning). After repeated failures, pause or cancel the subscription and notify the merchant.\n\nUse idempotency per billing cycle to avoid double charges, and handle plan changes with proration."
+    },
+    {
+      "question": "Design a real-time fraud detection system for payments.",
+      "topic": "System Design",
+      "answer": "Requirements: score each payment for fraud risk within tens of milliseconds, so it can be blocked, challenged or allowed before authorisation.\n\nFeatures: real-time features from a fast store, such as the number of payments from this card or device in the last hour, the number of distinct cards used by this device, and the merchant's recent failure rate. These are maintained by a stream processor reading payment events.\n\nScoring: combine rules, such as velocity limits and blocklists, with a machine learning model. Rules handle known patterns quickly; the model catches subtler ones.\n\nDecisions: low risk is allowed, medium risk triggers extra authentication, high risk is blocked.\n\nFeedback: chargebacks and confirmed fraud labels feed back into model training. Monitor false positives carefully, since blocking genuine customers loses merchants money too."
+    },
+    {
+      "question": "Design a payment links service.",
+      "topic": "System Design",
+      "answer": "Requirements: merchants create a link for an amount and share it by SMS, email or WhatsApp; customers pay through it; links can expire or be single-use.\n\nCreation: store link details (merchant, amount, description, expiry, customer details, status) and generate a short, unguessable ID for the URL.\n\nPayment: opening the link loads a hosted checkout page with the link's details. On payment, the link's status updates to paid; for single-use links, an atomic status update from active to paid ensures only one payment succeeds, even if the customer clicks twice.\n\nNotifications: send the link via notification services, and send reminders before expiry.\n\nScale: link pages are read-heavy, so cache link details, and serve the static checkout assets from a CDN. Track views and conversion for merchants."
+    },
+    {
+      "question": "How would you design the system to handle a bank's API becoming slow or unavailable?",
+      "topic": "Resilience",
+      "answer": "Bank downtime is routine in payments, so the system must degrade gracefully.\n\nDetection: track success rate and latency per bank and payment method in real time.\n\nCircuit breakers: when a bank's error rate crosses a threshold, stop sending it traffic for a short period, then test with a small share of requests before fully restoring it.\n\nRouting: send traffic to alternative acquirers or partners when available. A routing service picks the healthiest path using live success rates.\n\nTimeouts: use strict timeouts so slow banks don't tie up all worker threads, and isolate each bank's connections with separate thread pools (bulkheads).\n\nCustomer experience: show banks that are down as unavailable on checkout, and suggest alternative methods like UPI.\n\nTimed-out payments stay pending and are resolved later by status checks and reconciliation."
+    }
+  ],
+  "tips": [
+    "Prioritise correctness: no lost or duplicated money, ever.",
+    "Treat timeouts as unknown outcomes, never as failures.",
+    "Know double-entry ledgers, idempotency and reconciliation well.",
+    "Design for unreliable dependencies with circuit breakers, fallbacks and status checks.",
+    "Mention regulatory constraints such as PCI DSS and RBI rules where relevant.",
+    "Make everything auditable."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

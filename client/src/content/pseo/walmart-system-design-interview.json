@@ -1,0 +1,69 @@
+{
+  "slug": "walmart-system-design-interview",
+  "company": "Walmart Global Tech",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Walmart Global Tech System Design Interview Questions (2026)",
+  "description": "Walmart Global Tech system design questions — inventory across stores, order management, pricing, store pickup, demand forecasting and Black Friday traffic — with model answers.",
+  "intro": "Walmart runs one of the world's largest retail operations, across physical stores and online. Its system design questions focus on inventory, orders, pricing and supply chain systems that must stay accurate and available at huge scale.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often relate to retail, e-commerce and supply chain.",
+    "Interviewers expect requirements, high-level design and deep dives.",
+    "Low-level design may be tested in a separate round."
+  ],
+  "questions": [
+    {
+      "question": "Design an inventory system that tracks stock across thousands of stores and warehouses.",
+      "topic": "System Design",
+      "answer": "Data: stock per (location, item), with on-hand, reserved and in-transit quantities. Updates come from many sources: store sales at checkout, online orders, receiving shipments, returns and manual counts.\n\nArchitecture: each source publishes inventory events to a log such as Kafka, partitioned by location and item. An inventory service applies events to compute current stock, stored in a database sharded by location.\n\nAvailability for customers: online shoppers see availability from a read-optimised cache; reservations at checkout use the authoritative store with atomic updates.\n\nAccuracy: physical counts correct drift; track the difference between system and physical stock as a quality metric.\n\nStores may lose network connectivity, so store systems queue events locally and sync when reconnected."
+    },
+    {
+      "question": "Design an order management system for online orders fulfilled from stores or warehouses.",
+      "topic": "System Design",
+      "answer": "Order lifecycle: placed, payment authorised, sourced, picked, packed, shipped or ready for pickup, delivered, with cancellations and returns. Model it as a state machine with events.\n\nSourcing: choose fulfilment locations based on stock, distance, cost and capacity. One order may split across several locations, producing multiple shipments.\n\nServices: order service, payment service, sourcing, fulfilment and notifications, coordinated by events, with a saga for failure handling, such as releasing reservations and voiding authorisations if fulfilment fails.\n\nIdempotency: every step can be retried safely.\n\nCustomers see a clear order status, aggregated across shipments. Store the full event history for customer service and audits."
+    },
+    {
+      "question": "Design a pricing service that serves prices for millions of items across stores and online.",
+      "topic": "System Design",
+      "answer": "Prices vary by location, channel and time, with promotions, clearance and price-match rules.\n\nModel: base price per item and zone, plus price change records with effective start and end times, and promotion rules.\n\nWrites: pricing teams and automated systems schedule changes; a pipeline validates them, such as catching accidental huge discounts, and publishes them to caches before they take effect.\n\nReads: extremely high volume from product pages, carts and store checkouts. Serve from a cache keyed by (item, location) and precompute final prices where possible.\n\nConsistency: the price shown on a page should match the price at checkout. Lock the price in the cart for a period, or recheck and tell the customer when it changes.\n\nKeep a full audit of price changes."
+    },
+    {
+      "question": "Design online order with in-store pickup.",
+      "topic": "System Design",
+      "answer": "Ordering: availability shown per store; at checkout, reserve stock at the chosen store and let the customer pick a pickup time slot with capacity limits.\n\nStore fulfilment: orders appear in a picking app for store staff, batched to make picking efficient. Substitutions for missing items follow customer preferences, with their approval if needed.\n\nReadiness: when packed, orders move to a staging area and the customer is notified.\n\nArrival: the customer checks in through the app, sharing location as they approach, so staff bring the order out quickly.\n\nTimeouts: unclaimed orders after a set period are cancelled and refunded, returning stock to shelves.\n\nTrack timing metrics, such as pick time and wait time on arrival, per store."
+    },
+    {
+      "question": "Design a demand forecasting system for store replenishment.",
+      "topic": "System Design / Data",
+      "answer": "Inputs: historical sales per item and store, prices and promotions, seasonality, holidays, weather and local events.\n\nPipeline: daily batch jobs aggregate sales data into features; ML models forecast demand per item, store and day for the coming weeks. With millions of item-store combinations, training and inference must scale on distributed compute.\n\nReplenishment: forecasts combine with current stock, lead times and safety stock to generate orders to suppliers or distribution centres.\n\nFeedback: compare forecasts with actual sales and track error by category; alert on large misses.\n\nHuman overrides matter for new products or unusual events. Getting this right reduces both empty shelves and wasted stock, especially for perishables."
+    },
+    {
+      "question": "How would you prepare an e-commerce platform for Black Friday traffic?",
+      "topic": "Scalability",
+      "answer": "Forecast peak traffic from past years and planned promotions, then load-test the full checkout path well above that level.\n\nScale ahead: pre-provision capacity rather than relying on autoscaling reacting in time, and warm caches for promoted items.\n\nProtect the core: prioritise browsing, cart and checkout. Use feature flags to turn off non-essential features, such as some recommendations, under load. Apply rate limits and queues, such as a virtual waiting room for the hottest deals.\n\nHot items: atomic inventory reservation, possibly sharded counters, to avoid overselling.\n\nFreeze risky deployments in the weeks before, and staff an incident team with clear runbooks during the event.\n\nMonitor business metrics, such as orders per minute, alongside system metrics."
+    },
+    {
+      "question": "Design a returns system for items bought online or in stores.",
+      "topic": "System Design",
+      "answer": "Initiation: customers start a return online or at a store, choosing items and reasons. Eligibility rules check the return window, item category and condition requirements.\n\nMethods: return in store, ship back with a label, or keep the item for low-value goods where return shipping costs more than the item.\n\nRefunds: issued to the original payment method once the return is received, or immediately for trusted customers; record ledger entries and reverse any rewards.\n\nInventory: returned items are inspected and routed back to stock, to clearance, refurbishment or disposal.\n\nFraud: track return rates per customer and patterns such as returning used items. Return reasons feed back to product teams and suppliers."
+    },
+    {
+      "question": "Design a product catalogue that combines Walmart's own products with third-party marketplace sellers.",
+      "topic": "System Design",
+      "answer": "Products and offers are separate: a product describes the item (title, images, attributes) and offers are sellers' listings for it, with price, stock and shipping.\n\nMatching: new seller listings are matched to existing products using identifiers such as GTIN or UPC, plus text and image similarity, to avoid duplicates.\n\nData quality: the product's content is assembled from the most trusted sources, with moderation for prohibited items.\n\nBuy box: when several offers exist, choose which to show first, based on price, delivery speed and seller rating.\n\nStorage: products in a document store, offers in a database sharded by product, search index updated through change events.\n\nSellers integrate through APIs and bulk feeds."
+    }
+  ],
+  "tips": [
+    "Think about scale: thousands of stores, millions of items and huge peaks.",
+    "Design for offline stores and eventual consistency where it's acceptable.",
+    "Keep money and inventory updates atomic and idempotent.",
+    "Discuss peak-traffic preparation in detail.",
+    "Separate products from offers in marketplace designs.",
+    "State requirements and estimates before designing."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

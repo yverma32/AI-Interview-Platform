@@ -1,0 +1,69 @@
+{
+  "slug": "hcl-technical-interview",
+  "company": "HCLTech",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "HCLTech Technical Interview Questions & Answers (2026)",
+  "description": "HCLTech technical interview questions for freshers on OS, memory, networking, sorting, C and DBMS, with model answers to practise out loud.",
+  "intro": "HCLTech's technical interview leans on computer fundamentals: operating systems, networking and data structures, along with C or your main language. HCLTech does a lot of infrastructure work, so networking and OS questions are especially common.",
+  "process": [
+    "Candidates who clear the online test are invited to a technical interview.",
+    "It typically lasts 20–30 minutes, online or in person.",
+    "Expect questions on operating systems, networking, data structures, your main language and DBMS.",
+    "You may be asked to write a short program or explain an algorithm.",
+    "An HR interview follows for selected candidates."
+  ],
+  "questions": [
+    {
+      "question": "What is virtual memory, and how does paging work?",
+      "topic": "Operating Systems",
+      "answer": "Virtual memory gives each process the illusion of a large, private, contiguous address space, even if physical RAM is smaller or fragmented. Parts of a process that aren't in use can be kept on disk.\n\nPaging divides virtual memory into fixed-size pages and physical memory into frames of the same size. A page table maps each virtual page to a frame. When a process accesses a page that isn't in RAM, a page fault occurs, and the OS loads it from disk, possibly evicting another page using a policy such as LRU.\n\nThe benefits are isolation between processes and efficient use of memory. Too many page faults leads to thrashing, where the system spends more time swapping than working."
+    },
+    {
+      "question": "What is the difference between a router and a switch?",
+      "topic": "Networking",
+      "answer": "A switch connects devices within the same local network. It works at the data link layer (layer 2), learning the MAC addresses on each port and forwarding frames only to the port where the destination device is.\n\nA router connects different networks, for example your home network to your internet provider. It works at the network layer (layer 3), using IP addresses and routing tables to decide where to send packets next. Home routers typically also perform NAT, so many devices can share one public IP.\n\nIn short: switches move data within a network, routers move data between networks."
+    },
+    {
+      "question": "What is the difference between IPv4 and IPv6?",
+      "topic": "Networking",
+      "answer": "IPv4 addresses are 32 bits, written as four decimal numbers like 192.168.1.1, giving about 4.3 billion addresses. That pool has effectively run out, which is why NAT is used so widely.\n\nIPv6 addresses are 128 bits, written in hexadecimal groups like 2001:db8::1, giving a practically unlimited number of addresses. IPv6 also simplifies the packet header, removes the need for NAT in most cases, and supports automatic address configuration.\n\nBoth run side by side on today's internet, and many networks support both in a dual-stack setup."
+    },
+    {
+      "question": "What is the difference between malloc and calloc in C?",
+      "topic": "C Programming",
+      "answer": "Both allocate memory on the heap and return a pointer, or NULL if allocation fails.\n\nmalloc(size) allocates a block of the given number of bytes and leaves its contents uninitialised, so it contains garbage values.\n\ncalloc(count, size) allocates memory for an array of count elements of the given size and initialises every byte to zero. It is slightly slower because of the zeroing, and it also checks for overflow when multiplying count by size.\n\nMemory from either must be released with free(). realloc changes the size of an existing block. Always check the returned pointer for NULL before using it."
+    },
+    {
+      "question": "Compare quicksort and merge sort.",
+      "topic": "Algorithms",
+      "answer": "Both are divide-and-conquer algorithms with O(n log n) average time.\n\nMerge sort splits the array in half, sorts each half recursively and merges them. It is always O(n log n), even in the worst case, and it is stable, but it needs O(n) extra space for merging. It suits linked lists and external sorting of huge files.\n\nQuicksort picks a pivot, partitions the elements around it and sorts each side. It sorts in place with O(log n) stack space and is usually faster in practice thanks to good cache behaviour. But a bad pivot, such as always choosing the first element of a sorted array, makes it O(n²). Random or median-of-three pivots avoid that. Quicksort is not stable."
+    },
+    {
+      "question": "What is a foreign key, and what is referential integrity?",
+      "topic": "DBMS",
+      "answer": "A foreign key is a column in one table that refers to the primary key of another table. For example, orders.customer_id refers to customers.id, linking each order to a customer.\n\nReferential integrity means those references must always be valid: you can't insert an order with a customer_id that doesn't exist, and you can't delete a customer who still has orders, unless you specify what should happen.\n\nThose options are defined on the foreign key: ON DELETE CASCADE deletes the dependent orders too, SET NULL clears the reference, and RESTRICT blocks the delete. Choosing the right option prevents orphaned records."
+    },
+    {
+      "question": "What is an operating system, and what are its main functions?",
+      "topic": "Operating Systems",
+      "answer": "An operating system is software that manages the computer's hardware and provides services to applications. Programs ask the OS for resources instead of controlling hardware directly.\n\nIts main functions are process management (creating processes and scheduling them on the CPU), memory management (allocating memory and managing virtual memory), file system management (organising data on disks), device management (talking to hardware through drivers), and security and access control.\n\nExamples include Windows, Linux and macOS for desktops and servers, and Android and iOS for phones. Most servers that run enterprise applications use Linux."
+    },
+    {
+      "question": "What is a pointer to a pointer in C, and when is it used?",
+      "topic": "C Programming",
+      "answer": "A pointer to a pointer stores the address of another pointer. If int x = 5; int *p = &x; int **pp = &p; then *pp gives p, and **pp gives the value of x.\n\nIt has three common uses. First, a function that needs to change a caller's pointer, such as allocating memory for it, takes a pointer to that pointer. Second, dynamic two-dimensional arrays, where an int** points to an array of row pointers. Third, arrays of strings, such as the argv parameter of main, which is a char**.\n\nDrawing boxes for each variable and arrows for each address makes these questions much easier to answer."
+    }
+  ],
+  "tips": [
+    "Revise operating systems thoroughly: processes, scheduling, memory, paging and deadlocks.",
+    "Prepare networking basics, since HCLTech has a large infrastructure services business.",
+    "Know C pointers and memory functions if C is on your resume.",
+    "Be ready to compare sorting algorithms and their complexities.",
+    "Prepare a clear explanation of your project and your role.",
+    "Use simple examples and diagrams to explain concepts."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

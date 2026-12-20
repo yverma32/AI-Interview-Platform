@@ -1,0 +1,69 @@
+{
+  "slug": "ltimindtree-technical-interview",
+  "company": "LTIMindtree",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "LTIMindtree Technical Interview Questions & Answers (2026)",
+  "description": "LTIMindtree technical interview questions — Java and Python basics, OOP, SQL, normalisation, OS scheduling, cloud, Git and project discussion — with model answers.",
+  "intro": "LTIMindtree's technical interview for freshers checks core programming knowledge, computer science fundamentals and your projects. Expect straightforward questions, but be ready for follow-ups that test whether you really understand your answers.",
+  "process": [
+    "The technical interview usually lasts 20–40 minutes.",
+    "Questions cover a programming language, OOP, DBMS, OS and basic cloud concepts.",
+    "You may be asked to write a short program or SQL query.",
+    "Interviewers explore your projects and any internships.",
+    "Some drives combine technical and HR interviews."
+  ],
+  "questions": [
+    {
+      "question": "Write a program to reverse a string without using built-in reverse functions.",
+      "topic": "Programming",
+      "answer": "Convert the string to a character array and swap characters from both ends, moving towards the centre.\n\nchar[] c = s.toCharArray(); int i = 0, j = c.length − 1; while (i < j) { char t = c[i]; c[i] = c[j]; c[j] = t; i++; j−−; } return new String(c);\n\nTime is O(n); space is O(n) for the array, since Java strings are immutable.\n\nAlternatives: build the result by iterating from the end with a StringBuilder, or use recursion, though recursion uses O(n) stack space.\n\nFollow-ups: reverse each word in a sentence, or check whether a string is a palindrome."
+    },
+    {
+      "question": "What is the difference between a list and a tuple in Python?",
+      "topic": "Python",
+      "answer": "A list is mutable: you can add, remove or change elements after creating it. It's written with square brackets, such as [1, 2, 3].\n\nA tuple is immutable: once created, its elements can't be changed. It's written with parentheses, such as (1, 2, 3).\n\nBecause tuples are immutable, they can be used as dictionary keys or set elements, as long as their contents are hashable, while lists can't. Tuples are slightly faster and use less memory, and they signal that data shouldn't change, such as coordinates.\n\nUse lists for collections that change, such as items in a cart, and tuples for fixed groups of values, such as a function returning several results."
+    },
+    {
+      "question": "What is the difference between String, StringBuilder and StringBuffer in Java?",
+      "topic": "Java",
+      "answer": "String is immutable: every modification creates a new object. This makes strings safe to share and cache, but repeated concatenation in a loop creates many temporary objects and is slow.\n\nStringBuilder is mutable and efficient for building strings, such as in loops. It isn't thread-safe.\n\nStringBuffer is also mutable but its methods are synchronised, making it thread-safe but slower. It's rarely needed in modern code, since strings are usually built within a single thread.\n\nRule of thumb: use String for fixed text, StringBuilder for building strings and StringBuffer only when several threads modify the same buffer."
+    },
+    {
+      "question": "Write a SQL query to find duplicate email addresses in a users table.",
+      "topic": "SQL",
+      "answer": "SELECT email, COUNT(*) AS occurrences FROM users GROUP BY email HAVING COUNT(*) > 1;\n\nGROUP BY collects rows with the same email, and HAVING filters groups after aggregation; WHERE can't be used with aggregate functions such as COUNT.\n\nTo see the full duplicate rows: SELECT * FROM users WHERE email IN (SELECT email FROM users GROUP BY email HAVING COUNT(*) > 1);\n\nTo delete duplicates while keeping the lowest ID, use a window function such as ROW_NUMBER() partitioned by email, and delete rows numbered above 1.\n\nPrevent duplicates in future with a unique constraint on email."
+    },
+    {
+      "question": "Why do we normalise databases? What problems does it solve?",
+      "topic": "DBMS",
+      "answer": "Normalisation organises data into tables to reduce redundancy and avoid anomalies.\n\nWithout it, a single table storing orders with customer details repeats the customer's address on every order. Update anomaly: changing the address means updating many rows, and missing one leaves inconsistent data. Insert anomaly: you can't record a customer who hasn't ordered yet. Delete anomaly: deleting a customer's only order loses their details.\n\nNormalising into customers and orders tables, linked by customer ID, stores each fact once.\n\nThe trade-off: more joins in queries. Reporting systems sometimes denormalise deliberately for faster reads."
+    },
+    {
+      "question": "Explain common CPU scheduling algorithms.",
+      "topic": "Operating Systems",
+      "answer": "First come, first served (FCFS): processes run in arrival order. Simple, but a long process can make short ones wait (the convoy effect).\n\nShortest job first (SJF): runs the process with the shortest burst time next, minimising average waiting time, but it needs burst times in advance and can starve long processes.\n\nPriority scheduling: runs the highest-priority process first; ageing, which gradually raises the priority of waiting processes, prevents starvation.\n\nRound robin: each process gets a fixed time slice in turn, which is fair and responsive for interactive systems; the time slice size affects performance.\n\nModern operating systems use multilevel feedback queues that combine these ideas."
+    },
+    {
+      "question": "What is Git, and what is the difference between git merge and git rebase?",
+      "topic": "Version Control",
+      "answer": "Git is a distributed version control system that tracks changes to code, letting teams work in parallel on branches and combine their work.\n\nCommon commands: git clone, git add, git commit, git push, git pull, git branch and git checkout or git switch.\n\ngit merge combines another branch into the current one, creating a merge commit that preserves the full history of both branches.\n\ngit rebase moves your branch's commits on top of another branch, creating a linear history as if you'd started from the latest code. It rewrites commit history, so don't rebase commits others have already pulled.\n\nTeams choose based on whether they prefer complete history or a clean, linear one."
+    },
+    {
+      "question": "What challenges did you face in your project, and how did you solve them?",
+      "topic": "Project Discussion",
+      "answer": "Interviewers ask this to check that you really built what's on your resume.\n\nChoose a real technical challenge and explain it clearly: what went wrong, how you investigated, what you tried and what finally worked.\n\nExample: \"Our e-commerce project's product page loaded slowly because we fetched each product's images and reviews with separate database queries. I used query logging to find the issue, then rewrote the queries with joins and added pagination for reviews. Load time dropped from several seconds to under one second.\"\n\nMention what you learned, and be honest about what teammates contributed."
+    }
+  ],
+  "tips": [
+    "Revise one programming language in depth, including strings and collections.",
+    "Practise SQL with GROUP BY, HAVING and joins.",
+    "Know OS, DBMS and normalisation fundamentals.",
+    "Learn Git basics; most teams use it daily.",
+    "Prepare real stories about challenges in your projects.",
+    "Answer clearly and admit when you're unsure."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

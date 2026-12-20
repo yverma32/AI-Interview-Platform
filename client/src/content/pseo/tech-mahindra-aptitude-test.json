@@ -1,0 +1,69 @@
+{
+  "slug": "tech-mahindra-aptitude-test",
+  "company": "Tech Mahindra",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Tech Mahindra Aptitude Test Questions & Answers (2026)",
+  "description": "Tech Mahindra aptitude test questions — speed and distance, averages, percentages, permutations, coding-decoding, blood relations and English — with worked solutions.",
+  "intro": "Tech Mahindra's fresher hiring usually starts with an online assessment covering quantitative aptitude, logical reasoning and English, sometimes with an essay, a coding section or a personality test. Questions are of moderate difficulty and reward speed.",
+  "process": [
+    "The online test typically covers quantitative aptitude, logical reasoning and verbal ability.",
+    "Some drives include an essay writing section, a coding round or a psychometric test.",
+    "Sections are timed, so manage time carefully.",
+    "Shortlisted candidates move to technical and HR interviews.",
+    "The pattern can change between drives, so check the latest instructions."
+  ],
+  "questions": [
+    {
+      "question": "A train 240 m long passes a pole in 12 seconds. How long will it take to cross a platform 360 m long?",
+      "topic": "Speed, Time and Distance",
+      "answer": "Passing a pole means covering the train's own length: speed = 240 / 12 = 20 m/s.\n\nCrossing a platform means covering the train's length plus the platform's length: 240 + 360 = 600 m.\n\nTime = 600 / 20 = 30 seconds.\n\nUseful conversions: to convert km/h to m/s, multiply by 5/18; to convert m/s to km/h, multiply by 18/5. So 20 m/s is 72 km/h.\n\nFor two trains moving in opposite directions, add their speeds; in the same direction, subtract them."
+    },
+    {
+      "question": "The average of 5 numbers is 40. If one number is removed, the average becomes 38. What number was removed?",
+      "topic": "Averages",
+      "answer": "Total of 5 numbers = 5 × 40 = 200. Total of the remaining 4 = 4 × 38 = 152.\n\nRemoved number = 200 − 152 = 48.\n\nAverage problems almost always become easier when you convert averages to totals.\n\nA related type: when a newcomer raises a group's average, the newcomer's value is the new average plus the increase multiplied by the original group size. If 4 people average 40 and a fifth raises it to 42, the fifth is 42 + 2 × 4 = 50."
+    },
+    {
+      "question": "A number is first increased by 20% and then decreased by 20%. What is the net change?",
+      "topic": "Percentages",
+      "answer": "Take the number as 100. After a 20% increase: 120. After a 20% decrease: 120 × 0.8 = 96.\n\nThe net change is a 4% decrease.\n\nFormula for successive changes of a% and b%: a + b + (a × b / 100). Here, 20 + (−20) + (20 × −20 / 100) = −4%.\n\nThis is a common trap: equal percentage increases and decreases don't cancel out, because the second percentage applies to a different base."
+    },
+    {
+      "question": "In how many ways can the letters of the word LEADER be arranged?",
+      "topic": "Permutations",
+      "answer": "LEADER has 6 letters, with E appearing twice.\n\nNumber of arrangements = 6! / 2! = 720 / 2 = 360.\n\nDivide by the factorial of each repeated letter's count, because swapping identical letters doesn't create a new arrangement.\n\nVariations: arrangements where vowels are always together (treat the vowels as one block, then arrange inside the block), or where a word starts with a specific letter (fix it and arrange the rest)."
+    },
+    {
+      "question": "If COMPUTER is coded as RFUVQNPC, how is MEDICINE coded?",
+      "topic": "Coding-Decoding",
+      "answer": "A direct letter-by-letter shift doesn't fit, so try reversing. Reverse COMPUTER to get RETUPMOC, then shift each letter: R→R, E→F, T→U, U→V, P→Q, M→N, O→P, C→C. So the rule is: reverse the word, keep the first and last letters, and shift the middle letters forward by one.\n\nMEDICINE reversed is ENICIDEM. Keep E and M, and shift the middle letters NICIDE by one: OJDJEF.\n\nCode: EOJDJEFM.\n\nFor coding-decoding, check reversal, fixed shifts, alternating shifts and position-based patterns. Verify your rule on every letter before applying it."
+    },
+    {
+      "question": "Pointing to a man, a woman says, \"His mother is the only daughter of my mother.\" How is the woman related to the man?",
+      "topic": "Blood Relations",
+      "answer": "\"The only daughter of my mother\" is the woman herself.\n\nSo the man's mother is the woman. The woman is the man's mother.\n\nFor blood relation questions, break the sentence into parts from the end and simplify each phrase. Drawing a family tree, using symbols for male and female and lines for generations, prevents mistakes in longer puzzles.\n\nWatch for traps such as \"only son\" or \"only daughter\", which usually refer to the speaker or a specific person."
+    },
+    {
+      "question": "Find the odd one out: 8, 27, 64, 100, 125.",
+      "topic": "Number Logic",
+      "answer": "8 = 2³, 27 = 3³, 64 = 4³ and 125 = 5³ are all perfect cubes.\n\n100 is a perfect square but not a cube, so 100 is the odd one out.\n\nNote that 64 is both a square (8²) and a cube, which can distract you; the common property among most options decides the answer.\n\nFor odd-one-out questions, check for primes, squares, cubes, even and odd numbers, and divisibility patterns."
+    },
+    {
+      "question": "Choose the word closest in meaning to \"Meticulous\".",
+      "topic": "Verbal Ability",
+      "answer": "\"Meticulous\" means showing great attention to detail; very careful and precise.\n\nSynonyms: careful, thorough, painstaking, scrupulous.\n\nAntonyms: careless, sloppy, negligent.\n\nIn an options list such as (a) careless (b) thorough (c) quick (d) creative, the answer is (b) thorough.\n\nTech Mahindra tests often include an essay or written English section too. Practise writing clear, well-structured short essays of around 150–250 words, with an introduction, main points and a conclusion, and check grammar carefully."
+    }
+  ],
+  "tips": [
+    "Practise quant shortcuts for speed, percentages and averages.",
+    "Convert averages to totals and use 100 as a base for percentages.",
+    "Draw diagrams for blood relations and seating puzzles.",
+    "Practise short essay writing if your drive includes it.",
+    "Answer personality tests honestly and consistently.",
+    "Take timed mock tests to build speed."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

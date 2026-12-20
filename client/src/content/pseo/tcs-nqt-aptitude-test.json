@@ -1,0 +1,74 @@
+{
+  "slug": "tcs-nqt-aptitude-test",
+  "company": "TCS",
+  "round": "NQT Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "TCS NQT Aptitude Test Questions & Answers (2026)",
+  "description": "Practice TCS NQT aptitude questions with worked solutions: numerical ability, reasoning and verbal ability, plus how the sectional cutoffs work.",
+  "intro": "The NQT aptitude sections decide whether you get an interview call at all. They test speed on school-level maths, logical reasoning and English usage, and each section usually has its own cutoff, so one weak section can sink a strong total.",
+  "process": [
+    "You register for the NQT through the TCS NextStep portal and take the test online or at an assigned centre.",
+    "The Foundation part typically has three sections: Numerical Ability, Verbal Ability and Reasoning Ability.",
+    "An Advanced part, with harder quantitative and reasoning questions plus coding, is what makes you eligible for the higher-paying Digital and Prime roles.",
+    "Each section is timed separately; you cannot carry spare time from one section into the next.",
+    "Results are score-based, and your NQT score is shared with the interview panel."
+  ],
+  "questions": [
+    {
+      "question": "A train 240 m long passes a pole in 12 seconds. How long will it take to pass a platform 360 m long?",
+      "topic": "Speed and Distance",
+      "answer": "To pass a pole, the train covers only its own length. Speed = 240 / 12 = 20 m/s, which is 72 km/h.\n\nTo pass a platform it must cover its own length plus the platform: 240 + 360 = 600 m. Time = 600 / 20 = 30 seconds.\n\nThe trap in these questions is forgetting to add the train's length, or mixing m/s and km/h. Convert km/h to m/s by multiplying by 5/18, and m/s to km/h by multiplying by 18/5."
+    },
+    {
+      "question": "A shopkeeper marks an item 25% above cost price and gives a 10% discount. What is his profit percentage?",
+      "topic": "Profit and Loss",
+      "answer": "Take cost price as 100. Marked price = 125. After a 10% discount, selling price = 125 × 0.9 = 112.5.\n\nProfit = 12.5 on a cost of 100, so the profit is 12.5%.\n\nA quick shortcut for successive percentage changes: net change = a + b + ab/100. Here that is 25 − 10 + (25 × −10)/100 = 15 − 2.5 = 12.5%. Using 100 as the base price saves time on almost every profit and loss question."
+    },
+    {
+      "question": "A can finish a job in 12 days and B in 18 days. How long will they take working together?",
+      "topic": "Time and Work",
+      "answer": "A does 1/12 of the job per day and B does 1/18. Together they do 1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day.\n\nTime together = 36/5 = 7.2 days.\n\nA faster method is to take the total work as the LCM of 12 and 18, which is 36 units. A does 3 units a day and B does 2, so together 5 units a day, and 36 / 5 = 7.2 days. The LCM method avoids fractions and is easier under time pressure."
+    },
+    {
+      "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+      "topic": "Number Series",
+      "answer": "Look at the differences: 4, 6, 8, 10. They increase by 2, so the next difference is 12 and the next term is 30 + 12 = 42.\n\nAnother way to see it: each term is n × (n + 1). 1×2 = 2, 2×3 = 6, 3×4 = 12, 4×5 = 20, 5×6 = 30, so the next is 6×7 = 42.\n\nFor series questions, check differences first, then ratios, then squares and cubes, then alternating patterns. Most NQT series fall into one of those."
+    },
+    {
+      "question": "The ratio of the ages of A and B is 3 : 5. After 6 years the ratio will be 3 : 4. What are their present ages?",
+      "topic": "Ages",
+      "answer": "Let the ages be 3x and 5x. After 6 years: (3x + 6) / (5x + 6) = 3/4.\n\nCross-multiplying: 4(3x + 6) = 3(5x + 6), so 12x + 24 = 15x + 18, giving 3x = 6 and x = 2.\n\nPresent ages are 6 and 10. Check: in 6 years they will be 12 and 16, and 12 : 16 = 3 : 4.\n\nIn an MCQ you can often skip the algebra and test the options directly, which is faster."
+    },
+    {
+      "question": "Two dice are thrown together. What is the probability that the sum is 8?",
+      "topic": "Probability",
+      "answer": "There are 6 × 6 = 36 equally likely outcomes.\n\nThe pairs that sum to 8 are (2,6), (3,5), (4,4), (5,3) and (6,2): five outcomes. Note that (1,7) is impossible.\n\nProbability = 5/36.\n\nA useful pattern: for two dice, the number of ways to get sum s is s − 1 for s from 2 to 7, and 13 − s for s from 8 to 12. So sum 7 has the most ways (6), and sum 8 has 13 − 8 = 5."
+    },
+    {
+      "question": "If COMPUTER is coded as DPNQVUFS, how is LAPTOP coded?",
+      "topic": "Coding-Decoding",
+      "answer": "Compare letter by letter: C→D, O→P, M→N, P→Q, U→V, T→U, E→F, R→S. Each letter moves one step forward in the alphabet.\n\nApplying the same rule to LAPTOP: L→M, A→B, P→Q, T→U, O→P, P→Q, so the code is MBQUPQ.\n\nIn coding-decoding, check the shift on the first two or three letters, then confirm on one more before applying it. Common variations are a fixed shift, a reversed word, or opposite letters (A↔Z, B↔Y)."
+    },
+    {
+      "question": "What is the difference between compound and simple interest on ₹10,000 at 10% per annum for 2 years?",
+      "topic": "Interest",
+      "answer": "Simple interest = 10,000 × 10 × 2 / 100 = ₹2,000.\n\nCompound interest: amount = 10,000 × 1.1 × 1.1 = ₹12,100, so CI = ₹2,100.\n\nThe difference is ₹100.\n\nShortcut for two years: CI − SI = P × (r/100)². Here that is 10,000 × 0.01 = ₹100. Memorising this saves a full calculation, and the three-year version, P × (r/100)² × (3 + r/100), also comes up."
+    },
+    {
+      "question": "Choose the correct option: \"Neither the manager nor the employees ___ aware of the change.\" (was / were)",
+      "topic": "Verbal Ability",
+      "answer": "The answer is \"were\".\n\nWith \"neither…nor\" and \"either…or\", the verb agrees with the subject closest to it. Here the nearer subject is \"employees\", which is plural, so the verb is \"were\". If the sentence were \"Neither the employees nor the manager\", the verb would be \"was\".\n\nSubject-verb agreement, articles, prepositions and tense consistency make up most NQT sentence-correction questions, so revise those rules rather than vocabulary lists."
+    }
+  ],
+  "tips": [
+    "Every section usually has its own cutoff. Spread your preparation evenly rather than maximising your best section.",
+    "Memorise shortcuts for percentages, successive discounts, CI − SI and time-and-work using LCM. They turn two-minute questions into thirty-second ones.",
+    "Practise with a timer from the first week. Accuracy without speed is not enough when each section is timed separately.",
+    "For verbal ability, focus on grammar rules and reading comprehension speed, not word lists.",
+    "Skip and come back. A hard question costs the same marks as an easy one, so never sink three minutes into one problem.",
+    "Attempt the Advanced section if you want Digital or Prime roles. That is where the pay gap is decided."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

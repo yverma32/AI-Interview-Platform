@@ -1,0 +1,69 @@
+{
+  "slug": "hcl-coding-round",
+  "company": "HCLTech",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "HCLTech Coding Round Questions & Solutions (2026)",
+  "description": "HCLTech coding questions for freshers — Fibonacci, large factorials, searching, sorting and strings — with approaches and complexity explained.",
+  "intro": "HCLTech's coding questions for freshers are mostly classic programming problems: number series, searching and sorting, string handling and arrays. They reward clean fundamentals and careful handling of edge cases and large numbers.",
+  "process": [
+    "Coding problems are commonly part of HCLTech's fresher assessment or the technical interview.",
+    "Online rounds typically have one or two problems with hidden test cases.",
+    "In interviews you may be asked to write code on paper or a shared screen and explain it.",
+    "Common languages such as C, C++, Java and Python are accepted.",
+    "Clear logic and correct complexity analysis matter as much as working code."
+  ],
+  "questions": [
+    {
+      "question": "Print the first n terms of the Fibonacci series.",
+      "topic": "Number Series",
+      "answer": "Start with a = 0 and b = 1. Print a, then repeatedly compute next = a + b, shift a = b and b = next, printing each term until you have n terms.\n\nThis is O(n) time and O(1) space. Plain recursion, fib(n) = fib(n − 1) + fib(n − 2), is exponential because it recomputes the same values; memoisation brings it back to O(n).\n\nHandle n = 0 and n = 1 separately, and switch to long, or a big-integer type, for large n, since Fibonacci numbers overflow a 32-bit int after the 46th term."
+    },
+    {
+      "question": "Compute the factorial of a large number like 50, which doesn't fit in any built-in integer type.",
+      "topic": "Big Number Arithmetic",
+      "answer": "50! has 65 digits, far beyond a 64-bit integer. Store the number as an array of digits, least significant first, starting with [1].\n\nTo multiply by each number from 2 to n, go through the digits: product = digit × multiplier + carry, store product % 10, and carry product / 10. After the last digit, append the remaining carry digit by digit. At the end, print the array in reverse.\n\nThe time is roughly O(n × d), where d is the number of digits. In Java or Python you can use BigInteger or Python's built-in integers, but interviewers asking this usually want the manual method."
+    },
+    {
+      "question": "Implement binary search on a sorted array.",
+      "topic": "Searching",
+      "answer": "Keep low = 0 and high = n − 1. While low ≤ high, compute mid = low + (high − low) / 2. If arr[mid] equals the target, return mid. If it is less, search the right half with low = mid + 1; otherwise search the left half with high = mid − 1. If the loop ends, return -1.\n\nThis is O(log n) time and O(1) space.\n\nTwo details interviewers check: using low + (high − low) / 2 instead of (low + high) / 2, which avoids integer overflow, and the loop condition low ≤ high, since using < misses a single remaining element."
+    },
+    {
+      "question": "Write bubble sort and explain its complexity.",
+      "topic": "Sorting",
+      "answer": "Bubble sort repeatedly passes through the array, swapping adjacent elements that are out of order. After each pass, the largest remaining element has bubbled to its final position at the end, so each pass can stop one element earlier.\n\nAdd a flag that records whether any swap happened in a pass. If none did, the array is sorted and you can stop early.\n\nThe worst and average time is O(n²), and the best case, with the flag on an already sorted array, is O(n). Space is O(1), and it is stable. Mention that for real data you would use an O(n log n) algorithm such as merge sort or the language's built-in sort."
+    },
+    {
+      "question": "Remove all vowels from a string.",
+      "topic": "Strings",
+      "answer": "Loop through the characters and append each one to a StringBuilder only if it is not a vowel. Check against both cases, \"aeiouAEIOU\", or lowercase the character before checking.\n\nThis is O(n) time and O(n) space for the output.\n\nFor \"HCLTech Interview\" the result is \"HCLTch ntrvw\". Using a set or a 128-element boolean array for the vowel check is cleaner than a long chain of if conditions. Repeatedly calling replace or deleting from the string in place can become O(n²)."
+    },
+    {
+      "question": "Find the intersection of two arrays.",
+      "topic": "Hashing",
+      "answer": "Put the elements of the first array into a hash set. Then go through the second array and collect each element that is in the set, removing it from the set as you go so duplicates aren't reported twice.\n\nThis is O(n + m) time and O(n) space.\n\nIf both arrays are already sorted, use two pointers instead: move the pointer with the smaller value, and record the value when they are equal. That uses O(1) extra space. Clarify whether duplicates should appear as many times as they occur in both arrays, since that changes the solution to use counts instead of a set."
+    },
+    {
+      "question": "Check whether a number is a perfect number.",
+      "topic": "Math",
+      "answer": "A perfect number equals the sum of its proper divisors. 28 is perfect: 1 + 2 + 4 + 7 + 14 = 28.\n\nInstead of checking every number up to n, loop i from 2 while i × i ≤ n. When i divides n, add both i and n / i to the sum, taking care not to add the square root twice. Start the sum at 1, since 1 is always a proper divisor (for n > 1).\n\nThis is O(√n) time. Handle n = 1 separately; it is not perfect. The first few perfect numbers are 6, 28, 496 and 8128, which make good test cases."
+    },
+    {
+      "question": "Count the frequency of each word in a sentence.",
+      "topic": "Strings / Hashing",
+      "answer": "Normalise the text first: convert to lowercase and remove or treat punctuation as separators. Then split on whitespace and count each word in a hash map.\n\nThis is O(n) time and O(k) space for k distinct words.\n\nFor \"the cat and the hat\" the counts are the: 2, cat: 1, and: 1, hat: 1. Splitting on a single space breaks on multiple spaces, so split on a whitespace pattern, and decide with the problem statement whether \"The\" and \"the\" count as the same word."
+    }
+  ],
+  "tips": [
+    "Know classic problems cold: Fibonacci, factorial, primes, palindromes, searching and sorting.",
+    "Be ready to discuss complexity and trade-offs of sorting algorithms.",
+    "Handle overflow with long or digit arrays for big numbers.",
+    "Write binary search carefully; off-by-one errors are common.",
+    "Practise writing code on paper, since some interviews ask for it.",
+    "Test edge cases such as empty strings, zero and single elements."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

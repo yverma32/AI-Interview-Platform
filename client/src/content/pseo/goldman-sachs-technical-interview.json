@@ -1,0 +1,69 @@
+{
+  "slug": "goldman-sachs-technical-interview",
+  "company": "Goldman Sachs",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "faang",
+  "title": "Goldman Sachs Technical Interview Questions & Answers (2026)",
+  "description": "Goldman Sachs technical interview questions — Java concurrency, collections, garbage collection, SQL, low-latency design, OOP and design patterns — with model answers.",
+  "intro": "Goldman Sachs technical interviews test computer science fundamentals and language depth, often in Java. Expect questions on concurrency, memory, collections, databases and object-oriented design, sometimes framed around trading or risk systems.",
+  "process": [
+    "Technical interviews typically last 45–60 minutes each.",
+    "Questions cover Java or C++ internals, OOP, concurrency, databases and OS.",
+    "You may write code or SQL live in a shared editor.",
+    "Interviewers dig into your projects and design choices.",
+    "Experienced candidates face system and low-level design questions."
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between synchronized, ReentrantLock and atomic classes in Java?",
+      "topic": "Concurrency",
+      "answer": "synchronized is built into the language: it locks an object's monitor, releases automatically when the block exits (even on exceptions), and is simple to use correctly.\n\nReentrantLock offers more control: tryLock with a timeout, interruptible waiting, an optional fairness policy, and multiple condition variables. You must release it in a finally block.\n\nAtomic classes, such as AtomicInteger and AtomicReference, use hardware compare-and-swap instructions for lock-free updates of single variables, which are fast under low contention.\n\nUse atomics for simple counters and flags, synchronized for straightforward critical sections, and ReentrantLock when you need timeouts, fairness or multiple conditions. For high-contention counters, LongAdder spreads updates across cells."
+    },
+    {
+      "question": "How does ConcurrentHashMap achieve thread safety without locking the whole map?",
+      "topic": "Java Collections",
+      "answer": "In modern Java, ConcurrentHashMap uses compare-and-swap to insert into empty buckets without locking, and locks only the first node of a bucket when modifying a non-empty one. Different buckets can be updated in parallel.\n\nReads are generally lock-free, using volatile reads, so they don't block writers.\n\nResizing is done cooperatively: threads that encounter a resize help move buckets to the new table.\n\nIt doesn't allow null keys or values, because null would be ambiguous with \"absent\" in concurrent code.\n\nCompound operations still need care: use computeIfAbsent, merge or putIfAbsent instead of a separate get followed by put, which isn't atomic."
+    },
+    {
+      "question": "Explain Java garbage collection and how you'd reduce GC pauses in a latency-sensitive application.",
+      "topic": "JVM",
+      "answer": "The JVM heap is divided into generations: most objects die young, so the young generation is collected frequently and cheaply, while surviving objects move to the old generation, collected less often.\n\nCollectors: G1 is the default and aims for predictable pause targets; ZGC and Shenandoah do most work concurrently, keeping pauses very short even with large heaps.\n\nTo reduce pauses in latency-sensitive systems such as trading: allocate less, by reusing objects, using primitive arrays instead of boxed collections, and avoiding temporary objects in hot paths; size the heap appropriately; choose a low-pause collector; and monitor with GC logs.\n\nSome ultra-low-latency systems aim for near-zero allocation in steady state, or use off-heap memory."
+    },
+    {
+      "question": "Why should financial calculations avoid floating-point types, and what do you use instead?",
+      "topic": "Numerics",
+      "answer": "Floating-point types such as double represent numbers in binary, so many decimal values, such as 0.1, can't be represented exactly. Errors accumulate: 0.1 + 0.2 is not exactly 0.3, and summing many transactions can drift by small amounts that matter in accounting.\n\nAlternatives: BigDecimal in Java, which stores exact decimal values with explicit scale and rounding modes; or integers in the smallest unit, such as cents, for speed.\n\nWith BigDecimal, construct from strings rather than doubles, specify rounding modes explicitly, and compare with compareTo rather than equals, since equals also compares scale.\n\nSome pricing calculations, such as risk models, do use doubles for speed where tiny errors are acceptable, but settlement amounts must be exact."
+    },
+    {
+      "question": "Write a SQL query to find each trader's total traded value and rank traders within each desk.",
+      "topic": "SQL",
+      "answer": "Assume tables trades(trade_id, trader_id, quantity, price) and traders(trader_id, desk).\n\nSELECT t.desk, t.trader_id, SUM(tr.quantity * tr.price) AS total_value, RANK() OVER (PARTITION BY t.desk ORDER BY SUM(tr.quantity * tr.price) DESC) AS desk_rank FROM traders t JOIN trades tr ON tr.trader_id = t.trader_id GROUP BY t.desk, t.trader_id;\n\nThe window function runs after grouping, so it can rank by the aggregated sum. PARTITION BY restarts the ranking for each desk.\n\nRANK leaves gaps after ties, DENSE_RANK doesn't, and ROW_NUMBER breaks ties arbitrarily; choose based on the requirement. Use a LEFT JOIN to include traders with no trades."
+    },
+    {
+      "question": "How would you design a low-latency system for processing market data?",
+      "topic": "System Design",
+      "answer": "Market data arrives as a very high rate of small messages, and processing delay directly affects trading decisions.\n\nTechniques: keep hot paths single-threaded per instrument or partition to avoid locks; pass messages through lock-free ring buffers, as in the LMAX Disruptor pattern; preallocate objects and avoid garbage collection in steady state; use efficient binary formats rather than JSON.\n\nAt the system level: pin threads to CPU cores, avoid context switches, use kernel-bypass networking where needed, and colocate servers near exchanges.\n\nMeasure latency percentiles, not averages, and test under realistic bursts, such as market open.\n\nResilience: handle gaps in sequence numbers by requesting retransmission, and have a failover feed."
+    },
+    {
+      "question": "Explain the Singleton pattern and how to make it thread-safe.",
+      "topic": "Design Patterns",
+      "answer": "A singleton ensures a class has exactly one instance with a global access point.\n\nThread-safe options in Java: eager initialisation (create the instance in a static field), which is simple but always creates it; the initialisation-on-demand holder idiom, using a static nested class that's loaded only on first use, which is lazy and thread-safe without locks; double-checked locking with a volatile field, which works but is easy to get wrong; and an enum with a single value, which also handles serialisation safely.\n\nCriticisms: singletons are global state, make testing harder and hide dependencies. Dependency injection with a single shared instance is often a better design."
+    },
+    {
+      "question": "Design classes for an order book that matches buy and sell orders.",
+      "topic": "Low-level Design",
+      "answer": "Core classes: Order (ID, side, price, quantity, timestamp), OrderBook per instrument, and a MatchingEngine.\n\nData structures: bids in a map sorted by price descending, asks sorted ascending; each price level holds a FIFO queue of orders for price-time priority. A hash map from order ID to order supports fast cancellation.\n\nMatching: when a buy arrives, while the best ask price ≤ the buy price and quantity remains, fill against the oldest order at that level, generating trades and removing filled orders. Any remainder rests on the book for limit orders; market orders don't rest.\n\nAdding an order at a new price level is O(log P) for P price levels; matching at the best price is O(1) per fill.\n\nEmit trade events to downstream systems."
+    }
+  ],
+  "tips": [
+    "Know Java concurrency and collections internals in depth.",
+    "Understand JVM memory and garbage collection tuning.",
+    "Never use floating point for money; explain why.",
+    "Practise SQL with window functions.",
+    "Prepare a low-level design such as an order book or LRU cache.",
+    "Connect your answers to finance use cases where relevant."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

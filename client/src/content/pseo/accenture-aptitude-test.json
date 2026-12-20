@@ -1,0 +1,69 @@
+{
+  "slug": "accenture-aptitude-test",
+  "company": "Accenture",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Accenture Aptitude Test Questions & Answers (2026)",
+  "description": "Accenture cognitive and technical assessment questions with answers: English, critical reasoning, MS Office, pseudocode, networking and cloud basics.",
+  "intro": "Accenture's first round, the Cognitive and Technical Assessment, is broader than most aptitude tests. Alongside English and reasoning, it asks about MS Office, pseudocode, networking, security and cloud, so candidates who only practise quant are caught out.",
+  "process": [
+    "Freshers typically apply for roles such as Associate Software Engineer through campus drives or Accenture's careers site.",
+    "The Cognitive Assessment usually covers English ability, critical reasoning and problem solving, and abstract reasoning.",
+    "The Technical Assessment usually covers common applications and MS Office, pseudocode, and networking, security and cloud fundamentals.",
+    "Candidates who clear it take a coding assessment and a communication assessment.",
+    "The final step is an interview with technical and HR questions."
+  ],
+  "questions": [
+    {
+      "question": "In MS Excel, what is the difference between COUNT and COUNTA?",
+      "topic": "MS Office",
+      "answer": "COUNT counts only cells that contain numbers. COUNTA counts every cell that is not empty, including text, numbers, dates, errors and formulas that return an empty string.\n\nSo for a range containing 10, \"abc\", 25 and an empty cell, COUNT returns 2 and COUNTA returns 3.\n\nRelated functions also come up: COUNTBLANK counts empty cells, and COUNTIF counts cells that meet a condition, such as =COUNTIF(A1:A10, \">50\")."
+    },
+    {
+      "question": "Which protocol is used to find the MAC address of a device from its IP address?",
+      "topic": "Networking",
+      "answer": "ARP, the Address Resolution Protocol.\n\nWhen a device wants to send data to an IP address on its local network, it broadcasts an ARP request asking who has that IP. The device with that IP replies with its MAC address, and the sender caches the mapping in its ARP table.\n\nCommon distractors in this question are DNS, which maps domain names to IP addresses, and DHCP, which assigns IP addresses to devices."
+    },
+    {
+      "question": "Which of these is a symmetric encryption algorithm: AES or RSA?",
+      "topic": "Security",
+      "answer": "AES is symmetric: the same secret key encrypts and decrypts the data. It is fast and is used to encrypt large amounts of data, such as files and network traffic.\n\nRSA is asymmetric: it uses a public key to encrypt and a private key to decrypt. It is slower and is mainly used for key exchange and digital signatures.\n\nIn practice HTTPS uses both: asymmetric cryptography to agree on a session key, then symmetric encryption like AES for the actual data."
+    },
+    {
+      "question": "What value does count have at the end? count = 0; for i = 1 to 5: for j = i to 5: count = count + 1",
+      "topic": "Pseudocode",
+      "answer": "The inner loop runs from j = i to 5, so it runs 5 times when i = 1, 4 times when i = 2, then 3, 2 and 1.\n\ncount = 5 + 4 + 3 + 2 + 1 = 15.\n\nIn general this pattern gives n(n + 1)/2. Nested loops where the inner loop depends on the outer variable are very common in pseudocode sections, so practise counting iterations carefully rather than assuming n × n."
+    },
+    {
+      "question": "Statements: All managers are employees. Some employees are engineers. Conclusion: Some managers are engineers. Does the conclusion follow?",
+      "topic": "Critical Reasoning",
+      "answer": "No, it does not follow.\n\nDraw it as circles. The managers circle sits inside the employees circle. The engineers circle overlaps the employees circle somewhere, but nothing says it overlaps the part where managers are. The engineers could be employees who are not managers.\n\nA conclusion follows only if it is true in every possible diagram. Since you can draw a valid diagram where no manager is an engineer, the conclusion is not definitely true."
+    },
+    {
+      "question": "Which cloud service model does Gmail represent?",
+      "topic": "Cloud",
+      "answer": "Gmail is SaaS, Software as a Service. You use complete software over the internet without managing any servers, platforms or updates.\n\nFor comparison, PaaS provides a platform to deploy your own code, such as Google App Engine, and IaaS provides virtual machines and storage, such as AWS EC2.\n\nA quick way to classify: if you only use the application, it's SaaS; if you deploy code, it's PaaS; if you manage operating systems, it's IaaS."
+    },
+    {
+      "question": "Choose the word closest in meaning to \"meticulous\".",
+      "topic": "English Ability",
+      "answer": "Meticulous means showing great attention to detail; very careful and precise. The closest options are words like careful, thorough or precise.\n\nDistractors often include words that sound related but differ in meaning, such as \"meddlesome\" or \"miraculous\".\n\nIf you don't know a word, try using it in a sentence you've heard, or think of related forms. You cannot study every word, so focus on the most common test vocabulary and on reading comprehension speed."
+    },
+    {
+      "question": "In Excel, which keyboard shortcut turns filters on or off for a data range?",
+      "topic": "MS Office",
+      "answer": "Ctrl + Shift + L toggles filters (AutoFilter) on the selected range or table.\n\nOther shortcuts worth knowing for this section: Ctrl + T to create a table, Ctrl + ; to insert today's date, F4 to toggle absolute references while editing a formula, and Ctrl + Arrow keys to jump to the edge of a data region.\n\nThe MS Office questions are quick marks for anyone who has used Excel, Word and PowerPoint, so spend an hour revising common functions, formatting features and shortcuts."
+    }
+  ],
+  "tips": [
+    "Do not skip the technical topics. MS Office, networking, security and cloud basics are scored questions most aptitude books ignore.",
+    "Revise common Excel functions such as VLOOKUP, COUNTIF, SUMIF and IF, plus everyday shortcuts.",
+    "Learn networking basics: OSI layers, common protocols like ARP, DNS, DHCP and HTTP, and what a firewall does.",
+    "Practise syllogisms with Venn diagrams. A conclusion follows only if every possible diagram supports it.",
+    "Trace pseudocode line by line with a table of variable values.",
+    "Prepare for the communication assessment by practising reading aloud and speaking clearly into a microphone."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "oracle-dsa-interview",
+  "company": "Oracle",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Oracle DSA Interview Questions & Answers (2026)",
+  "description": "Oracle coding interview questions — linked lists, trees, strings, matrices, heaps, binary search and DP — with clear solutions and complexity.",
+  "intro": "Oracle's coding rounds test classic data structures and algorithms, usually of easy-to-medium difficulty, alongside CS fundamentals such as databases and operating systems. Interviewers value correct, clean code and clear explanations.",
+  "process": [
+    "The process often starts with an online assessment of coding and MCQs.",
+    "There are typically two to four technical rounds.",
+    "Rounds mix coding with questions on DBMS, OS, OOP and your projects.",
+    "Experienced roles may include system design.",
+    "A final round with a manager or HR covers fit and expectations."
+  ],
+  "questions": [
+    {
+      "question": "Reverse a linked list in groups of K nodes.",
+      "topic": "Linked Lists",
+      "answer": "Process the list in chunks. For each chunk, first check that K nodes remain; if not, leave the remaining nodes as they are. Otherwise, reverse the K nodes with the standard three-pointer method, then connect the previous chunk's tail to the new chunk head, and the new chunk tail to the next chunk.\n\nA dummy head node simplifies connecting the first chunk.\n\nTime is O(n); space is O(1) iteratively, or O(n / K) with recursion.\n\nFor 1→2→3→4→5 with K = 2, the result is 2→1→4→3→5. Clarify whether leftover nodes should be reversed; usually they aren't."
+    },
+    {
+      "question": "Print a binary tree's level order traversal, one level per line.",
+      "topic": "Trees / BFS",
+      "answer": "Use a queue. Start with the root. While the queue isn't empty, record its current size, which is the number of nodes in this level, then dequeue exactly that many nodes, printing their values and enqueuing their children. Print a line break after each level.\n\nTime is O(n); space is O(w), the maximum width.\n\nVariants built on the same template: right side view (last node per level), level averages, zigzag order and the maximum width of a level.\n\nA DFS that passes the depth and appends to a list per depth also works."
+    },
+    {
+      "question": "Group words that are anagrams of each other.",
+      "topic": "Hashing / Strings",
+      "answer": "Use a hash map from a canonical key to a list of words. The key can be the sorted word, such as \"aet\" for \"eat\", \"tea\" and \"ate\", or a count of each letter, such as a 26-length array converted to a string.\n\nSorting gives O(n × k log k) for n words of length k; counting gives O(n × k).\n\nReturn the map's values.\n\nClarify whether input can include uppercase letters or non-letters, which affects the key. This hashing-by-canonical-form idea applies widely, such as grouping shifted strings."
+    },
+    {
+      "question": "Search for a value in a matrix where each row and each column is sorted.",
+      "topic": "Matrices / Search",
+      "answer": "Start at the top-right corner. If the value equals the target, return true. If it's greater than the target, move left, since everything below in that column is larger. If it's smaller, move down, since everything to the left in that row is smaller.\n\nEach step removes a row or column, so it's O(m + n) time and O(1) space.\n\nThe bottom-left corner works symmetrically.\n\nIf the matrix is fully sorted, with each row starting after the previous row ends, treat it as one sorted array and binary search in O(log(m × n))."
+    },
+    {
+      "question": "Find the median of a stream of numbers at any time.",
+      "topic": "Heaps",
+      "answer": "Keep two heaps: a max-heap for the smaller half and a min-heap for the larger half. Insert each number into the max-heap, move its top into the min-heap, and if the min-heap becomes larger, move its top back. This keeps the halves balanced, with the max-heap holding the extra element when the count is odd.\n\nThe median is the max-heap top for an odd count, or the average of both tops for an even count.\n\nInsertion is O(log n) and finding the median is O(1).\n\nFollow-ups: a sliding-window median, which needs deletions, often handled with lazy deletion or balanced trees."
+    },
+    {
+      "question": "Find the minimum element in a sorted array that has been rotated.",
+      "topic": "Binary Search",
+      "answer": "Binary search comparing the middle element with the rightmost element. If nums[mid] > nums[high], the minimum is to the right of mid, so set low = mid + 1. Otherwise, the minimum is at mid or to its left, so set high = mid. When low equals high, that's the minimum.\n\nThis is O(log n).\n\nComparing with the right end rather than the left avoids an edge case where the array isn't rotated at all.\n\nWith duplicates, when nums[mid] equals nums[high] you can't tell which side holds the minimum, so decrement high; the worst case becomes O(n)."
+    },
+    {
+      "question": "Count the number of ways to climb n stairs taking one or two steps at a time.",
+      "topic": "Dynamic Programming",
+      "answer": "To reach step n, you came from step n − 1 or step n − 2, so ways(n) = ways(n − 1) + ways(n − 2), with ways(1) = 1 and ways(2) = 2. This is the Fibonacci sequence.\n\nKeep two variables and iterate: O(n) time, O(1) space.\n\nPlain recursion without memoisation is exponential, which interviewers expect you to recognise and fix.\n\nFollow-ups: steps of any size from a given set, which generalises to summing ways over each allowed step; a minimum-cost version where each step has a cost; and computing large n with matrix exponentiation in O(log n)."
+    },
+    {
+      "question": "Check whether a string of brackets is balanced.",
+      "topic": "Stacks",
+      "answer": "Use a stack. Push opening brackets. For a closing bracket, check that the stack isn't empty and its top is the matching opening bracket, then pop; otherwise the string is invalid. At the end, the string is valid only if the stack is empty.\n\nA map from closing to opening brackets keeps the code short.\n\nTime and space are O(n).\n\nEdge cases: an empty string is valid; a string that starts with a closing bracket is invalid; leftover opening brackets mean invalid. Follow-ups include the minimum number of additions to make it valid and the longest valid substring."
+    }
+  ],
+  "tips": [
+    "Practise classic problems thoroughly: linked lists, trees, stacks and heaps.",
+    "Revise DBMS and SQL, since Oracle interviews often include database questions.",
+    "Know OS concepts and OOP principles for the same rounds.",
+    "Explain the brute force first, then optimise.",
+    "Handle edge cases explicitly.",
+    "Be ready to discuss your projects in depth."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

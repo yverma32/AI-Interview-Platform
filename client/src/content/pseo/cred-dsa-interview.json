@@ -1,0 +1,69 @@
+{
+  "slug": "cred-dsa-interview",
+  "company": "CRED",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "CRED DSA Interview Questions & Answers (2026)",
+  "description": "CRED coding interview questions — backtracking, two pointers, permutations, matrix DFS, tries and tree traversals — with approaches and complexity explained.",
+  "intro": "CRED's problem-solving rounds emphasise clear thinking and high-quality code. Expect medium-difficulty problems, often involving backtracking, grids and trees, where interviewers pay close attention to code structure and naming as well as correctness.",
+  "process": [
+    "The process typically starts with a coding screen or online assessment.",
+    "There are usually one or two problem-solving rounds, plus a machine coding or low-level design round.",
+    "CRED places strong emphasis on code quality and craftsmanship.",
+    "Experienced roles include system design and backend depth rounds.",
+    "A culture round assesses ownership and attention to detail."
+  ],
+  "questions": [
+    {
+      "question": "Given a grid of letters, determine whether a word can be formed from adjacent cells without reusing a cell.",
+      "topic": "Backtracking",
+      "answer": "From every cell matching the first letter, run a DFS. At each step, check bounds and that the cell matches the next letter, then mark it visited (for example by temporarily replacing the letter), recurse into the four neighbours, and restore the cell afterwards. Return true when all letters are matched.\n\nWorst-case time is O(m × n × 4^L) for a word of length L, though pruning makes it much faster in practice. Space is O(L) for recursion.\n\nOptimisations worth mentioning: return early if the word has more of any letter than the grid; and search from the rarer end of the word first. For many words at once, build a trie and search all of them in one pass."
+    },
+    {
+      "question": "Generate all combinations of n pairs of balanced parentheses.",
+      "topic": "Backtracking",
+      "answer": "Build strings character by character, tracking how many opening and closing brackets have been used. You can add '(' if open < n, and ')' if close < open. When the string reaches length 2n, add it to the result.\n\nThese two rules guarantee every generated string is valid, so there's no need to generate everything and filter.\n\nThe number of results is the nth Catalan number, which grows roughly as 4ⁿ / n^1.5, and that dominates the running time. For n = 3 there are five results: ((())), (()()), (())(), ()(()) and ()()()."
+    },
+    {
+      "question": "Find the next lexicographically greater permutation of an array of numbers, in place.",
+      "topic": "Arrays",
+      "answer": "Scan from the right to find the first index i where nums[i] < nums[i + 1]. If there is none, the array is the last permutation, so reverse it to get the first.\n\nOtherwise, scan from the right again to find the first index j where nums[j] > nums[i], swap them, and reverse the suffix after i, which was in decreasing order.\n\nThis is O(n) time and O(1) space.\n\nFor [1, 2, 3] the next permutation is [1, 3, 2]; for [3, 2, 1] it's [1, 2, 3]; for [1, 1, 5] it's [1, 5, 1]. Use strict comparisons so duplicates are handled correctly."
+    },
+    {
+      "question": "Given heights of vertical lines, find two lines that hold the most water.",
+      "topic": "Two Pointers",
+      "answer": "Start with pointers at both ends. The area is min(height[left], height[right]) × (right − left). Record it, then move the pointer at the shorter line inward.\n\nMoving the taller line can never help, because the width shrinks and the height is still limited by the shorter line. Moving the shorter one is the only way to possibly find a larger area.\n\nThis is O(n) time and O(1) space, compared with O(n²) for checking every pair. Interviewers usually ask you to justify why skipping those pairs is safe, so prepare that explanation."
+    },
+    {
+      "question": "As a user types a search query, return up to three product suggestions for each prefix, in alphabetical order.",
+      "topic": "Tries / Binary Search",
+      "answer": "Sort the products. For each prefix, binary-search for the first product ≥ the prefix, then take up to three products from there that start with the prefix.\n\nThis is O(n log n) to sort, plus O(log n) per prefix for the binary search and O(L) to check matches.\n\nA trie approach stores, at each node, the top three products in sorted order passing through it, filled during insertion. Each prefix query is then a walk down the trie.\n\nThe sorted array approach is simpler and uses less memory; the trie suits cases where products are added continuously. For \"mouse\" typed against [\"mobile\", \"mouse\", \"moneypot\", \"monitor\", \"mousepad\"], the prefix \"mou\" returns [\"mouse\", \"mousepad\"]."
+    },
+    {
+      "question": "Return the zigzag level order traversal of a binary tree.",
+      "topic": "Trees / BFS",
+      "answer": "Do a normal BFS level by level, and keep a flag for direction. For each level, collect the values in a list; if the flag says right-to-left, reverse the list (or add values to the front of a deque). Flip the flag after each level.\n\nThis is O(n) time and O(w) space, where w is the maximum width.\n\nAn alternative uses two stacks, one for each direction, pushing children in alternating orders. The BFS with a reverse is simpler and less error-prone to write in an interview."
+    },
+    {
+      "question": "Find the length of the longest strictly increasing path in a matrix, moving up, down, left or right.",
+      "topic": "DFS / Memoisation",
+      "answer": "From each cell, the longest increasing path is 1 plus the longest path from any neighbour with a larger value. Because paths strictly increase, there are no cycles, so memoisation works.\n\nRun a DFS from every cell, caching the result per cell in a memo table. Each cell's value is computed once, so the total time is O(m × n), with O(m × n) space.\n\nAn alternative is topological sorting: treat edges as going from smaller to larger values and peel layers of cells with no smaller neighbours; the number of layers is the answer.\n\nWithout memoisation, the DFS is exponential, which is the main point of the question."
+    },
+    {
+      "question": "Return all subsets of a set of distinct numbers.",
+      "topic": "Backtracking",
+      "answer": "Backtracking: at each index, choose whether to include the element. Recurse with a current list, adding a copy of it to the result at each step, then for each remaining element, add it, recurse, and remove it.\n\nAn iterative approach starts with [[]], and for each number, adds it to a copy of every existing subset.\n\nA bitmask approach uses each number from 0 to 2ⁿ − 1, including element i when bit i is set.\n\nAll approaches produce 2ⁿ subsets, so the time is O(n × 2ⁿ). If the input contains duplicates, sort first and skip duplicate elements at the same recursion depth to avoid repeated subsets."
+    }
+  ],
+  "tips": [
+    "Write clean, well-structured code; CRED interviewers weigh craftsmanship heavily.",
+    "Practise backtracking problems with careful state restoration.",
+    "Justify greedy and two-pointer moves with a clear argument.",
+    "Prepare for a machine coding round with good class design and tests.",
+    "Use meaningful names and small functions even under time pressure.",
+    "Discuss complexity and possible optimisations for each solution."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

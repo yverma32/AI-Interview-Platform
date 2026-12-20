@@ -1,0 +1,69 @@
+{
+  "slug": "cognizant-genc-technical-interview",
+  "company": "Cognizant",
+  "round": "GenC Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Cognizant GenC Technical Interview Questions & Answers (2026)",
+  "description": "Cognizant GenC technical interview questions on Java, OOP, SQL, memory, multithreading and JavaScript, with model answers freshers can practise aloud.",
+  "intro": "The Cognizant GenC technical interview focuses on programming fundamentals, usually in Java, along with SQL and your project. GenC Next and GenC Pro candidates should expect deeper questions on data structures and problem solving.",
+  "process": [
+    "Candidates who clear the online assessment are invited to a technical interview, usually online.",
+    "It typically lasts 20–30 minutes.",
+    "It starts with your introduction and project, then covers your main language, OOP, SQL and core CS concepts.",
+    "You may be asked to write a short program or SQL query.",
+    "An HR interview follows for candidates who clear the technical round."
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between String, StringBuilder and StringBuffer in Java?",
+      "topic": "Java",
+      "answer": "String is immutable: every modification, such as concatenation, creates a new object. That makes strings safe to share and cache, but building a string in a loop creates many temporary objects.\n\nStringBuilder is mutable, so appending modifies the same object. It is fast and is the right choice for building strings in a single thread.\n\nStringBuffer is also mutable but its methods are synchronized, so it is thread-safe and slower. It's rarely needed today.\n\nFor example, concatenating 10,000 strings with + in a loop is O(n²), while StringBuilder.append is O(n) overall."
+    },
+    {
+      "question": "How does garbage collection work in Java?",
+      "topic": "Java",
+      "answer": "Java automatically frees memory for objects that are no longer reachable. An object is reachable if it can be accessed through a chain of references from a GC root, such as local variables on a thread's stack or static fields. Anything not reachable is garbage.\n\nMost JVMs use generational collection. New objects go into the young generation, which is collected often because most objects die young. Objects that survive several collections move to the old generation, which is collected less often.\n\nYou can't force garbage collection; System.gc() is only a request. Memory leaks are still possible in Java, for example when objects are kept in a static collection and never removed."
+    },
+    {
+      "question": "Can a constructor be private? Why would you do that?",
+      "topic": "OOP",
+      "answer": "Yes. A private constructor prevents other classes from creating instances directly.\n\nThe classic use is the Singleton pattern: the class has a private constructor and a static getInstance() method that creates the single instance once and returns it every time.\n\nOther uses are utility classes with only static methods, like java.lang.Math, where creating objects makes no sense, and static factory methods such as of() or valueOf(), which control how objects are created and can return cached instances.\n\nA class with only private constructors also cannot be subclassed, since a subclass constructor must call a superclass constructor."
+    },
+    {
+      "question": "What is the difference between WHERE and HAVING in SQL?",
+      "topic": "SQL",
+      "answer": "WHERE filters individual rows before grouping happens, so it cannot use aggregate functions. HAVING filters groups after GROUP BY, so it is where you use conditions on aggregates like COUNT or SUM.\n\nFor example, to find departments with more than five employees earning over 50,000:\n\nSELECT department, COUNT(*) FROM employees WHERE salary > 50000 GROUP BY department HAVING COUNT(*) > 5;\n\nWHERE first removes employees earning 50,000 or less, then GROUP BY groups the rest, then HAVING keeps only groups with more than five rows. Filtering in WHERE whenever possible is also more efficient, since fewer rows are grouped."
+    },
+    {
+      "question": "What is the difference between stack and heap memory?",
+      "topic": "Memory",
+      "answer": "The stack stores method call frames: local variables, parameters and return addresses. Each thread has its own stack. Allocation is very fast and memory is freed automatically when a method returns. It is small, and deep recursion can cause a StackOverflowError.\n\nThe heap stores objects created with new. It is shared by all threads and much larger. In Java, memory on the heap is freed by the garbage collector, and running out causes an OutOfMemoryError.\n\nIn Java, for a line like Person p = new Person(), the reference variable p lives on the stack while the Person object lives on the heap."
+    },
+    {
+      "question": "What is the difference between var, let and const in JavaScript?",
+      "topic": "JavaScript",
+      "answer": "var is function-scoped and is hoisted, so it can be used before its declaration (with the value undefined). It can be redeclared, which can cause bugs.\n\nlet and const are block-scoped, meaning they exist only inside the nearest { } block. They are also hoisted, but accessing them before declaration throws an error because of the temporal dead zone.\n\nlet can be reassigned; const cannot be reassigned after initialisation. const does not make objects immutable, though: you can still change the properties of a const object.\n\nModern code uses const by default and let when reassignment is needed, and avoids var."
+    },
+    {
+      "question": "What is multithreading, and what does the synchronized keyword do?",
+      "topic": "Java / Concurrency",
+      "answer": "Multithreading lets a program run multiple threads at once within the same process. Threads share memory, which makes them efficient for tasks such as handling many requests or keeping a UI responsive while work runs in the background.\n\nThe risk is race conditions: if two threads update a shared counter at the same time, an update can be lost, because count++ is really a read, add and write.\n\nThe synchronized keyword ensures only one thread at a time executes a synchronized method or block on the same object, by acquiring that object's lock. It also guarantees visibility of changes between threads. Overusing it hurts performance and can cause deadlocks."
+    },
+    {
+      "question": "What is a view in SQL?",
+      "topic": "SQL",
+      "answer": "A view is a virtual table defined by a stored SELECT query. It doesn't store data itself; whenever you query the view, the database runs the underlying query.\n\nViews simplify complex queries: a join across orders, customers and products can be saved as a view and queried like a simple table. They also help security, because users can be given access to a view that shows only certain columns, such as hiding salary data.\n\nSome databases support materialized views, which store the query result physically for faster reads and need refreshing when the data changes."
+    }
+  ],
+  "tips": [
+    "Most GenC interviews lean on Java. Revise strings, collections, exceptions, memory and multithreading basics.",
+    "Practise SQL queries using GROUP BY, HAVING, joins and subqueries.",
+    "Prepare to explain your project clearly, including your role and the technologies used.",
+    "For GenC Next or Pro, revise data structures and be ready to solve a problem live.",
+    "If you list JavaScript or web skills, expect questions on scope, closures and the DOM.",
+    "Answer with small examples; they show understanding better than definitions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "paytm-backend-interview",
+  "company": "Paytm",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Paytm Backend Interview Questions & Answers (2026)",
+  "description": "Paytm backend interview questions — wallet concurrency, Redis, JVM and GC, deadlocks, Spring transactions, encryption and OTP services — with model answers.",
+  "intro": "Paytm's backend interviews focus on Java-based services that handle money and very high traffic. Expect questions on concurrency, databases, the JVM, Spring and security, often framed as real production problems.",
+  "process": [
+    "Backend rounds typically last 45–60 minutes.",
+    "Questions cover Java, Spring, databases, caching, concurrency and security.",
+    "Many questions are framed around wallets, payments and high-traffic scenarios.",
+    "Interviewers ask about production issues you've debugged.",
+    "Expect discussion of your past projects and design decisions."
+  ],
+  "questions": [
+    {
+      "question": "How would you update a wallet balance safely when many requests arrive at the same time?",
+      "topic": "Concurrency",
+      "answer": "Reading the balance, checking it in application code and writing it back is a race: two concurrent debits can both see enough balance.\n\nSafe options: an atomic conditional update, UPDATE wallets SET balance = balance − :amt WHERE id = :id AND balance >= :amt, then check that one row was updated; a row lock with SELECT … FOR UPDATE inside a transaction; or optimistic locking with a version column and retries.\n\nRecord every change in a ledger table in the same transaction, so the balance can always be explained and audited, and attach an idempotency key so retries don't double-debit.\n\nFor very hot wallets, such as a big merchant receiving thousands of payments per second, contention on one row becomes a bottleneck, so split credits across sub-wallets and consolidate periodically."
+    },
+    {
+      "question": "Which Redis data structures do you use, and for what?",
+      "topic": "Caching",
+      "answer": "Strings: simple caching, counters with INCR, and locks with SET NX PX. Hashes: objects with fields, such as a user's session or profile, updated field by field. Lists: simple queues and recent-items lists. Sets: unique membership, such as users who've claimed an offer. Sorted sets: leaderboards and time-ordered data, such as rate limiting with timestamps as scores, or top-K rankings.\n\nOther useful features: TTLs on keys, Lua scripts for atomic multi-step operations, pub/sub for lightweight messaging, streams for durable event logs, and HyperLogLog for approximate unique counts.\n\nCaveats: Redis is in-memory, so size data carefully; persistence options trade durability against performance; and large keys or slow commands like KEYS can block the single main thread."
+    },
+    {
+      "question": "A Java service has frequent long garbage collection pauses. How would you investigate?",
+      "topic": "JVM",
+      "answer": "Enable GC logging and look at pause frequency, duration and the heap usage before and after each collection.\n\nIf the old generation keeps growing and full GCs reclaim little, suspect a memory leak: take heap dumps and analyse them with a tool like Eclipse MAT to find which objects dominate and what holds references to them, such as an unbounded cache or static collection.\n\nIf the heap is simply too small for the workload, increase it, or reduce allocation rates by reusing objects and avoiding unnecessary copies.\n\nCollector choice matters: G1 is the default and balances throughput and pause times; ZGC or Shenandoah offer very low pauses for large heaps.\n\nAfter changes, load-test and compare latency percentiles, since GC pauses show up mainly in p99 latency."
+    },
+    {
+      "question": "What causes database deadlocks, and how do you prevent them?",
+      "topic": "Databases",
+      "answer": "A deadlock happens when two transactions each hold a lock the other needs. Transaction A locks wallet 1 and then wants wallet 2, while transaction B locks wallet 2 and wants wallet 1. The database detects the cycle and aborts one of them.\n\nPrevention: acquire locks in a consistent order, such as always locking the wallet with the lower ID first in a transfer; keep transactions short and avoid user interaction or network calls inside them; touch as few rows as possible; and use appropriate indexes, since missing indexes can lock many more rows than needed.\n\nDeadlocks can still happen occasionally, so application code should catch the deadlock error and retry the transaction, which must be safe to retry.\n\nMonitor deadlock logs to find the queries involved."
+    },
+    {
+      "question": "What are common pitfalls with Spring's @Transactional annotation?",
+      "topic": "Spring",
+      "answer": "Self-invocation: @Transactional works through a proxy, so calling a transactional method from another method in the same class bypasses the proxy, and no transaction starts.\n\nVisibility: it only applies to public methods by default in proxy-based setups.\n\nRollback rules: by default it rolls back only on unchecked exceptions; checked exceptions commit unless you set rollbackFor.\n\nSwallowed exceptions: catching an exception inside the method means the transaction may commit partial work.\n\nLong transactions: making remote calls inside a transaction holds database connections and locks while waiting, which hurts throughput and causes deadlocks.\n\nPropagation: understand REQUIRED versus REQUIRES_NEW, for example to save an audit record even when the main transaction rolls back."
+    },
+    {
+      "question": "How do you protect sensitive data such as card numbers and personal information?",
+      "topic": "Security",
+      "answer": "Minimise: don't store what you don't need. For cards, use tokenisation, where a token replaces the card number in your systems and the real number stays in a PCI DSS compliant vault or with the card network.\n\nEncrypt in transit with TLS everywhere, including internal traffic, and at rest with keys managed in a key management service, not in the code. Use field-level encryption for especially sensitive fields.\n\nControl access with least privilege, audit every access to sensitive data, and mask data in logs and UIs, such as showing only the last four digits.\n\nHash passwords and PINs with slow, salted algorithms such as bcrypt or Argon2; never encrypt them reversibly.\n\nComply with regulations such as RBI's data storage rules for payment data."
+    },
+    {
+      "question": "Design an OTP service for login and payment verification.",
+      "topic": "Security / API Design",
+      "answer": "Generation: create a random 6-digit OTP using a cryptographically secure random generator. Store only a hash of it, keyed by user and purpose, with a short expiry of a few minutes.\n\nDelivery: send via SMS through multiple providers with failover, since SMS delivery is unreliable.\n\nVerification: compare the hash, and allow a limited number of attempts, such as three to five, before invalidating the OTP. Delete it after successful use so it can't be reused.\n\nRate limits: limit OTP requests per phone number, device and IP, to prevent SMS flooding (which costs money) and brute force.\n\nBind the OTP to its purpose and context, such as a specific transaction amount, so an OTP for one action can't be used for another. Log attempts to detect abuse."
+    },
+    {
+      "question": "When would you choose microservices over a monolith?",
+      "topic": "Architecture",
+      "answer": "A monolith is simpler to build, test and deploy, with in-process calls and single-database transactions. For a small team or a new product, it's usually the right starting point.\n\nMicroservices help when the organisation and system grow: teams can deploy independently, services can scale separately (payments may need far more capacity than profile management) and failures can be isolated.\n\nThe costs are real: network calls that can fail, distributed transactions handled with sagas, eventual consistency, harder debugging that needs tracing, and more operational overhead.\n\nA practical path is a well-modularised monolith, extracting services where there's a clear reason, such as different scaling needs or team ownership. Splitting along business domains, such as wallet, payments and notifications, works better than splitting by technical layers."
+    }
+  ],
+  "tips": [
+    "Know concurrency control for balances thoroughly: atomic updates, locks and ledgers.",
+    "Revise JVM memory, garbage collection and how to debug production issues.",
+    "Understand Spring internals such as proxies and transactions.",
+    "Be ready to discuss security for financial and personal data.",
+    "Use real examples of incidents you've debugged.",
+    "Explain trade-offs, not just definitions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

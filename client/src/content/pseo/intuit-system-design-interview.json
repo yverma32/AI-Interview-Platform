@@ -1,0 +1,69 @@
+{
+  "slug": "intuit-system-design-interview",
+  "company": "Intuit",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Intuit System Design Interview Questions (2026)",
+  "description": "Intuit system design questions — tax filing at peak season, bank transaction sync, invoicing, credit monitoring, document extraction and accounting ledgers — with model answers.",
+  "intro": "Intuit's products handle taxes, small business accounting and personal finance for millions of users. Its system design questions focus on correctness, security, compliance and massive seasonal peaks, such as tax filing deadlines.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often relate to tax, accounting and financial data.",
+    "Interviewers expect requirements, high-level design and deep dives.",
+    "Security, data privacy and seasonal scale come up often."
+  ],
+  "questions": [
+    {
+      "question": "Design an online tax filing system that handles a huge spike near the filing deadline.",
+      "topic": "System Design",
+      "answer": "Flow: users answer questions in an interview-style flow; answers are saved continuously; a tax calculation engine computes the return; users review, pay and submit electronically to the tax authority.\n\nState: save progress frequently, so nothing is lost, in a database partitioned by user.\n\nCalculation: a rules engine encodes tax law as versioned data and logic, tested heavily against known cases.\n\nPeak: traffic in the final days can be many times normal. Load-test well ahead, pre-scale capacity, cache static content, and make the submission path asynchronous: queue returns and send them to the tax authority at the rate it accepts, while showing users a clear status.\n\nTrack each submission's acknowledgement or rejection, and let users correct rejected returns."
+    },
+    {
+      "question": "Design a system that syncs transactions from users' bank accounts.",
+      "topic": "System Design",
+      "answer": "Connections: users link accounts through data aggregators or direct bank APIs using OAuth-style consent; store tokens encrypted.\n\nSync: scheduled jobs fetch new transactions per account, plus on-demand refreshes. Banks vary in reliability and rate limits, so use per-institution queues, retries with backoff and circuit breakers.\n\nDeduplication: banks may return overlapping or changing transactions, especially pending ones that later post with different details. Match using IDs where available, otherwise by amount, date and description similarity.\n\nCategorisation: an ML model assigns categories, learning from user corrections.\n\nUsers see connection health and are prompted to re-authenticate when tokens expire."
+    },
+    {
+      "question": "Design invoicing for small businesses: create invoices, send them and accept online payments.",
+      "topic": "System Design",
+      "answer": "Invoices: line items, taxes, discounts and due dates; numbering must be sequential per business. Status: draft, sent, viewed, partially paid, paid, overdue, void.\n\nSending: email with a secure link to a hosted invoice page; track when it's viewed.\n\nPayments: the page accepts cards and bank transfers through payment processors. Webhooks from processors update invoice status; handle them idempotently, since they can arrive twice or out of order.\n\nAccounting: each invoice and payment creates ledger entries automatically (accounts receivable, revenue, cash).\n\nReminders: scheduled reminders for overdue invoices, configurable per business.\n\nAmounts use exact decimal arithmetic and tax rules per region."
+    },
+    {
+      "question": "Design a double-entry accounting ledger for small business software.",
+      "topic": "System Design",
+      "answer": "Every financial event is a journal entry with two or more lines, debits and credits to accounts, that must balance: total debits equal total credits. Enforce this when the entry is written.\n\nEntries are immutable; corrections are reversing entries, preserving a complete audit trail.\n\nAccount balances are derived by summing lines. For speed, maintain running balances or periodic snapshots, such as month-end balances, recomputable from the entries.\n\nReports such as the balance sheet and profit and loss aggregate balances by account type over date ranges.\n\nClosing periods: once a period is closed, entries dated in it are blocked, protecting reported figures.\n\nPartition data by business; each business's data is small but there are millions of businesses."
+    },
+    {
+      "question": "Design a system that extracts data from uploaded tax documents and receipts.",
+      "topic": "System Design / ML",
+      "answer": "Upload: photos and PDFs go to secure storage through pre-signed URLs, encrypted at rest.\n\nProcessing pipeline: image cleanup (deskew, enhance), OCR to extract text, then classification of the document type, such as a salary form or receipt, followed by field extraction with type-specific models that return values and confidence scores.\n\nReview: high-confidence fields fill the user's forms automatically, low-confidence fields are highlighted for the user to confirm. User corrections become training data.\n\nScale: processing is asynchronous, with queues and autoscaled workers, many using GPUs.\n\nPrivacy: documents contain highly sensitive data, so restrict access, log usage, and follow retention rules."
+    },
+    {
+      "question": "Design a credit monitoring service that alerts users to changes in their credit report.",
+      "topic": "System Design",
+      "answer": "Data: with user consent, fetch reports from credit bureaus periodically, or receive change notifications where bureaus offer them.\n\nChange detection: compare the new report with the previous one to find new accounts, hard enquiries, late payments or big score changes.\n\nAlerts: generate notifications for significant changes, respecting user preferences, with explanations of what each change means and what to do.\n\nStorage: reports are sensitive; encrypt them, restrict access and keep history for trend charts.\n\nCosts: bureau requests may cost money, so schedule refreshes sensibly.\n\nRecommendations, such as suitable credit offers, must be clearly separated from monitoring and comply with regulations."
+    },
+    {
+      "question": "How would you protect sensitive financial data such as tax IDs and bank details?",
+      "topic": "Security",
+      "answer": "Minimise collection and retention; delete data that's no longer needed.\n\nEncrypt in transit with TLS and at rest, with field-level encryption for the most sensitive fields, such as tax IDs, using keys in a key management service with rotation.\n\nAccess control: least privilege, short-lived credentials, and just-in-time access for support staff with approvals and audit logs.\n\nTokenisation: replace sensitive values with tokens in most systems, so only a few services handle real values.\n\nMonitoring: detect unusual access patterns, such as an employee viewing many records.\n\nProtect accounts with multi-factor authentication and fraud detection, since identity theft is a major threat for tax filing."
+    },
+    {
+      "question": "Design a feature that recommends tax deductions a user may be eligible for.",
+      "topic": "System Design",
+      "answer": "Inputs: the user's answers, uploaded documents, linked financial data (with consent) and prior-year returns.\n\nRules first: many deductions have clear eligibility rules encoded in the tax engine, such as education expenses or home loan interest. Evaluate them against the user's data and flag likely matches.\n\nML assistance: models trained on anonymised, aggregated patterns can suggest deductions similar users claimed, as prompts to check rather than automatic claims.\n\nExplainability: every suggestion explains why it appeared and what proof is needed, because users are legally responsible for their returns.\n\nTrack acceptance rates and accuracy, and avoid suggestions that could lead users to claim deductions they're not entitled to."
+    }
+  ],
+  "tips": [
+    "Design for extreme seasonal peaks, such as tax deadlines.",
+    "Use double-entry ledgers and exact decimal arithmetic for money.",
+    "Handle unreliable external integrations such as banks and bureaus.",
+    "Treat security and privacy as core requirements.",
+    "Make automated suggestions explainable and reviewable.",
+    "State assumptions and trade-offs clearly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

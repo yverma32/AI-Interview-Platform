@@ -1,0 +1,69 @@
+{
+  "slug": "intuit-dsa-interview",
+  "company": "Intuit",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Intuit DSA Interview Questions & Answers (2026)",
+  "description": "Intuit coding interview questions — expression evaluation, transaction matching, trees, graphs, heaps and DP — with clear solutions and complexity.",
+  "intro": "Intuit makes financial software such as TurboTax, QuickBooks and Credit Karma, and its coding rounds sometimes reflect that, with problems about transactions, calculations and data processing. Expect medium-difficulty problems and an emphasis on clean, working code.",
+  "process": [
+    "The process often starts with an online assessment or a take-home or live coding exercise.",
+    "Interviews may include a craft demonstration where you build and extend working code.",
+    "There are typically several technical rounds covering DSA and design.",
+    "Experienced roles include system design.",
+    "Behavioural questions focus on customer obsession and collaboration."
+  ],
+  "questions": [
+    {
+      "question": "Evaluate an arithmetic expression string containing numbers, +, −, *, / and parentheses.",
+      "topic": "Stacks / Parsing",
+      "answer": "Without parentheses: walk the string with a stack. Keep the current number and the last operator. When you reach an operator or the end, apply the last operator: push the number for +, push its negative for −, and for * or /, pop the top, combine and push the result. The answer is the sum of the stack. This handles precedence because multiplication and division are applied immediately.\n\nWith parentheses: recurse when you see '(' and return the value at ')', or use two stacks for operands and operators, as in the shunting-yard algorithm.\n\nTime is O(n).\n\nClarify integer division rules, spaces, unary minus and invalid input. Financial software needs exact arithmetic, so mention decimal types for money rather than floating point."
+    },
+    {
+      "question": "Given a list of transactions, find pairs that cancel each other out (same amount, opposite sign).",
+      "topic": "Hashing",
+      "answer": "Use a hash map from amount to a list of unmatched transaction IDs. For each transaction, check whether its negation has unmatched entries; if so, pair them and remove one from the list. Otherwise, add the transaction to the map.\n\nTime is O(n).\n\nReal reconciliation adds rules: matches must be within a date window, from the same account, or with similar descriptions. Sort by date and match within a sliding window to handle date limits.\n\nUse integer amounts in the smallest currency unit, such as paise or cents, to avoid floating-point comparison errors."
+    },
+    {
+      "question": "Find the maximum path sum in a binary tree, where a path can start and end at any nodes.",
+      "topic": "Trees",
+      "answer": "Write a recursive function that returns the best sum of a path going down from a node through one child: node.value + max(0, left gain, right gain). Ignoring negative gains means not extending into a subtree that would lower the sum.\n\nAt each node, also consider the path that passes through it using both children: node.value + max(0, left) + max(0, right). Track the maximum of this across all nodes.\n\nTime is O(n); space is O(h).\n\nInitialise the answer to negative infinity, not zero, so trees with all negative values work. The distinction between what you return (one branch) and what you record (both branches) is the crux."
+    },
+    {
+      "question": "Given exchange rates between currency pairs, compute the rate between any two currencies.",
+      "topic": "Graphs",
+      "answer": "Build a weighted directed graph: an edge from A to B with weight r, and from B to A with weight 1 / r.\n\nFor a query, run a DFS or BFS from the source, multiplying weights along the path until reaching the target. If no path exists, return −1.\n\nEach query is O(V + E). For many queries, union-find with weights, storing each node's ratio to its root, answers queries in near-constant time.\n\nFollow-up: detecting arbitrage, a cycle whose product of rates exceeds 1. Taking negative logarithms of the rates turns this into detecting a negative cycle, which Bellman-Ford handles."
+    },
+    {
+      "question": "Schedule tasks with cooldowns: the same task must wait n intervals before repeating. Find the minimum total time.",
+      "topic": "Greedy / Heaps",
+      "answer": "Count task frequencies. Let maxFreq be the highest count and maxCount the number of tasks with that count. The answer is max(total tasks, (maxFreq − 1) × (n + 1) + maxCount).\n\nThe formula comes from arranging the most frequent task with gaps of n between occurrences, filling gaps with other tasks or idle slots. If there are enough other tasks to fill every gap, no idling is needed and the answer is just the task count.\n\nA simulation with a max-heap and a cooldown queue also works and generalises to producing the actual schedule.\n\nTime is O(n) for the formula."
+    },
+    {
+      "question": "Find the number of ways to decode a string of digits where 1 maps to A and 26 maps to Z.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i] be the number of ways to decode the first i characters. dp[0] = 1. For each position, if the single digit s[i−1] is not '0', add dp[i−1]. If the two digits s[i−2..i−1] form a number from 10 to 26, add dp[i−2].\n\nOnly the last two values are needed, so space is O(1); time is O(n).\n\nFor \"226\" the answer is 3: \"2 2 6\", \"22 6\" and \"2 26\".\n\nZeros are the main trap: \"06\" can't be decoded, and \"10\" decodes only one way. Test with inputs such as \"0\", \"100\" and \"101\"."
+    },
+    {
+      "question": "Merge account statements from several sorted files into one sorted output, when the data doesn't fit in memory.",
+      "topic": "Heaps / External Sorting",
+      "answer": "Use a k-way merge. Open each file and read its first record into a min-heap keyed by date or transaction ID. Repeatedly pop the smallest, write it to the output and read the next record from the same file into the heap.\n\nMemory use is O(k), one record per file, plus I/O buffers. Time is O(N log k) for N records.\n\nIf the input files aren't sorted, first split the data into chunks that fit in memory, sort each chunk and write it out, then merge the sorted chunks. This is external merge sort.\n\nBuffered reading and writing in blocks matters, since disk I/O dominates."
+    },
+    {
+      "question": "Implement a calculator for income tax given progressive tax slabs.",
+      "topic": "Arrays / Implementation",
+      "answer": "Represent slabs as a sorted list of (upper limit, rate) pairs, with the last slab unbounded. Walk through them: for each slab, the taxable amount in it is min(income, upper limit) − previous limit, if positive. Add amount × rate, then stop once income is below the slab's limit.\n\nFor example, with 0% up to 3 lakh, 5% from 3 to 7 lakh and 10% above, an income of 10 lakh pays 0 + 20,000 + 30,000 = 50,000.\n\nUse integer or decimal arithmetic for money and define rounding rules.\n\nKeep slabs as data, not hard-coded conditions, so new tax years only need new data, and write tests at each slab boundary."
+    }
+  ],
+  "tips": [
+    "Expect practical problems involving money, transactions and calculations.",
+    "Use integer or decimal types for money, never floating point.",
+    "Prepare for a craft demonstration: build, test and extend working code.",
+    "Write tests, especially at boundaries.",
+    "Keep rules as data so code adapts to changes.",
+    "Explain your approach and trade-offs clearly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "adobe-dsa-interview",
+  "company": "Adobe",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Adobe DSA Interview Questions & Answers (2026)",
+  "description": "Adobe coding interview questions — flood fill, matrix rotation, LRU cache, string compression, bit manipulation, trees and DP — with solutions and complexity.",
+  "intro": "Adobe's coding rounds cover classic data structures and algorithms, sometimes with an image or document flavour, such as matrices and flood fill. Expect solid fundamentals, including bit manipulation and C++ or Java knowledge.",
+  "process": [
+    "The process often starts with an online assessment with coding and aptitude or MCQ sections.",
+    "There are typically several technical rounds of coding and CS fundamentals.",
+    "Interviewers may ask about OOP, operating systems and language internals.",
+    "Experienced roles include system design.",
+    "A final round with a senior manager or HR covers fit."
+  ],
+  "questions": [
+    {
+      "question": "Implement the paint-bucket tool: starting from a pixel, recolour all connected pixels of the same colour.",
+      "topic": "Graphs / Flood Fill",
+      "answer": "Record the starting pixel's original colour. If it equals the new colour, return immediately; otherwise the fill would loop forever, which is a common bug.\n\nRun a DFS or BFS from the start: for each pixel in bounds with the original colour, set it to the new colour and visit its four neighbours.\n\nTime and space are O(m × n) in the worst case.\n\nFor large images, recursive DFS can overflow the stack, so use an explicit stack or queue. Real paint tools use scanline fill, which processes horizontal runs of pixels at once for speed. Diagonal connectivity (eight neighbours) is a possible variation."
+    },
+    {
+      "question": "Rotate an n × n image matrix by 90 degrees clockwise, in place.",
+      "topic": "Matrices",
+      "answer": "Transpose the matrix by swapping matrix[i][j] with matrix[j][i] for j > i, then reverse each row. The result is a clockwise rotation.\n\nFor counter-clockwise, reverse each row first and then transpose, or transpose and then reverse each column.\n\nThis is O(n²) time and O(1) extra space.\n\nAn alternative rotates four cells at a time, layer by layer, from the outside in. It's also in place but more error-prone with indices. Mention that for non-square images an in-place rotation isn't possible, because the dimensions change, so a new matrix is needed."
+    },
+    {
+      "question": "Design an LRU cache with O(1) get and put.",
+      "topic": "Design / Linked Lists",
+      "answer": "Combine a hash map with a doubly linked list. The map stores key → node; the list orders nodes from most to least recently used.\n\nget: look up the node, move it to the front and return its value, or −1 if missing. put: if the key exists, update its value and move it to the front. Otherwise, create a node at the front; if over capacity, remove the node at the back and delete its key from the map.\n\nDummy head and tail nodes remove edge cases when the list is empty.\n\nBoth operations are O(1). In Java, LinkedHashMap with access order and removeEldestEntry does this, but interviewers usually want it built by hand. Thread safety is a common follow-up."
+    },
+    {
+      "question": "Compress a string by replacing runs of repeated characters with the character and count, such as \"aaabcc\" to \"a3b1c2\".",
+      "topic": "Strings",
+      "answer": "Walk the string with an index. For each run, count how many times the current character repeats, then append the character and the count to a StringBuilder.\n\nTime is O(n); space is O(n) for the output.\n\nClarify details: should single characters include \"1\"? Should the original be returned if compression isn't shorter? Can counts exceed 9, which means multi-digit numbers?\n\nAn in-place version on a character array writes the compressed form over the input using a write pointer, which is a common follow-up. This is run-length encoding, used in simple image formats for runs of identical pixels."
+    },
+    {
+      "question": "Count the number of set bits in every number from 0 to n.",
+      "topic": "Bit Manipulation / DP",
+      "answer": "Use the relation bits[i] = bits[i >> 1] + (i & 1). Shifting right drops the last bit, whose count we already know, and i & 1 adds it back.\n\nAnother relation is bits[i] = bits[i & (i − 1)] + 1, since i & (i − 1) clears the lowest set bit.\n\nBoth give O(n) time, compared with O(n log n) for counting each number separately.\n\nRelated bit questions: check if a number is a power of two (n > 0 and n & (n − 1) == 0); find the single non-repeated number when all others appear twice (XOR everything); and swap two numbers without a temporary variable."
+    },
+    {
+      "question": "Find the lowest common ancestor of two nodes in a binary tree.",
+      "topic": "Trees",
+      "answer": "Recurse from the root. If the node is null or equals either target, return it. Recurse into left and right subtrees. If both return non-null, the current node is the LCA, since the targets are on different sides. Otherwise, return whichever side is non-null.\n\nThis is O(n) time and O(h) space.\n\nFor a binary search tree, use ordering: if both values are smaller than the node go left, if both are larger go right, otherwise the node is the LCA; that's O(h).\n\nThe basic version assumes both nodes exist; if they might not, track whether each was found."
+    },
+    {
+      "question": "Find the minimum number of operations (insert, delete, replace) to convert one word into another.",
+      "topic": "Dynamic Programming",
+      "answer": "This is edit distance. Let dp[i][j] be the cost to convert the first i characters of a into the first j of b. Base cases: dp[i][0] = i and dp[0][j] = j.\n\nIf a[i−1] equals b[j−1], dp[i][j] = dp[i−1][j−1]. Otherwise, dp[i][j] = 1 + min(dp[i−1][j] for delete, dp[i][j−1] for insert, dp[i−1][j−1] for replace).\n\nTime is O(m × n); space reduces to O(n) with one row and a saved diagonal value.\n\nFor \"horse\" to \"ros\", the answer is 3. Edit distance powers spell checkers and diff tools."
+    },
+    {
+      "question": "Merge k sorted linked lists into one sorted list.",
+      "topic": "Heaps / Linked Lists",
+      "answer": "Push the head of each list into a min-heap ordered by value. Repeatedly pop the smallest node, append it to the result, and push its next node if one exists.\n\nTime is O(N log k) for N total nodes; space is O(k) for the heap.\n\nAlternatively, merge lists in pairs, like the merge step of merge sort, halving the number of lists each round; it's also O(N log k) with O(1) extra space.\n\nMerging lists one by one into a growing result is O(N × k), the slow approach to mention and improve on. Use a dummy head node to simplify building the result."
+    }
+  ],
+  "tips": [
+    "Revise matrix problems and flood fill; they fit Adobe's imaging background.",
+    "Know bit manipulation tricks well.",
+    "Expect questions on OOP, OS and C++ or Java internals.",
+    "Practise classic design problems such as LRU cache.",
+    "Clarify input details and edge cases before coding.",
+    "Analyse time and space complexity for each solution."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

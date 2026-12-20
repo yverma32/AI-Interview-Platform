@@ -1,0 +1,69 @@
+{
+  "slug": "amazon-leadership-principles-interview",
+  "company": "Amazon",
+  "round": "Leadership Principles Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Amazon Leadership Principles Interview Questions (2026)",
+  "description": "Amazon Leadership Principles interview questions with STAR model answers — ownership, customer obsession, dive deep, disagree and commit, and more.",
+  "intro": "At Amazon, behavioural questions based on the Leadership Principles appear in every interview round and carry real weight. Interviewers probe each story with follow-up questions, so you need specific, data-backed examples where your own actions are clear.",
+  "process": [
+    "Amazon has 16 Leadership Principles, such as Customer Obsession, Ownership, Dive Deep and Deliver Results.",
+    "Each interviewer in the loop is usually assigned two or three principles to assess.",
+    "Expect one or two behavioural questions in every round, typically in the first 15–20 minutes.",
+    "Interviewers ask follow-ups such as \"What exactly did you do?\" and \"What was the result?\" to test depth.",
+    "The Bar Raiser pays particular attention to whether your stories show the principles consistently."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about a time you took ownership of something outside your responsibilities.",
+      "topic": "Ownership",
+      "answer": "Situation: our team's nightly data export to the finance team failed about once a week. It belonged to another team, which had moved on to other priorities.\n\nTask: it wasn't my job, but every failure cost finance analysts half a day of rework, and I was the one they kept messaging.\n\nAction: I read the job's logs over two evenings and found it failed when an upstream table hadn't finished loading. I added a check that waited for the upstream job and retried, wrote a runbook, and got the owning team to review and approve the change.\n\nResult: failures dropped from about four a month to zero over the next quarter, and the owning team adopted the same check in two other jobs.\n\nOwnership stories land best when you clearly went beyond your scope and saw it through."
+    },
+    {
+      "question": "Tell me about a time you disagreed with your manager or team.",
+      "topic": "Have Backbone; Disagree and Commit",
+      "answer": "Situation: my manager wanted to launch a new search feature before a sale event, and I believed our load testing was incomplete.\n\nTask: I needed to raise the risk without blocking the team on opinion alone.\n\nAction: I ran a quick load test at twice the expected traffic, which showed latency tripling. I shared the numbers in a short document with two options: launch to 10% of users first, or delay by a week. My manager preferred to launch fully, so I committed and set up alarms and a feature flag to turn the feature off quickly.\n\nResult: on launch day latency spiked; we flipped the flag within five minutes and re-launched at 10% after a fix. Afterwards, gradual rollouts became our team's default.\n\nThis shows both halves of the principle: disagreeing with data, then committing fully."
+    },
+    {
+      "question": "Tell me about a time you went deep into a problem to find the root cause.",
+      "topic": "Dive Deep",
+      "answer": "Situation: our checkout API's p99 latency jumped from 300 ms to 2 seconds every few days, and restarting the service fixed it temporarily.\n\nTask: I volunteered to find the root cause instead of relying on restarts.\n\nAction: I correlated latency with metrics and saw garbage collection pauses growing over time. A heap dump showed a cache of tax-rate objects that never evicted entries, because the key included a timestamp, so every request added a new entry. I reproduced it in a test, changed the key, and added a size limit and a heap usage alarm.\n\nResult: p99 latency stayed under 300 ms, and we stopped the scheduled restarts. I shared the investigation in a team review, and we added cache-size checks to our code review checklist.\n\nDive Deep stories need technical specifics and numbers."
+    },
+    {
+      "question": "Tell me about a time you put the customer first, even when it was difficult.",
+      "topic": "Customer Obsession",
+      "answer": "Situation: we were about to ship a redesigned returns page on schedule, but during a usability session I noticed older customers struggled to find the return reason dropdown.\n\nTask: shipping on time was a team goal, but I felt the issue would increase failed returns.\n\nAction: I pulled data from the old page showing that 12% of return attempts were already abandoned at the reason step. I proposed a small change, replacing the dropdown with large buttons, and estimated two days of work. I worked with the designer that evening and paired with QA to test it.\n\nResult: we shipped two days late, and abandonment at that step fell to about 5% in the first month. Customer contacts about returns also dropped.\n\nThe interviewer wants to see you use customer data to justify a trade-off."
+    },
+    {
+      "question": "Tell me about a time you made a decision without having all the information.",
+      "topic": "Bias for Action",
+      "answer": "Situation: during a regional outage, our payment provider started timing out for about 30% of transactions at 9 pm on a busy evening.\n\nTask: I was on call. Waiting for the provider's root cause could take hours, and every minute meant lost orders.\n\nAction: I didn't know whether the problem would get worse or resolve, but switching traffic to our secondary provider was reversible and already tested. I made the switch for the affected region, informed my manager and the payments team, and kept monitoring.\n\nResult: success rates recovered within ten minutes. The provider fixed their issue two hours later and we switched back.\n\nMention that the decision was reversible; Amazon distinguishes between decisions you can undo, which should be made quickly, and ones you can't."
+    },
+    {
+      "question": "Tell me about a time you simplified a process.",
+      "topic": "Invent and Simplify",
+      "answer": "Situation: deploying our service needed a 14-step manual checklist that took about an hour, and steps were sometimes missed.\n\nTask: I wanted to make deployments faster and safer.\n\nAction: I listed each step and found that nine were checks a script could do, and three were approvals that weren't required for low-risk changes. I wrote a pipeline that ran the checks automatically, added a canary stage with automatic rollback on alarms, and proposed with my manager that approval only be required for database changes.\n\nResult: deployments went from about an hour to 15 minutes, we went from weekly to daily releases, and deployment-related incidents fell in the following quarter.\n\nQuantify the before and after; simplification stories are strongest with numbers."
+    },
+    {
+      "question": "Tell me about a time you missed a deadline or failed to deliver.",
+      "topic": "Deliver Results; Earn Trust",
+      "answer": "Situation: I committed to delivering an inventory sync integration in three weeks for a partner launch.\n\nTask: I underestimated the partner API's complexity; by the end of week two I was clearly behind.\n\nAction: I told my manager and the partner team immediately, rather than hoping to catch up. I proposed shipping the core sync for the top 80% of products on the original date and the edge cases a week later, and asked a teammate to take the error-reporting dashboard.\n\nResult: the launch went ahead on time with the core sync, and the rest shipped a week later. I learned to spike unfamiliar APIs before committing, and I now add a buffer for external dependencies in my estimates.\n\nOwn the miss directly; blaming others is the fastest way to fail this question."
+    },
+    {
+      "question": "Tell me about a time you raised the bar on quality.",
+      "topic": "Insist on the Highest Standards",
+      "answer": "Situation: our team's test coverage was about 40%, and we had several production bugs a month from edge cases.\n\nTask: as one of the newer engineers I couldn't mandate change, but I wanted to improve it.\n\nAction: I started with my own code, writing tests for every bug fix that reproduced the bug first. I then proposed a rule in code reviews: any change touching critical payment logic needed tests. I also set up a coverage report in our pipeline so trends were visible, without blocking builds.\n\nResult: over six months, coverage on critical modules rose to about 80%, and production bugs in those modules fell by more than half. Two other teams copied the review rule.\n\nShow how you raised standards through example and persuasion, not just by complaining."
+    }
+  ],
+  "tips": [
+    "Prepare two stories per principle, focusing on the ones most common in SDE loops: Ownership, Customer Obsession, Dive Deep, Deliver Results, Bias for Action and Disagree and Commit.",
+    "Use \"I\", not \"we\". Interviewers need to know exactly what you did.",
+    "Quantify results wherever possible: latency, revenue, time saved, error rates.",
+    "Expect deep follow-ups; only use stories you can discuss for ten minutes.",
+    "Include what you learned, especially for failure stories.",
+    "Use recent, professional examples where possible; college projects are fine for SDE1."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

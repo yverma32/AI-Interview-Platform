@@ -1,0 +1,69 @@
+{
+  "slug": "goldman-sachs-dsa-interview",
+  "company": "Goldman Sachs",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Goldman Sachs DSA Interview Questions & Answers (2026)",
+  "description": "Goldman Sachs coding interview questions — arrays, strings, stock problems, heaps, matrices, DP and probability-flavoured puzzles — with clear solutions.",
+  "intro": "Goldman Sachs engineering interviews combine coding problems with maths and logic. Expect medium-difficulty DSA questions, sometimes with a finance flavour, and occasional probability or puzzle questions alongside them.",
+  "process": [
+    "The process often begins with an online assessment of coding, maths and sometimes aptitude questions.",
+    "A technical phone or video screen usually follows, with a shared coding pad.",
+    "The final stage, often called a superday, has several back-to-back interviews.",
+    "Rounds cover coding, CS fundamentals, maths puzzles and sometimes design.",
+    "Behavioural questions assess teamwork and interest in finance."
+  ],
+  "questions": [
+    {
+      "question": "Given stock prices for each day, find the maximum profit with at most two transactions.",
+      "topic": "Dynamic Programming",
+      "answer": "Track four values while scanning prices once: buy1 (best balance after the first purchase), sell1 (after the first sale), buy2 (after the second purchase) and sell2 (after the second sale).\n\nFor each price: buy1 = max(buy1, −price); sell1 = max(sell1, buy1 + price); buy2 = max(buy2, sell1 − price); sell2 = max(sell2, buy2 + price). The answer is sell2.\n\nTime is O(n); space is O(1).\n\nAnother approach computes the best single-transaction profit ending on or before each day from the left, and starting on or after each day from the right, then combines them.\n\nThe general version with at most K transactions extends this to arrays of size K."
+    },
+    {
+      "question": "Find the length of the longest palindromic substring.",
+      "topic": "Strings",
+      "answer": "Expand around centres. Every palindrome has a centre: a single character for odd lengths or a gap between two characters for even lengths. For each of the 2n − 1 centres, expand outwards while the characters match, and track the longest.\n\nTime is O(n²); space is O(1).\n\nA DP table also works in O(n²) time but uses O(n²) space.\n\nManacher's algorithm achieves O(n) but is rarely expected; mentioning it shows awareness.\n\nFor \"babad\", valid answers are \"bab\" or \"aba\"; for \"cbbd\", \"bb\"."
+    },
+    {
+      "question": "Find the Kth largest element in an unsorted array.",
+      "topic": "Heaps / Quickselect",
+      "answer": "Min-heap approach: keep a min-heap of size K; push each element, popping when the size exceeds K. The top is the Kth largest. Time O(n log K), space O(K).\n\nQuickselect: partition around a pivot as in quicksort, then recurse only into the side containing the target index. Average O(n), worst case O(n²), which random pivots make unlikely.\n\nSorting gives O(n log n), the simple baseline.\n\nThe heap suits streams and small K; quickselect is fastest on average for a one-off query on an array you can modify."
+    },
+    {
+      "question": "Given a matrix, return its elements in spiral order.",
+      "topic": "Matrices",
+      "answer": "Maintain four boundaries: top, bottom, left and right. Repeatedly traverse the top row from left to right and increment top; the right column from top to bottom and decrement right; the bottom row from right to left (if top ≤ bottom) and decrement bottom; and the left column from bottom to top (if left ≤ right) and increment left.\n\nStop when the boundaries cross.\n\nTime is O(m × n).\n\nThe checks before the bottom row and left column prevent duplicates in single-row or single-column remainders, which is where most bugs occur. Test with 1 × n, n × 1 and non-square matrices."
+    },
+    {
+      "question": "Find the length of the longest increasing subsequence.",
+      "topic": "Dynamic Programming / Binary Search",
+      "answer": "O(n²) DP: dp[i] is the length of the longest increasing subsequence ending at i, equal to 1 + max(dp[j]) for j < i with nums[j] < nums[i].\n\nO(n log n): keep an array tails, where tails[k] is the smallest possible tail of an increasing subsequence of length k + 1. For each number, binary-search for the first tail ≥ the number and replace it, or append if the number is larger than all tails. The length of tails is the answer.\n\nNote that tails isn't itself a valid subsequence; reconstructing one requires storing predecessor indices.\n\nFor [10, 9, 2, 5, 3, 7, 101, 18], the answer is 4."
+    },
+    {
+      "question": "A fair coin is tossed until two consecutive heads appear. What is the expected number of tosses?",
+      "topic": "Probability",
+      "answer": "Define states by progress: E0 is the expected tosses from the start (or after a tail), and E1 is the expected tosses after one head.\n\nFrom the start: E0 = 1 + ½ × E1 + ½ × E0. From one head: E1 = 1 + ½ × 0 + ½ × E0, since a head finishes and a tail resets.\n\nFrom the first equation, E0 = 2 + E1. Substituting: E1 = 1 + ½ × (2 + E1), giving E1 = 4 and E0 = 6.\n\nThe answer is 6 tosses.\n\nThis method of setting up equations over states solves many expected-value puzzles. For a head followed by a tail, the answer is 4, a classic comparison interviewers like."
+    },
+    {
+      "question": "Find the minimum number of platforms required at a railway station, given arrival and departure times.",
+      "topic": "Greedy / Sorting",
+      "answer": "Sort arrival and departure times separately. Use two pointers: if the next arrival is before the next departure, a train arrives and needs a platform, so increment the count and move the arrival pointer. Otherwise, a train leaves, so decrement the count and move the departure pointer. Track the maximum count.\n\nTime is O(n log n).\n\nClarify whether a train arriving at the same time another departs can use the same platform. If not, process arrivals first when times are equal.\n\nThis is the same problem as meeting rooms and maximum concurrent sessions."
+    },
+    {
+      "question": "Given an array, find the contiguous subarray with the largest product.",
+      "topic": "Dynamic Programming",
+      "answer": "Track both the maximum and minimum product ending at each position, because a negative number turns the smallest product into the largest.\n\nFor each number: if it's negative, swap max and min first. Then max = max(num, max × num) and min = min(num, min × num). Update the answer with max.\n\nTime is O(n); space is O(1).\n\nZeros reset both values naturally, since max(num, …) restarts the product at the current element.\n\nFor [2, 3, −2, 4], the answer is 6; for [−2, 3, −4], it's 24."
+    }
+  ],
+  "tips": [
+    "Practise medium DSA problems, especially arrays, strings and DP.",
+    "Prepare for probability and logic puzzles alongside coding.",
+    "Know stock-trading DP variations well.",
+    "Explain your approach clearly before coding.",
+    "Expect a superday with several interviews in a row; pace yourself.",
+    "Show interest in technology's role in finance."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

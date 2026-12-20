@@ -1,0 +1,69 @@
+{
+  "slug": "meta-behavioral-interview",
+  "company": "Meta",
+  "round": "Behavioral Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Meta Behavioral Interview Questions & Answers (2026)",
+  "description": "Meta behavioral interview questions with STAR answers — impact, conflict, feedback, failure, ambiguity and moving fast — for software engineers.",
+  "intro": "Meta's behavioural interview assesses how you drive impact, handle conflict, grow from feedback and work in a fast-moving environment. It also helps decide your level, so the scope and impact of your stories matter.",
+  "process": [
+    "The onsite loop typically includes one dedicated behavioural interview of about 45 minutes.",
+    "Questions focus on conflict, impact, feedback, failure, ambiguity and collaboration.",
+    "Interviewers probe deeply into a few stories rather than covering many briefly.",
+    "The scope of your stories, such as team-level versus organisation-level impact, influences the level you're offered.",
+    "Use the STAR format, with a strong focus on your own actions and measurable results."
+  ],
+  "questions": [
+    {
+      "question": "What is the most impactful project you've worked on?",
+      "topic": "Impact",
+      "answer": "Situation: our app's checkout conversion on Android was 15% lower than on iOS, and nobody knew why.\n\nTask: I proposed investigating it and was given two months.\n\nAction: I added detailed funnel logging and found that low-end Android devices took over eight seconds to render the payment screen, so users abandoned it. I led a small effort with one other engineer: we removed a heavy third-party library, lazy-loaded images, and precomputed the payment options on the server.\n\nResult: render time on low-end devices dropped to under two seconds, and Android conversion rose by 9%, which the finance team estimated was worth several crore a year.\n\nAt Meta, quantify impact in business or user terms and make clear what you personally drove."
+    },
+    {
+      "question": "Tell me about a time you had a conflict with a coworker.",
+      "topic": "Conflict",
+      "answer": "Situation: a product manager wanted to add three features to our release, and I believed it would push us past a hard partner deadline.\n\nTask: we needed to agree on scope without damaging the relationship.\n\nAction: instead of arguing in a meeting, I met her one to one and asked which outcomes mattered most to her. It turned out one feature was promised to a key customer; the other two were nice-to-haves. I estimated each and proposed shipping the critical feature in this release and the others in the next sprint.\n\nResult: we hit the partner deadline with the key feature, the remaining two shipped two weeks later, and she started involving me earlier in planning.\n\nShow you understood the other person's goals before negotiating."
+    },
+    {
+      "question": "Tell me about feedback you received that changed how you work.",
+      "topic": "Growth",
+      "answer": "Situation: in a performance review, my manager said I was a strong individual contributor but rarely helped others, which was limiting my growth to the next level.\n\nTask: I wanted to understand what that meant in practice and change it.\n\nAction: I asked for examples, and he pointed out that I didn't review others' code promptly and rarely shared what I learned. I committed to reviewing code within a day, started a fortnightly session where team members presented technical learnings, and volunteered to mentor a new hire.\n\nResult: within two review cycles, my peer feedback improved noticeably, I was promoted, and the learning sessions are still running.\n\nShow that you sought specifics and made visible changes."
+    },
+    {
+      "question": "Tell me about a time you failed.",
+      "topic": "Failure",
+      "answer": "Situation: I built a recommendation feature over six weeks, and when we launched it as an experiment, it reduced engagement by 2%.\n\nTask: I had to decide what to do and understand what went wrong.\n\nAction: I stopped the experiment and dug into the data. The recommendations were accurate but appeared above content users came for, pushing it down the page. I'd validated the algorithm offline but never tested the placement with users. I ran a quick test with the module placed lower, and with a smaller version.\n\nResult: the smaller module placed lower increased engagement by 1.5%. I learned to test the riskiest assumption early with a lightweight experiment, before investing weeks in a complete build.\n\nMeta values learning quickly from data; show that clearly."
+    },
+    {
+      "question": "Tell me about a time you had to move fast with incomplete information.",
+      "topic": "Moving Fast",
+      "answer": "Situation: a week before a major event, we learned a partner's API would change its response format, and documentation wasn't available yet.\n\nTask: our integration needed to work on the day of the event.\n\nAction: I got sample responses from the partner's engineers, built a parser that handled both the old and the new formats, and put the switch behind a feature flag. I added alerts for parsing errors and wrote a quick rollback plan. I shared the approach and risks with my manager.\n\nResult: on the day, the partner switched formats mid-morning, our parser handled it, and we caught and fixed one unexpected field within 30 minutes thanks to the alerts.\n\nShow you moved quickly while limiting risk with flags, monitoring and rollback."
+    },
+    {
+      "question": "Tell me about a time you dealt with ambiguity.",
+      "topic": "Ambiguity",
+      "answer": "Situation: leadership asked our team to \"reduce spam in groups\", with no definition of spam or a target.\n\nTask: as the engineer leading the effort, I needed to define the problem before building anything.\n\nAction: I sampled 500 reported posts with our trust and safety partner and classified them. Most were repeated links from new accounts posted to many groups at once. I proposed a measurable goal, reducing reports per thousand group posts, and an initial approach of rate-limiting new accounts posting identical links.\n\nResult: the first version reduced spam reports by 35% in a month, and the classification work became the basis for a larger ML project.\n\nShow how you created clarity through data and set a measurable goal."
+    },
+    {
+      "question": "Tell me about a time you influenced a decision without authority.",
+      "topic": "Influence",
+      "answer": "Situation: several teams were each building their own image upload code, with different bugs and no shared standards.\n\nTask: I wasn't in a position to mandate anything, but I believed a shared library would save time and improve reliability.\n\nAction: I collected data on bugs from the different implementations, built a small shared library for my team's use, and documented it well. I then presented results at an engineering forum: fewer bugs and faster uploads for my team. I offered to help two other teams migrate.\n\nResult: within six months, five teams had adopted the library, and upload-related bugs across those teams fell significantly. It became the recommended approach for new projects.\n\nInfluence stories are strongest when you lead with results and make adoption easy."
+    },
+    {
+      "question": "Why do you want to work at Meta?",
+      "topic": "Motivation",
+      "answer": "Make it specific to the products, scale and way of working.\n\n\"I want to work on products used by billions of people, where small improvements have huge impact. I've worked on performance at a smaller scale, and Meta is where those problems are hardest and most interesting. I also like the way Meta works: small teams with a lot of ownership, shipping and learning from experiments quickly, which is how I've done my best work. I'm particularly interested in the work on messaging and on making apps fast on low-end devices, which is a big deal for users in India.\"\n\nA connection to users you understand well, such as those in India, can make the answer distinctive."
+    }
+  ],
+  "tips": [
+    "Prepare stories that show clear, measurable impact; scope influences your level.",
+    "Have strong examples of conflict, feedback, failure, ambiguity and influence.",
+    "Show you move fast while managing risk.",
+    "Use data in your stories, since Meta values data-driven decisions.",
+    "Prepare for deep follow-ups on each story.",
+    "Be honest; interviewers can tell rehearsed, exaggerated stories."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

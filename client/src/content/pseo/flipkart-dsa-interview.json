@@ -1,0 +1,69 @@
+{
+  "slug": "flipkart-dsa-interview",
+  "company": "Flipkart",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Flipkart DSA Interview Questions & Answers (2026)",
+  "description": "Flipkart problem-solving round questions — monotonic stacks, deques, sliding windows, DP and BFS — with approaches and complexity explained.",
+  "intro": "Flipkart's problem-solving and data structures rounds expect medium-to-hard problems solved optimally, with clean code and clear reasoning. Stacks, sliding windows, dynamic programming and graphs come up often.",
+  "process": [
+    "The process for SDE roles often starts with an online coding test.",
+    "Flipkart is known for a machine coding round, where you build a small working application in about 90 minutes.",
+    "There are typically one or two problem-solving / data structures rounds, each about an hour.",
+    "Experienced candidates also have a system design round.",
+    "A hiring manager round covers past work, behaviour and fit."
+  ],
+  "questions": [
+    {
+      "question": "For each element in an array, find the next greater element to its right.",
+      "topic": "Monotonic Stack",
+      "answer": "Use a stack that holds indices of elements still waiting for their next greater element. Scan left to right. While the stack isn't empty and the current element is greater than the element at the stack's top index, pop that index and set its answer to the current element. Then push the current index. Anything left in the stack at the end has no greater element, so its answer is -1.\n\nEach index is pushed and popped once, so it's O(n) time and O(n) space, versus O(n²) for checking every pair.\n\nVariations include circular arrays (loop twice using i % n), previous greater elements, and stock span. Recognising the monotonic stack pattern is what this question tests."
+    },
+    {
+      "question": "Find the maximum in every sliding window of size k.",
+      "topic": "Deque",
+      "answer": "Use a deque of indices whose values are in decreasing order. For each index i: remove indices from the front that have left the window (≤ i − k). Remove indices from the back while their values are less than or equal to the current value, since they can never be a maximum again. Push i to the back. Once i ≥ k − 1, the front of the deque holds the current window's maximum.\n\nEach index enters and leaves the deque once, so it's O(n) time and O(k) space.\n\nA max-heap also works in O(n log n), but stale entries must be removed lazily. The deque solution is the one interviewers expect."
+    },
+    {
+      "question": "Find the largest rectangle in a histogram.",
+      "topic": "Monotonic Stack",
+      "answer": "For each bar, the largest rectangle using its full height extends left and right until a shorter bar. A monotonic increasing stack finds these boundaries in one pass.\n\nScan the bars, plus a sentinel bar of height 0 at the end. While the current bar is shorter than the bar at the stack's top, pop the top: its height is the rectangle height, its right boundary is the current index, and its left boundary is the new stack top (or −1 if empty). Compute width = right − left − 1 and update the maximum area. Then push the current index.\n\nThis is O(n) time and O(n) space. The sentinel ensures every bar gets popped. The same technique solves the maximal rectangle in a binary matrix, row by row."
+    },
+    {
+      "question": "Find the minimum window in a string that contains all characters of another string.",
+      "topic": "Sliding Window",
+      "answer": "Count the required characters of the target in a map, and track how many distinct characters still need to be satisfied. Expand the right pointer; when a character's needed count reaches zero, one more requirement is met.\n\nWhen all requirements are met, shrink from the left while the window stays valid, recording the smallest window. When removing a character makes it needed again, stop shrinking and expand again.\n\nThis is O(m + n) time and O(k) space for the alphabet.\n\nFor s = \"ADOBECODEBANC\" and t = \"ABC\", the answer is \"BANC\". Handle duplicates in t, such as t = \"AABC\", which is why counts are needed rather than a set."
+    },
+    {
+      "question": "Count the number of ways to decode a digit string, where 'A' = 1 … 'Z' = 26.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i] be the number of ways to decode the first i characters. dp[0] = 1. For each position, if the single digit s[i−1] is not '0', add dp[i−1]. If the two digits s[i−2..i−1] form a number from 10 to 26, add dp[i−2].\n\nThe answer is dp[n]. Only the last two values are needed, so space can be O(1); time is O(n).\n\nZeros are the tricky part: \"10\" has one decoding, \"100\" has none, and \"06\" has none, since \"06\" isn't valid. For \"226\" the answer is 3: \"BZ\", \"VF\" and \"BBF\"."
+    },
+    {
+      "question": "Find the longest palindromic substring.",
+      "topic": "Strings",
+      "answer": "Expand around centres. Every palindrome has a centre, which is either a character (odd length) or the gap between two characters (even length), giving 2n − 1 centres. For each centre, expand outward while the characters on both sides match, and track the longest palindrome found.\n\nThis is O(n²) time and O(1) space, and it's simpler than the O(n²) DP table, which also uses O(n²) memory.\n\nManacher's algorithm solves it in O(n), and it's worth mentioning, but interviewers rarely expect you to code it. For \"babad\" the answer is \"bab\" or \"aba\"."
+    },
+    {
+      "question": "Find the minimum number of jumps to reach the end of an array, where each element is the maximum jump length from that position.",
+      "topic": "Greedy",
+      "answer": "Think of it as BFS by levels without a queue. Track the farthest index reachable with the current number of jumps (currentEnd) and the farthest reachable with one more jump (farthest).\n\nScan indices from 0 to n − 2. Update farthest = max(farthest, i + nums[i]). When i reaches currentEnd, you must jump: increment jumps and set currentEnd = farthest.\n\nThis is O(n) time and O(1) space. A DP solution checking every earlier index is O(n²).\n\nFor [2, 3, 1, 1, 4] the answer is 2: jump from index 0 to 1, then to the end. If the end may be unreachable, check whether farthest ever stalls before it."
+    },
+    {
+      "question": "On a snakes and ladders board, find the minimum number of dice throws to reach the last square.",
+      "topic": "Graphs / BFS",
+      "answer": "Each square is a node, and from each square you can move to the next six squares, following a snake or ladder if you land on one. Since each throw costs one move, the minimum number of throws is a shortest path in an unweighted graph, so use BFS from square 1.\n\nKeep a visited array, and for each square in the queue, try dice values 1 to 6, apply any snake or ladder at the destination, and enqueue unvisited destinations with distance + 1. Return the distance when the last square is reached.\n\nTime is O(n) for n squares, since each has at most six edges. The fiddly part in some versions is converting square numbers to board coordinates, where rows alternate direction."
+    }
+  ],
+  "tips": [
+    "Master monotonic stacks, deques and sliding windows; they're very common at Flipkart.",
+    "Prepare for the machine coding round separately: build small, working, well-structured apps in 90 minutes.",
+    "Aim for the optimal solution, and explain why it's optimal.",
+    "Write clean code with meaningful names; Flipkart interviewers value code quality.",
+    "Practise DP and BFS problems with tricky edge cases.",
+    "Be ready to discuss your past projects in depth in the hiring manager round."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "meesho-dsa-interview",
+  "company": "Meesho",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Meesho DSA Interview Questions & Answers (2026)",
+  "description": "Meesho coding interview questions — sliding windows, frequency sorting, graphs, bipartite checks, DP and tree paths — with approaches and complexity explained.",
+  "intro": "Meesho's problem-solving rounds test core data structures and algorithms with medium-difficulty problems. Interviewers expect you to reach an optimal approach, code it cleanly, and handle edge cases without prompting.",
+  "process": [
+    "The process often begins with an online coding test.",
+    "There are typically one or two problem-solving rounds of about an hour each.",
+    "Some roles include a machine coding or low-level design round.",
+    "Experienced candidates have system design and backend rounds.",
+    "A hiring manager round covers past work and fit."
+  ],
+  "questions": [
+    {
+      "question": "Find a contiguous subarray of positive integers whose sum equals a target.",
+      "topic": "Sliding Window",
+      "answer": "Because all numbers are positive, extending the window only increases the sum and shrinking it only decreases the sum, so a sliding window works.\n\nExpand the right end, adding to a running sum. While the sum exceeds the target, remove elements from the left. If the sum equals the target, return the window.\n\nThis is O(n) time and O(1) space.\n\nIf negative numbers are allowed, the window logic breaks, and you need prefix sums with a hash map: look for an earlier prefix equal to the current prefix minus the target. Mentioning why positivity matters shows understanding."
+    },
+    {
+      "question": "Sort the characters of a string by decreasing frequency.",
+      "topic": "Hashing / Bucket Sort",
+      "answer": "Count each character's frequency. Then either sort the characters by count, O(k log k) for k distinct characters, or use bucket sort: create buckets indexed by frequency from 1 to n, put each character in its bucket, and read buckets from the highest frequency down, repeating each character by its count.\n\nBucket sort is O(n) overall.\n\nFor \"tree\", the result is \"eert\" or \"eetr\"; both are valid unless the problem specifies a tie-break. Build the result with a StringBuilder, since repeated string concatenation is slow."
+    },
+    {
+      "question": "Merge two sorted arrays in place, where the first has enough empty space at the end.",
+      "topic": "Two Pointers",
+      "answer": "Merge from the back. Use pointers at the last real element of each array and at the last position of the first array. Compare elements, write the larger one at the back position, and move the pointers. When the second array's pointer is exhausted, you're done, since remaining elements of the first array are already in place.\n\nThis is O(m + n) time and O(1) space.\n\nMerging from the front would overwrite elements in the first array that haven't been processed yet; merging from the back avoids that, because the empty space is at the end. That's the insight the question is testing."
+    },
+    {
+      "question": "Find the smallest missing positive integer in an unsorted array, in O(n) time and O(1) extra space.",
+      "topic": "Arrays / Index Hashing",
+      "answer": "The answer is between 1 and n + 1. Use the array itself as a hash table: place each value v in the range 1 to n at index v − 1, by repeatedly swapping nums[i] into its correct position while it's in range and the target position doesn't already hold the same value.\n\nThen scan for the first index i where nums[i] ≠ i + 1; the answer is i + 1. If every position is correct, the answer is n + 1.\n\nEach swap places at least one number correctly, so the total work is O(n), with O(1) extra space.\n\nFor [3, 4, −1, 1], the answer is 2. The duplicate check in the swap condition prevents infinite loops."
+    },
+    {
+      "question": "Make a deep copy of a connected undirected graph.",
+      "topic": "Graphs",
+      "answer": "Traverse the graph with BFS or DFS, keeping a hash map from each original node to its copy. When you first see a node, create its copy and add it to the map. For each neighbour, create its copy if needed, and add the neighbour's copy to the current copy's neighbour list.\n\nThe map serves as both the visited set and the lookup for copies, which is what handles cycles correctly.\n\nTime and space are O(V + E). Return the copy of the starting node. Handle a null input node by returning null."
+    },
+    {
+      "question": "Determine whether a graph is bipartite, meaning its nodes can be split into two groups with no edges inside a group.",
+      "topic": "Graphs / BFS",
+      "answer": "Try to colour the graph with two colours so adjacent nodes differ. For each uncoloured node, since the graph may be disconnected, start a BFS: colour it 0, and colour each neighbour the opposite colour. If you find a neighbour that already has the same colour as the current node, the graph isn't bipartite.\n\nTime and space are O(V + E).\n\nEquivalently, a graph is bipartite exactly when it has no odd-length cycle. Practical framings include splitting people into two teams where certain pairs must be separated."
+    },
+    {
+      "question": "Houses in a row hold money; you can't take from two adjacent houses. Find the maximum you can take.",
+      "topic": "Dynamic Programming",
+      "answer": "At each house, either skip it, keeping the best total up to the previous house, or take it, adding its money to the best total up to two houses back. So best[i] = max(best[i − 1], best[i − 2] + money[i]).\n\nOnly the last two values are needed, so this runs in O(n) time with O(1) space.\n\nFor [2, 7, 9, 3, 1], the answer is 12 (2 + 9 + 1).\n\nFollow-ups: houses in a circle, solved by running the linear version twice, once excluding the first house and once excluding the last; and houses in a binary tree, solved with a DFS returning (best with this node, best without it)."
+    },
+    {
+      "question": "Find all root-to-leaf paths in a binary tree whose values sum to a target.",
+      "topic": "Trees / Backtracking",
+      "answer": "Run a DFS carrying the current path and the remaining sum. At each node, add it to the path and subtract its value. At a leaf, if the remaining sum is zero, add a copy of the path to the results. Recurse into the children, then remove the node from the path before returning, which is the backtracking step.\n\nTime is O(n²) in the worst case because of copying paths, and space is O(h) for the recursion plus the output.\n\nCommon bugs: adding the path itself instead of a copy, so later changes corrupt saved results, and checking the sum at non-leaf nodes. Values can be negative, so you can't stop early when the remaining sum goes below zero."
+    }
+  ],
+  "tips": [
+    "Practise array techniques such as in-place index hashing and merging from the back.",
+    "Know BFS, DFS and graph colouring well.",
+    "Explain why an approach works, for example why sliding windows need positive numbers.",
+    "Backtracking problems need careful state restoration; practise writing them cleanly.",
+    "Handle edge cases explicitly: empty inputs, single elements and negative values.",
+    "Write readable code and test it with a small example."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

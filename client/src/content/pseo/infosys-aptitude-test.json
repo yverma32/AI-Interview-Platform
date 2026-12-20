@@ -1,0 +1,69 @@
+{
+  "slug": "infosys-aptitude-test",
+  "company": "Infosys",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Infosys Aptitude Test Questions & Answers (2026)",
+  "description": "Infosys online test questions with worked solutions: reasoning, mathematical ability, verbal ability, pseudocode output and puzzles for freshers.",
+  "intro": "The Infosys online test filters most applicants before any interview. Alongside standard quant and verbal questions it includes pseudocode output and puzzle sections, which catch candidates who only prepared generic aptitude.",
+  "process": [
+    "Freshers usually apply through campus drives or the Infosys careers portal for System Engineer, Digital Specialist Engineer or Specialist Programmer roles.",
+    "The online test typically covers Logical Reasoning, Mathematical Ability, Verbal Ability, Pseudocode and Puzzle Solving.",
+    "Sections are timed individually and can have sectional cutoffs.",
+    "Higher roles such as Specialist Programmer add a harder coding assessment.",
+    "Candidates who clear the test move to a combined technical and HR interview."
+  ],
+  "questions": [
+    {
+      "question": "What is the output? x = 10, y = 3; x = x + y; y = x − y; x = x − y; print x, y",
+      "topic": "Pseudocode",
+      "answer": "Trace it step by step. After x = x + y, x = 13 and y = 3. After y = x − y, y = 13 − 3 = 10. After x = x − y, x = 13 − 10 = 3.\n\nThe output is 3 10. The code swaps two numbers without a temporary variable.\n\nPseudocode questions reward careful tracing, not cleverness. Write the value of every variable after each line in a small table; most wrong answers come from updating a variable mentally and then using its old value."
+    },
+    {
+      "question": "In a row of 40 students, Ravi is 12th from the left. What is his position from the right?",
+      "topic": "Ranking",
+      "answer": "Position from right = total − position from left + 1 = 40 − 12 + 1 = 29.\n\nThe +1 is there because Ravi is counted in both directions. A quick sanity check: someone 1st from the left in a row of 40 is 40th from the right, and 40 − 1 + 1 = 40.\n\nRelated variants ask for the total when both positions are given (left + right − 1) or for the number of people between two students, so learn the formula rather than the single answer."
+    },
+    {
+      "question": "A 40-litre mixture contains milk and water in the ratio 3 : 1. How much water must be added to make the ratio 3 : 2?",
+      "topic": "Mixtures",
+      "answer": "Milk = 3/4 × 40 = 30 litres and water = 10 litres.\n\nMilk stays the same, so we need 30 : (10 + w) = 3 : 2. That gives 10 + w = 20, so w = 10 litres.\n\nThe key insight in most mixture problems is to find the quantity that does not change, here the milk, and build the equation around it."
+    },
+    {
+      "question": "In how many ways can the letters of the word LEADER be arranged?",
+      "topic": "Permutations",
+      "answer": "LEADER has 6 letters, with E appearing twice and every other letter once.\n\nNumber of arrangements = 6! / 2! = 720 / 2 = 360.\n\nDivide by the factorial of each repeated letter's count, because swapping identical letters does not create a new arrangement. Common follow-ups ask for arrangements where vowels come together: treat the vowels E, A, E as one block, giving 4! × 3!/2! = 24 × 3 = 72."
+    },
+    {
+      "question": "What is the angle between the hour and minute hands of a clock at 3:40?",
+      "topic": "Clocks",
+      "answer": "Use the formula angle = |30H − 5.5M|, where H is the hour and M is the minutes.\n\n|30 × 3 − 5.5 × 40| = |90 − 220| = 130°.\n\nThe 5.5 comes from the minute hand moving 6° per minute and the hour hand 0.5° per minute. If the result is more than 180°, subtract it from 360° to get the smaller angle."
+    },
+    {
+      "question": "A boat travels at 15 km/h in still water and the stream flows at 3 km/h. How long does it take to go 36 km upstream and come back?",
+      "topic": "Boats and Streams",
+      "answer": "Upstream speed = 15 − 3 = 12 km/h, so going takes 36 / 12 = 3 hours. Downstream speed = 15 + 3 = 18 km/h, so returning takes 36 / 18 = 2 hours.\n\nTotal time = 5 hours.\n\nA common mistake is to use the average speed of 15 km/h for the round trip, which gives 4.8 hours. The boat spends longer going slowly upstream, so the true average speed is lower."
+    },
+    {
+      "question": "A man walks 10 m north, turns right and walks 5 m, then turns right again and walks 10 m. Where is he relative to his starting point?",
+      "topic": "Direction Sense",
+      "answer": "Walking north 10 m, then turning right faces him east, so he walks 5 m east. Turning right again faces him south, and walking 10 m south cancels the northward 10 m.\n\nHe ends up 5 m east of his starting point.\n\nDraw a quick sketch with north at the top for every direction question; it takes ten seconds and prevents left-right mistakes."
+    },
+    {
+      "question": "Identify the error: \"He is one of the best players who has ever played for the team.\"",
+      "topic": "Verbal Ability",
+      "answer": "The error is \"has\"; it should be \"have\".\n\nThe relative pronoun \"who\" refers to \"players\", not \"he\". The sentence means he belongs to the group of best players who have ever played. Since \"players\" is plural, the verb is \"have\".\n\nThe \"one of the … who\" pattern is a classic error-spotting trap. When you see it, find the noun the relative clause refers to before deciding the verb."
+    }
+  ],
+  "tips": [
+    "Do not skip pseudocode practice. It is a separate section and needs tracing skills that generic aptitude books do not cover.",
+    "For puzzles and seating arrangements, always draw the arrangement. Mental juggling is slow and error-prone.",
+    "Learn formula patterns for clocks, ranking, mixtures and permutations; they come up repeatedly.",
+    "Work on reading speed for the verbal section, since comprehension passages eat time.",
+    "Take full-length timed mocks to learn when to skip a question.",
+    "If you are aiming for Digital Specialist Engineer or Specialist Programmer, practise coding problems in parallel with aptitude."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

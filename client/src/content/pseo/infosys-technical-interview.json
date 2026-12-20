@@ -1,0 +1,69 @@
+{
+  "slug": "infosys-technical-interview",
+  "company": "Infosys",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Infosys Technical Interview Questions & Answers (2026)",
+  "description": "Infosys technical interview questions for freshers on OOP, Java, DBMS, SQL, OS and networking, with clear model answers you can practise aloud.",
+  "intro": "The Infosys technical interview checks core computer science and one programming language in depth. Questions are mostly conceptual, with a short coding or SQL task, and the panel often probes your final-year project.",
+  "process": [
+    "Candidates who clear the online test are invited to an interview, often with technical and HR questions in one sitting.",
+    "The technical part typically lasts 20–30 minutes.",
+    "It starts with your introduction and project, then covers your main language, OOP, DBMS and SQL, and operating systems.",
+    "You may be asked to write a small program or a SQL query on paper or a shared screen.",
+    "Specialist Programmer and Digital Specialist Engineer candidates face deeper data structures and problem-solving questions."
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between an abstract class and an interface in Java?",
+      "topic": "Java / OOP",
+      "answer": "An abstract class can have state (instance fields), constructors, and both abstract and concrete methods. A class can extend only one abstract class.\n\nAn interface defines a contract. Fields are implicitly public static final constants, and since Java 8 interfaces can have default and static methods, but no instance state or constructors. A class can implement many interfaces.\n\nUse an abstract class when related classes share code and state, such as a base Vehicle with a common fuel field. Use an interface for a capability that unrelated classes can have, such as Comparable or Serializable. That rule of thumb is usually what the interviewer is looking for."
+    },
+    {
+      "question": "What are the ACID properties of a transaction?",
+      "topic": "DBMS",
+      "answer": "Atomicity means a transaction happens completely or not at all. If a bank transfer debits one account but fails before crediting the other, the debit is rolled back.\n\nConsistency means a transaction takes the database from one valid state to another, respecting all constraints such as foreign keys and balance rules.\n\nIsolation means concurrent transactions do not interfere; the result is as if they ran one after another, depending on the isolation level chosen.\n\nDurability means once a transaction commits, it survives crashes, typically guaranteed through write-ahead logs.\n\nThe bank transfer example covers all four and is the easiest way to explain them."
+    },
+    {
+      "question": "What is the difference between a primary key and a unique key?",
+      "topic": "DBMS",
+      "answer": "Both enforce uniqueness, but there are three differences.\n\nA table can have only one primary key, but many unique keys. A primary key cannot contain NULL values, while a unique key generally allows NULLs (SQL Server allows one NULL; MySQL and PostgreSQL allow several). And by default, many databases build the clustered index on the primary key, while unique keys get non-clustered indexes.\n\nFor example, in an employees table, employee_id is the primary key, while email and PAN number would be unique keys, since each must be unique but they are not the main identifier."
+    },
+    {
+      "question": "What is a deadlock, and what conditions cause it?",
+      "topic": "Operating Systems",
+      "answer": "A deadlock is a situation where two or more processes wait forever, each holding a resource the other needs. Process A holds the printer and wants the scanner, while process B holds the scanner and wants the printer.\n\nFour conditions must hold at the same time: mutual exclusion (a resource can be held by only one process), hold and wait (a process holds one resource while waiting for another), no preemption (resources cannot be forcibly taken away) and circular wait (a cycle of processes each waiting on the next).\n\nBreaking any one prevents deadlock. The most practical fix is ordering resources and always acquiring them in that order, which removes circular wait."
+    },
+    {
+      "question": "Write a SQL query to find the second highest salary from an Employee table.",
+      "topic": "SQL",
+      "answer": "One portable approach uses a subquery:\n\nSELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee);\n\nThe inner query finds the highest salary, and the outer query finds the highest salary below it. It returns NULL if there is no second salary, which is usually the desired behaviour.\n\nA more general approach handles the Nth highest with a window function: SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM Employee) t WHERE rnk = 2. Use DENSE_RANK rather than ROW_NUMBER so that duplicate top salaries are treated as one rank."
+    },
+    {
+      "question": "How would you implement a queue using two stacks?",
+      "topic": "Data Structures",
+      "answer": "Use an input stack and an output stack. Enqueue always pushes onto the input stack. For dequeue, if the output stack is empty, pop everything from the input stack and push it onto the output stack, which reverses the order, then pop from the output stack.\n\nEach element is moved from input to output at most once, so although a single dequeue can be O(n), the amortised cost of every operation is O(1).\n\nThe key point to mention is that you only transfer when the output stack is empty. Transferring on every dequeue would break the order and make every operation O(n)."
+    },
+    {
+      "question": "What happens when you type a URL into a browser and press Enter?",
+      "topic": "Networking",
+      "answer": "First the browser resolves the domain name to an IP address through DNS, checking its cache, the OS cache and then DNS servers.\n\nIt opens a TCP connection to the server on port 443 and performs a TLS handshake to set up encryption, since most sites use HTTPS.\n\nThe browser sends an HTTP GET request. The server, often behind a load balancer, processes it and returns a response with a status code and HTML.\n\nThe browser parses the HTML, requests CSS, JavaScript and images, builds the DOM, and renders the page.\n\nGive this overview first, then go deeper into whichever layer the interviewer asks about."
+    },
+    {
+      "question": "What is the difference between method overloading and method overriding?",
+      "topic": "OOP",
+      "answer": "Overloading means several methods in the same class share a name but have different parameter lists, such as add(int, int) and add(double, double). The compiler picks the right one at compile time, so it is compile-time polymorphism. Return type alone cannot distinguish overloads.\n\nOverriding means a subclass provides its own implementation of a method already defined in its parent, with the same name and parameters. Which version runs is decided at runtime from the actual object type, so it is runtime polymorphism. For example, Animal a = new Dog(); a.sound(); calls Dog's sound method.\n\nIn Java, static, final and private methods cannot be overridden."
+    }
+  ],
+  "tips": [
+    "Choose one language and know it thoroughly, including OOP, exceptions, collections and memory basics. The panel will go deep on it.",
+    "Revise DBMS and SQL seriously: keys, normalization, joins, ACID and the second-highest-salary query are near-certain topics.",
+    "Prepare a clear two-minute explanation of your project, including the database schema and your exact role.",
+    "Explain concepts with a small real-world example. It shows understanding rather than memorisation.",
+    "If you don't know an answer, say so and reason towards it. Panels value honesty.",
+    "Practise speaking your answers aloud; written knowledge often comes out disorganised the first time."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

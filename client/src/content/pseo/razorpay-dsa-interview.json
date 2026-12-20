@@ -1,0 +1,69 @@
+{
+  "slug": "razorpay-dsa-interview",
+  "company": "Razorpay",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Razorpay DSA Interview Questions & Answers (2026)",
+  "description": "Razorpay coding interview questions with a payments flavour — settling debts, duplicate transactions, hit counters, top merchants — with solutions explained.",
+  "intro": "Razorpay's coding rounds use medium-level data structures problems, often framed around payments: transactions, settlements, merchants and time windows. Clean, correct code and good handling of edge cases matter more than exotic algorithms.",
+  "process": [
+    "The process often starts with an online coding test or a machine coding round.",
+    "There are typically one or two problem-solving rounds of about an hour each.",
+    "Problems are usually medium difficulty and sometimes framed in a payments context.",
+    "Backend and system design rounds follow for most engineering roles.",
+    "A culture and hiring manager round completes the loop."
+  ],
+  "questions": [
+    {
+      "question": "Given a list of transactions between friends, find the minimum set of payments to settle all debts.",
+      "topic": "Greedy / Graphs",
+      "answer": "First compute each person's net balance: total received minus total paid. People with positive balances are owed money; negative balances owe money. Individual transactions no longer matter, only net balances.\n\nA greedy approach that works well in practice: repeatedly match the person who owes the most with the person who is owed the most, settle the smaller of the two amounts, and update balances. Using two heaps makes each step O(log n).\n\nThis produces at most n − 1 payments. Finding the true minimum number of payments is NP-hard in general, solvable with backtracking for small groups, and saying that shows depth. Use integers in paise to avoid floating-point errors with money."
+    },
+    {
+      "question": "Flag duplicate transactions: same card and amount within 10 minutes of each other.",
+      "topic": "Hashing / Sliding Window",
+      "answer": "Sort transactions by timestamp if they aren't already. Group them in a hash map keyed by (card, amount), with each value a queue of recent timestamps.\n\nFor each transaction, look up its key's queue, remove timestamps older than 10 minutes from the front, and if any remain, flag the transaction as a duplicate. Then add its timestamp to the queue.\n\nEach timestamp is added and removed once, so time is O(n log n) for the sort plus O(n) for the scan, with O(n) space.\n\nClarify whether both transactions should be flagged or only the later one, and whether the window is inclusive. Real systems also use an idempotency key so true duplicates never get processed."
+    },
+    {
+      "question": "Design a hit counter that returns the number of requests in the last 5 minutes.",
+      "topic": "Queues / Design",
+      "answer": "A simple version keeps a queue of timestamps. hit(t) appends t; getHits(t) removes timestamps ≤ t − 300 from the front and returns the queue size. This is exact, but memory grows with traffic.\n\nA fixed-memory version uses two arrays of size 300, indexed by t % 300: one for the timestamp and one for the count. On hit(t), if the stored timestamp at that index isn't t, reset the count to 1 and store t; otherwise increment. getHits(t) sums counts whose timestamps are within the last 300 seconds.\n\nThat's O(1) per hit and O(300) per query, with constant memory. For multiple servers, discuss aggregating counts in Redis, which leads into rate limiting."
+    },
+    {
+      "question": "Given transaction records, find the top k merchants by total payment volume.",
+      "topic": "Heaps / Hashing",
+      "answer": "Aggregate volume per merchant in a hash map. Then keep a min-heap of size k by volume: push each merchant, and pop the smallest if the heap exceeds k. The heap ends with the top k.\n\nTime is O(n + m log k) for n transactions and m merchants, with O(m) space.\n\nIf the data is too large for one machine, aggregate per partition first, compute a local top-k on each, then merge. That's only exact if each merchant's data is in one partition, so partition by merchant ID. For a live leaderboard, discuss streaming aggregation with periodic snapshots."
+    },
+    {
+      "question": "Count the number of ways to make an amount using given coin denominations.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[a] be the number of ways to make amount a, with dp[0] = 1. For each coin, loop amounts from the coin value up to the target and add dp[a − coin] to dp[a].\n\nLooping over coins in the outer loop counts combinations, so 1 + 2 and 2 + 1 count once. Swapping the loops counts permutations instead, a common mistake and a common follow-up question.\n\nTime is O(amount × coins) and space is O(amount).\n\nFor amount 5 with coins [1, 2, 5], the answer is 4: 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1."
+    },
+    {
+      "question": "Merge overlapping downtime windows reported by several services and return the total downtime.",
+      "topic": "Intervals",
+      "answer": "Collect all windows, sort them by start time, and merge: if a window starts before or at the end of the current merged window, extend the end to the larger of the two; otherwise close the current window, add its length to the total, and start a new one. Add the last window at the end.\n\nTime is O(n log n) for sorting, with O(n) space.\n\nIf each service sends its windows already sorted, merge them with a heap in O(n log k) instead of sorting everything. Clarify whether windows that just touch, such as 10:00–10:05 and 10:05–10:10, count as continuous downtime."
+    },
+    {
+      "question": "Group transactions by account and return each account's transactions sorted by time, with a running balance.",
+      "topic": "Hashing / Sorting",
+      "answer": "Use a hash map from account ID to a list of transactions. After grouping, sort each list by timestamp, breaking ties by transaction ID so the output is deterministic. Then walk each list, keeping a running balance: add credits and subtract debits.\n\nTime is O(n log n) in the worst case, since sorting dominates, with O(n) space.\n\nRepresent amounts as integers in the smallest currency unit, paise, never as floats, because floating-point rounding errors are unacceptable in payments. Mention validation too, such as flagging a balance that goes negative if overdrafts aren't allowed."
+    },
+    {
+      "question": "Validate whether a string is a valid IPv4 address.",
+      "topic": "Strings",
+      "answer": "Split the string on dots; there must be exactly four parts. Each part must be non-empty, contain only digits, have no leading zeros unless it is exactly \"0\", and represent a number from 0 to 255.\n\nCheck the length before parsing, so a very long part like \"99999999999\" doesn't overflow, since any part longer than three characters is invalid.\n\nTest cases: \"192.168.1.1\" (valid), \"256.1.1.1\" (out of range), \"01.1.1.1\" (leading zero), \"1.1.1\" (three parts), \"1.1.1.1.\" (trailing dot creates an empty part) and \"a.b.c.d\".\n\nThis question is about careful validation, which matters a lot in payments code handling external input."
+    }
+  ],
+  "tips": [
+    "Expect problems framed around payments: transactions, settlements, time windows and merchants.",
+    "Never use floating point for money; use integers in paise.",
+    "Handle edge cases and input validation carefully; they matter in fintech.",
+    "Practise sliding windows, heaps, hashing, intervals and DP.",
+    "Write production-quality code with clear names and structure.",
+    "Prepare for backend and system design rounds on payments topics."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

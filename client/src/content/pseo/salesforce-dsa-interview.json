@@ -1,0 +1,69 @@
+{
+  "slug": "salesforce-dsa-interview",
+  "company": "Salesforce",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Salesforce DSA Interview Questions & Answers (2026)",
+  "description": "Salesforce coding interview questions — hashing, intervals, trees, graphs, tries, sliding windows and DP — with clear solutions and complexity analysis.",
+  "intro": "Salesforce's coding rounds test data structures and algorithms with medium-difficulty problems, plus object-oriented design and CS fundamentals. Interviewers look for clean, well-structured code and clear communication.",
+  "process": [
+    "The process typically starts with an online assessment or coding screen.",
+    "There are usually two or more technical interviews.",
+    "Rounds mix DSA with OOP and CS fundamentals.",
+    "Experienced candidates have system design rounds.",
+    "A hiring manager round covers experience, values and fit."
+  ],
+  "questions": [
+    {
+      "question": "Find the first non-repeating character in a string.",
+      "topic": "Hashing",
+      "answer": "Count each character's frequency in one pass, then scan the string again and return the first character with a count of 1.\n\nTime is O(n); space is O(alphabet size).\n\nFor a stream of characters, keep counts plus a queue of candidates; after each character, pop from the front of the queue while the front's count is greater than 1. The front is then the first non-repeating character so far.\n\nA LinkedHashMap preserving insertion order is another option in Java. Clarify case sensitivity and the character set."
+    },
+    {
+      "question": "Given a list of customer sessions as intervals, find the maximum number of concurrent sessions.",
+      "topic": "Intervals / Sweep Line",
+      "answer": "Turn each interval into two events: +1 at its start and −1 at its end. Sort events by time, processing ends before starts at the same time if touching intervals don't overlap. Walk through, keeping a running count, and track the maximum.\n\nTime is O(n log n).\n\nAlternatively, sort start times and end times separately and use two pointers.\n\nThis sweep-line technique also answers related questions: total time with at least one active session, the busiest time window, and the number of servers needed."
+    },
+    {
+      "question": "Serialise a binary tree to a string and deserialise it back.",
+      "topic": "Trees",
+      "answer": "Use a pre-order traversal, writing each value and a marker such as '#' for null children, separated by commas. For a tree with root 1, left 2 and right 3, the result is \"1,2,#,#,3,#,#\".\n\nTo deserialise, split the string into tokens and rebuild recursively: read a token; if it's '#', return null; otherwise create a node, build its left subtree, then its right.\n\nBoth operations are O(n).\n\nLevel-order serialisation also works and is the format many coding sites use. Null markers are what make the tree unambiguous; without them, different trees could produce the same output."
+    },
+    {
+      "question": "Implement autocomplete: insert words and return all words starting with a prefix.",
+      "topic": "Tries",
+      "answer": "Build a trie: each node has a map or array of children and a flag marking the end of a word. Inserting a word walks down the trie, creating nodes as needed, then marks the last node.\n\nFor a prefix query, walk to the prefix's node, returning nothing if any character is missing, then run a DFS from there to collect all words.\n\nInsert is O(L); querying is O(P + output size).\n\nTo return only the top K suggestions by popularity, store word frequencies and either keep the top K at each node during insertion, or use a heap during the DFS. Mention memory use, since tries can be large."
+    },
+    {
+      "question": "Given account relationships, where accounts sharing an email belong to the same person, merge the accounts.",
+      "topic": "Graphs / Union-Find",
+      "answer": "Treat emails as nodes and connect all emails within the same account. Each connected component is one person.\n\nWith union-find: for each account, union every email with the first email in that account. Then group emails by their root, sort each group and attach the account name.\n\nWith DFS: build an adjacency list between emails, and find connected components.\n\nTime is roughly O(N log N) for N total emails, dominated by sorting.\n\nThis is entity resolution, a real problem in CRM systems where duplicate customer records need merging."
+    },
+    {
+      "question": "Find the longest substring that contains at most K distinct characters.",
+      "topic": "Sliding Window",
+      "answer": "Keep a window with a map of character counts. Expand right, adding characters. While the map has more than K distinct characters, shrink from the left, decrementing counts and removing characters that reach zero. Track the maximum window length.\n\nTime is O(n); space is O(K).\n\nFor \"eceba\" with K = 2, the answer is 3 (\"ece\").\n\nThe same template, with a different validity condition, solves many problems: longest substring without repeats, longest repeating-character replacement and fruit-into-baskets."
+    },
+    {
+      "question": "Partition a string into the minimum number of palindromic substrings.",
+      "topic": "Dynamic Programming",
+      "answer": "First precompute isPal[i][j], whether s[i..j] is a palindrome: true if s[i] equals s[j] and the inside, s[i+1..j−1], is a palindrome or empty.\n\nThen let cuts[j] be the minimum cuts for s[0..j]. If s[0..j] is a palindrome, cuts[j] = 0. Otherwise, cuts[j] = min over i of cuts[i − 1] + 1 for every i where s[i..j] is a palindrome.\n\nThe number of partitions is cuts + 1.\n\nTime and space are O(n²).\n\nA follow-up asks for all possible palindrome partitions, which uses backtracking with the same palindrome table."
+    },
+    {
+      "question": "Rotate an array to the right by K steps in place.",
+      "topic": "Arrays",
+      "answer": "Set K = K % n. Reverse the whole array, then reverse the first K elements, then reverse the remaining n − K.\n\nFor [1,2,3,4,5,6,7] with K = 3: reversing all gives [7,6,5,4,3,2,1]; reversing the first three gives [5,6,7,4,3,2,1]; reversing the rest gives [5,6,7,1,2,3,4].\n\nThis is O(n) time and O(1) space.\n\nAn extra array is simpler but uses O(n) space. Cyclic replacement also works in place but is harder to get right. Forgetting K % n is the most common bug."
+    }
+  ],
+  "tips": [
+    "Practise medium-difficulty problems across hashing, trees, graphs and DP.",
+    "Expect OOP and design questions in the same interviews.",
+    "Know union-find and sliding window templates well.",
+    "Write modular code with clear names.",
+    "Discuss complexity and edge cases for each solution.",
+    "Prepare stories about collaboration and customer focus for later rounds."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

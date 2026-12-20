@@ -1,0 +1,69 @@
+{
+  "slug": "jpmorgan-coding-round",
+  "company": "JPMorgan Chase",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "JPMorgan Chase Coding Round Questions & Answers (2026)",
+  "description": "JPMorgan Chase coding round questions — arrays, strings, hashing, stacks, sorting, recursion and simple DP — with clear solutions for freshers and graduates.",
+  "intro": "JPMorgan Chase's coding assessments for software engineering roles, including the Code for Good hackathon route and campus hiring, typically use easy-to-medium problems. Correct, efficient and readable code matters more than advanced algorithms.",
+  "process": [
+    "Hiring often starts with an online coding assessment, sometimes alongside a recorded video interview.",
+    "Problems are usually easy to medium: arrays, strings, hashing and basic algorithms.",
+    "Some candidates join through the Code for Good hackathon instead of a standard test.",
+    "Shortlisted candidates move to technical and behavioural interviews.",
+    "Your code should pass hidden test cases, including edge cases."
+  ],
+  "questions": [
+    {
+      "question": "Check whether two strings are anagrams of each other.",
+      "topic": "Strings / Hashing",
+      "answer": "If the lengths differ, return false. Otherwise, count characters in the first string and decrement for the second; if any count is non-zero at the end, they aren't anagrams.\n\nFor lowercase letters, a 26-element array works; for general text, use a hash map.\n\nTime is O(n); space is O(1) for a fixed alphabet.\n\nSorting both strings and comparing also works in O(n log n), and is easy to write.\n\nClarify whether case and spaces matter: \"Dormitory\" and \"dirty room\" are anagrams only if you ignore both."
+    },
+    {
+      "question": "Find the missing number in an array containing n distinct numbers from 0 to n.",
+      "topic": "Arrays / Maths",
+      "answer": "The sum of 0 to n is n × (n + 1) / 2. Subtract the array's sum; the difference is the missing number.\n\nTime is O(n); space is O(1).\n\nTo avoid overflow for large n, use XOR instead: XOR all numbers from 0 to n with all array elements. Matching pairs cancel, leaving the missing number.\n\nSorting and scanning also works but is O(n log n).\n\nFor [3, 0, 1], n = 3, the expected sum is 6, the actual sum is 4, so 2 is missing."
+    },
+    {
+      "question": "Given a list of transactions, find the account with the highest total balance.",
+      "topic": "Hashing",
+      "answer": "Use a hash map from account ID to balance. For each transaction, add credits and subtract debits. Then scan the map for the maximum.\n\nTime is O(n) for n transactions; space is O(a) for a accounts.\n\nUse integers in the smallest currency unit, or BigDecimal, rather than floating point, to keep totals exact.\n\nFollow-ups: return the top K accounts, which uses a heap; handle transfers between accounts, which update two balances; and detect accounts that go negative at any point, which requires processing transactions in time order."
+    },
+    {
+      "question": "Reverse the words in a sentence, removing extra spaces.",
+      "topic": "Strings",
+      "answer": "Split the string on whitespace, ignoring empty parts, reverse the list of words and join with single spaces.\n\nIn Java: String[] words = s.trim().split(\"\\\\s+\"); then build the result from the end of the array. In Python: \" \".join(reversed(s.split())).\n\nTime and space are O(n).\n\nAn in-place approach on a character array reverses the whole array, then reverses each word, and compacts spaces. Interviewers sometimes ask for this follow-up to test pointer handling.\n\nFor \"  the sky  is blue \", the result is \"blue is sky the\"."
+    },
+    {
+      "question": "Find all pairs in an array with a given difference K.",
+      "topic": "Hashing",
+      "answer": "Put all numbers into a hash set. For each distinct number x, check whether x + K is in the set; if so, record the pair (x, x + K). Using distinct numbers avoids duplicate pairs.\n\nTime is O(n); space is O(n).\n\nIf K is 0, you're looking for numbers that appear at least twice, so count frequencies instead.\n\nSorting with two pointers also works in O(n log n) time and O(1) extra space: move the right pointer when the difference is too small and the left when it's too large."
+    },
+    {
+      "question": "Sort an array of 0s, 1s and 2s in a single pass without a sorting function.",
+      "topic": "Arrays / Two Pointers",
+      "answer": "Use the Dutch national flag algorithm with three pointers: low, mid and high. low marks where the next 0 goes, high marks where the next 2 goes, and mid scans.\n\nWhile mid ≤ high: if the value is 0, swap with low, then increment both low and mid; if 1, increment mid; if 2, swap with high and decrement high, without incrementing mid, because the swapped-in value hasn't been checked.\n\nTime is O(n) with a single pass; space is O(1).\n\nCounting each value and rewriting the array also works, but takes two passes."
+    },
+    {
+      "question": "Generate all permutations of a string.",
+      "topic": "Recursion / Backtracking",
+      "answer": "Recursive backtracking: for each position, try every unused character, mark it used, recurse to fill the next position, then unmark it. When the current string reaches full length, add it to the results.\n\nAn alternative swaps characters in place: for index i, swap it with each index j ≥ i, recurse on i + 1, then swap back.\n\nThere are n! permutations, so time is O(n × n!).\n\nIf the string has duplicate characters, sort it and skip a character at the same depth if it equals the previous one and the previous one is unused, avoiding duplicate results."
+    },
+    {
+      "question": "Find the maximum sum of a contiguous subarray.",
+      "topic": "Dynamic Programming",
+      "answer": "Use Kadane's algorithm: keep the best sum of a subarray ending at the current position, current = max(num, current + num), and track the overall maximum.\n\nTime is O(n); space is O(1).\n\nInitialise both values to the first element, not zero, so arrays with all negative numbers return the largest single element.\n\nTo return the subarray itself, record the start index whenever current restarts at num, and the end index whenever the maximum improves.\n\nFor [−2, 1, −3, 4, −1, 2, 1, −5, 4], the answer is 6, from [4, −1, 2, 1]."
+    }
+  ],
+  "tips": [
+    "Practise easy and medium problems on arrays, strings and hashing.",
+    "Test edge cases: empty input, single elements and negative numbers.",
+    "Use exact arithmetic for money-related problems.",
+    "Write readable code with clear variable names.",
+    "Manage time across all problems in the assessment.",
+    "Consider the Code for Good hackathon if you're a student."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

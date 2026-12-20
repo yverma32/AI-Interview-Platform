@@ -1,0 +1,69 @@
+{
+  "slug": "wipro-technical-interview",
+  "company": "Wipro",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Wipro Technical Interview Questions & Answers (2026)",
+  "description": "Wipro technical interview questions for freshers on C/C++, OOP, data structures, DBMS, networking and cloud, with model answers to practise aloud.",
+  "intro": "Wipro's technical interview for freshers tests fundamentals more than advanced topics. Expect C or C++ basics, OOP, data structures, DBMS and networking, along with detailed questions about your project and anything on your resume.",
+  "process": [
+    "Candidates who clear the online assessment are invited to a technical interview, usually online.",
+    "It typically lasts 20–30 minutes with one or two interviewers.",
+    "Questions start with your introduction and project, then cover programming fundamentals, data structures, DBMS and networking.",
+    "You may be asked to write simple code or pseudocode, or to explain your online test solution.",
+    "The HR round follows for those who clear the technical interview."
+  ],
+  "questions": [
+    {
+      "question": "What is the difference between C and C++?",
+      "topic": "Programming Fundamentals",
+      "answer": "C is a procedural language: programs are organised around functions and data is separate from the functions that use it. C++ started as an extension of C and adds object-oriented programming, so you can group data and functions into classes with encapsulation, inheritance and polymorphism.\n\nC++ also adds features C lacks, such as function and operator overloading, references, templates for generic programming, exception handling, namespaces and the Standard Template Library with ready-made containers like vector and map.\n\nC is still widely used where small size and direct hardware control matter, such as embedded systems and operating system kernels."
+    },
+    {
+      "question": "What is a virtual function in C++?",
+      "topic": "OOP",
+      "answer": "A virtual function is a member function declared with the virtual keyword in a base class, so that calls through a base-class pointer or reference run the derived class's version. That is runtime polymorphism.\n\nFor example, if Shape has virtual double area(), and Circle and Square override it, then a Shape* pointing to a Circle calls Circle::area(). Without virtual, it would call Shape::area(), because the call would be decided at compile time from the pointer type.\n\nIt is implemented with a virtual table per class and a hidden pointer in each object. A related point: base classes with virtual functions should have a virtual destructor, so deleting through a base pointer cleans up the derived object properly."
+    },
+    {
+      "question": "What are dangling pointers and memory leaks?",
+      "topic": "Memory Management",
+      "answer": "A dangling pointer points to memory that has already been freed or has gone out of scope. Using it is undefined behaviour and can crash the program or corrupt data. A typical example is returning the address of a local variable from a function, or using a pointer after calling free on it. Setting pointers to NULL after freeing them helps.\n\nA memory leak happens when dynamically allocated memory is never freed and the program loses every pointer to it. The memory stays reserved until the program ends, and long-running programs can slowly exhaust memory.\n\nIn C++, smart pointers such as unique_ptr and shared_ptr prevent both problems by freeing memory automatically."
+    },
+    {
+      "question": "When would you use a linked list instead of an array?",
+      "topic": "Data Structures",
+      "answer": "Arrays store elements contiguously, so access by index is O(1) and they are cache-friendly. But inserting or deleting in the middle means shifting elements, which is O(n), and a fixed-size array must be resized when full.\n\nA linked list stores nodes that point to the next node. Inserting or deleting at a known position is O(1) once you have the node, and the size grows freely. But access by index is O(n), and each node uses extra memory for the pointer.\n\nSo use a linked list when you do many insertions and deletions and rarely need random access, such as implementing an LRU cache's ordering, and an array when you mostly read by index."
+    },
+    {
+      "question": "What is an index in a database, and what are its trade-offs?",
+      "topic": "DBMS",
+      "answer": "An index is a separate data structure, usually a B-tree, that lets the database find rows by a column's value without scanning the whole table. It is like the index at the back of a book.\n\nA query such as SELECT * FROM orders WHERE customer_id = 42 goes from scanning every row to a quick tree lookup if customer_id is indexed.\n\nThe trade-offs are extra storage and slower writes, since every INSERT, UPDATE and DELETE must also update the index. So you index columns that are frequently used in WHERE clauses, joins and ORDER BY, and avoid indexing columns that are rarely searched or have very few distinct values."
+    },
+    {
+      "question": "Explain the OSI model.",
+      "topic": "Networking",
+      "answer": "The OSI model splits network communication into seven layers, each building on the one below.\n\nPhysical carries raw bits over cables or radio. Data Link handles frames between directly connected devices, using MAC addresses. Network routes packets between networks using IP addresses. Transport provides end-to-end delivery, with TCP for reliable, ordered delivery and UDP for fast, connectionless delivery. Session manages connections between applications. Presentation handles data format, encryption and compression. Application is where protocols like HTTP, DNS and SMTP live.\n\nThe real-world TCP/IP model merges these into four layers, but the OSI model is still the standard way to explain where a protocol or problem sits."
+    },
+    {
+      "question": "What is the difference between TCP and UDP?",
+      "topic": "Networking",
+      "answer": "TCP is connection-oriented. It sets up a connection with a three-way handshake, guarantees delivery by acknowledging and retransmitting lost packets, delivers data in order, and controls flow and congestion. That reliability adds overhead and latency.\n\nUDP is connectionless. It just sends datagrams with no handshake, no acknowledgements and no ordering, so it is faster and lighter, but packets can be lost or arrive out of order.\n\nUse TCP where correctness matters, such as web pages, email and file transfer. Use UDP where speed matters more than a lost packet, such as video calls, online games and DNS lookups."
+    },
+    {
+      "question": "What is cloud computing? Explain IaaS, PaaS and SaaS.",
+      "topic": "Cloud",
+      "answer": "Cloud computing means using computing resources such as servers, storage and databases over the internet on demand, paying for what you use instead of buying and running your own hardware.\n\nIaaS (Infrastructure as a Service) gives you virtual machines, storage and networking; you manage the operating system and everything above it. AWS EC2 and Azure Virtual Machines are examples.\n\nPaaS (Platform as a Service) also manages the OS and runtime, so you just deploy your code. Google App Engine and Azure App Service are examples.\n\nSaaS (Software as a Service) is complete software you simply use, like Gmail or Microsoft 365.\n\nThe pattern is that each level hands more management to the provider."
+    }
+  ],
+  "tips": [
+    "Be thorough on whatever language you put on your resume; interviewers pick questions from it.",
+    "Revise C/C++ fundamentals such as pointers, memory management and virtual functions if you studied them.",
+    "Prepare networking basics: OSI layers, TCP vs UDP and what happens when you open a website.",
+    "Learn basic cloud terminology, since Wipro does a lot of cloud work and it is a common question.",
+    "Prepare a clear explanation of your project, including your own contribution and the technologies used.",
+    "Explain concepts with simple examples rather than textbook definitions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

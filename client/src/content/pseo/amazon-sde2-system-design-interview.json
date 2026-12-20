@@ -1,0 +1,69 @@
+{
+  "slug": "amazon-sde2-system-design-interview",
+  "company": "Amazon",
+  "round": "SDE2 System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Amazon SDE2 System Design Interview Questions (2026)",
+  "description": "Amazon SDE2 system design questions — URL shortener, cart and checkout, notifications, order tracking and more — with model answers covering scale and trade-offs.",
+  "intro": "Amazon's system design round for SDE2 checks whether you can design a service that works at scale, explain trade-offs, and think about failure. Interviewers expect you to drive the discussion: clarify requirements, sketch an architecture and go deep where asked.",
+  "process": [
+    "SDE2 loops typically include one system design round alongside coding and Leadership Principles rounds.",
+    "A design round usually lasts about an hour, with Leadership Principles questions at the start.",
+    "You're expected to clarify functional and non-functional requirements and estimate scale.",
+    "Then you design the high-level architecture and go deep on data models, scaling and failure handling.",
+    "Some rounds are low-level design instead, focusing on classes and interfaces for a smaller system."
+  ],
+  "questions": [
+    {
+      "question": "Design a URL shortener.",
+      "topic": "System Design",
+      "answer": "Requirements: create a short code for a long URL, redirect quickly, optionally expire links. Reads far outnumber writes, perhaps 100 to 1.\n\nGenerating codes: a 7-character base62 code gives about 3.5 trillion combinations. Either encode a unique ID from a counter (pre-allocate ID ranges per server to avoid a single bottleneck) or hash the URL and handle collisions. Counter-based IDs avoid collisions entirely.\n\nStorage: a key-value store like DynamoDB with code as the key works well, since lookups are by key only.\n\nReads: put a cache such as Redis in front, because popular links are hit repeatedly, and return HTTP 301 or 302. Use 302 if you need to count clicks, since browsers cache 301s.\n\nScale: stateless app servers behind a load balancer, analytics events sent to a queue and processed asynchronously so redirects stay fast."
+    },
+    {
+      "question": "Design the shopping cart and checkout for an e-commerce site.",
+      "topic": "System Design",
+      "answer": "Clarify: carts persist across devices, checkout must never double-charge, and inventory must not be oversold.\n\nCart service: store carts in a key-value store keyed by user ID, since reads and writes are per user. Availability matters more than strict consistency for carts; a briefly stale cart is acceptable.\n\nCheckout: this needs correctness. Create an order in a pending state, reserve inventory, then charge payment. Use an idempotency key on the checkout request so retries don't create duplicate orders or charges.\n\nInventory: decrement with a conditional update (only if stock > 0) to avoid overselling, and release reservations that time out.\n\nCoordinate the steps with a saga: each step has a compensating action, such as releasing inventory if payment fails. After success, publish an OrderPlaced event so shipping, email and analytics react asynchronously."
+    },
+    {
+      "question": "Design a notification service that sends email, SMS and push notifications.",
+      "topic": "System Design",
+      "answer": "Requirements: other services send notification requests; we deliver through multiple channels, respect user preferences, handle spikes and retry failures.\n\nFlow: an API accepts requests and writes them to a queue, so callers aren't blocked and spikes are absorbed. Workers per channel consume from their own queues, look up user preferences and contact details, render templates, and call providers such as an email service or push gateways.\n\nReliability: retry with exponential backoff, and move repeatedly failing messages to a dead-letter queue. Use an idempotency key so retries don't send duplicates.\n\nControls: rate-limit per user to avoid spamming, support quiet hours, and prioritise critical messages like OTPs on a separate high-priority queue.\n\nTrack delivery status in a database so support teams can check whether a notification was sent."
+    },
+    {
+      "question": "Design an order tracking system that shows customers where their package is.",
+      "topic": "System Design",
+      "answer": "Events come from warehouses, carriers and delivery drivers: packed, shipped, out for delivery, delivered. Customers read the status, often repeatedly.\n\nIngestion: carriers and internal systems send events to an API that writes to a stream such as Kinesis or Kafka. Events can arrive late or out of order, so each has a timestamp, and the consumer ignores events older than the current state.\n\nStorage: an append-only events table keyed by order ID gives the full history, and a separate current-status view, updated by the consumer, serves fast reads.\n\nReads: cache the status per order, and invalidate it when a new event arrives. Push updates to the app via notifications instead of having clients poll constantly.\n\nFor live driver location on the last mile, store recent coordinates in an in-memory store with a short TTL."
+    },
+    {
+      "question": "Design a system that shows the top-selling products in each category, updated in near real time.",
+      "topic": "System Design",
+      "answer": "Clarify the window (last hour, last day), freshness (a minute of delay is fine) and scale (many thousands of orders per second).\n\nIngestion: order events go into a stream. A stream processor, such as Flink, aggregates counts per product and category over sliding or tumbling windows.\n\nTop-K: maintaining exact counts for every product is expensive, so each processor keeps counts for its partition and computes a local top-K with a heap; a final stage merges the local results. For extreme scale, approximate structures like count-min sketch reduce memory.\n\nServing: write each category's top-K list to a cache or key-value store, refreshed every minute, so reads are a single lookup.\n\nMention that you'd also recompute periodically from the full order data in a batch job to correct any drift."
+    },
+    {
+      "question": "Design a parking lot system (low-level design).",
+      "topic": "Low-Level Design",
+      "answer": "Clarify: multiple floors, different spot sizes (small, medium, large), vehicles of different sizes, tickets on entry and payment on exit.\n\nClasses: ParkingLot holds Floors; a Floor holds ParkingSpots; each spot has a type and an occupied flag. Vehicle is abstract, with Motorcycle, Car and Truck subclasses that know which spot types they fit. Ticket records the vehicle, spot and entry time. A PricingStrategy interface lets you swap hourly or flat pricing.\n\nKey operations: parkVehicle finds the nearest free spot that fits, marks it occupied and issues a Ticket; unparkVehicle frees the spot and calculates the fee.\n\nFor finding spots quickly, keep a set of free spots per type per floor. With multiple entry gates, assigning a spot must be thread-safe, using a lock or atomic check-and-set on the spot, so two cars never get the same space."
+    },
+    {
+      "question": "Design a distributed cache.",
+      "topic": "System Design",
+      "answer": "Requirements: low-latency get and set, data larger than one machine's memory, tolerance of node failures.\n\nPartitioning: use consistent hashing with virtual nodes to spread keys across cache nodes, so adding or removing a node moves only a small fraction of keys.\n\nEviction: each node uses LRU or LFU when memory is full, plus TTLs for expiry.\n\nReplication: replicate each partition to one or more replicas for availability. Reads can go to replicas at the cost of possibly stale data.\n\nClient behaviour: clients or a proxy route requests to the right node. On a cache miss, the application reads from the database and populates the cache (cache-aside).\n\nProblems to mention: a hot key overwhelming one node, solved by local caching or key replication; and cache stampedes when a popular key expires, solved with request coalescing or slightly randomised TTLs."
+    },
+    {
+      "question": "Design a product review and rating system.",
+      "topic": "System Design",
+      "answer": "Requirements: customers post reviews with star ratings; product pages show the average rating, rating distribution and the most helpful reviews; reads vastly outnumber writes.\n\nWrites: a review service stores reviews in a database partitioned by product ID. Only verified purchasers can review, checked against the order service. New reviews go through moderation, automated first and human for flagged content, before they're visible.\n\nAggregates: recomputing the average on every page view is too expensive. Maintain a per-product summary with the count and sum per star level, updated asynchronously when a review is approved.\n\nReads: cache the summary and the first page of top reviews per product. Rank reviews by a helpfulness score based on votes and recency.\n\nAbuse: detect fake reviews with signals like bursts of reviews from new accounts, and rate-limit posting."
+    }
+  ],
+  "tips": [
+    "Spend the first few minutes on requirements and scale estimates; Amazon interviewers expect you to drive this.",
+    "State trade-offs explicitly: consistency versus availability, cost versus latency.",
+    "Design for failure. Cover retries, idempotency and what happens when a component goes down.",
+    "Know common building blocks: queues, caches, key-value stores, streams and load balancers.",
+    "Practise low-level design too, as some SDE2 rounds focus on classes and interfaces.",
+    "Prepare Leadership Principles stories; design rounds usually include them."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

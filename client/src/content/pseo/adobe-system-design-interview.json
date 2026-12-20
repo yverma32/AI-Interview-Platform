@@ -1,0 +1,69 @@
+{
+  "slug": "adobe-system-design-interview",
+  "company": "Adobe",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Adobe System Design Interview Questions (2026)",
+  "description": "Adobe system design questions — cloud file sync, image processing pipelines, PDF signing, font delivery, licensing and collaborative design — with model answers.",
+  "intro": "Adobe's products handle large creative files, documents and subscriptions, so its system design questions often involve storage, sync, media processing and licensing. Expect to discuss large binary data, reliability and user experience.",
+  "process": [
+    "System design is typically part of interviews for experienced engineers.",
+    "A round usually lasts about an hour.",
+    "Problems often relate to creative tools, documents or cloud services.",
+    "Interviewers expect requirements, high-level design and deep dives.",
+    "Low-level design and OOP may be tested separately."
+  ],
+  "questions": [
+    {
+      "question": "Design cloud storage that syncs large creative files across a user's devices.",
+      "topic": "System Design",
+      "answer": "Upload: split files into chunks (such as 4 MB), hash each chunk, and upload only chunks the server doesn't already have. This makes uploads resumable and saves bandwidth when a small part of a large file changes.\n\nStorage: chunks in object storage, keyed by hash; a metadata service stores each file version as an ordered list of chunk hashes, plus folder structure and permissions.\n\nSync: devices subscribe to change notifications for the user's files, then download only changed chunks.\n\nConflicts: if two devices edit the same file offline, keep both versions and let the user choose, since automatic merging of binary files isn't possible.\n\nAlso cover version history, quotas, and deleting chunks no longer referenced by any version."
+    },
+    {
+      "question": "Design an image processing service that generates thumbnails and applies filters to uploaded images.",
+      "topic": "System Design",
+      "answer": "Upload: images go to object storage via pre-signed URLs; an upload event enqueues a processing job.\n\nWorkers: a pool of workers, possibly with GPUs for heavy filters, pulls jobs, processes images and writes outputs back to storage. Separate queues for interactive jobs, where the user is waiting, and batch jobs.\n\nOn-demand transforms: for thumbnails and resizing, an image service can generate sizes on request and cache them on a CDN, keyed by image ID and transform parameters.\n\nReliability: jobs are idempotent and retried; outputs are written under deterministic keys so retries overwrite rather than duplicate.\n\nScale: autoscale workers on queue depth. Validate files to reject malformed or malicious images, and limit sizes."
+    },
+    {
+      "question": "Design an electronic signature service for PDF documents.",
+      "topic": "System Design",
+      "answer": "Flow: a sender uploads a document, places signature fields and adds signers in order; each signer gets a secure link, reviews and signs; the completed document is sent to everyone.\n\nState: an agreement state machine (draft, out for signature, partially signed, completed, declined, expired), stored with an audit trail of every event: viewed, signed, with time, IP and authentication method.\n\nIntegrity: hash the document at each stage; the final PDF includes a digital signature using a certificate, so any later tampering is detectable.\n\nSigner identity: email links at minimum, with stronger options such as OTP or ID verification for sensitive documents.\n\nNotifications: reminders before expiry. Store documents encrypted and meet legal requirements for e-signatures in each region."
+    },
+    {
+      "question": "Design a font delivery service that makes thousands of fonts available in apps and on websites.",
+      "topic": "System Design",
+      "answer": "Catalogue: a metadata service for families, styles, languages supported and licensing terms, with search.\n\nDelivery to websites: fonts served through a CDN with long cache lifetimes; customers include a stylesheet referencing their project's fonts. Subsetting delivers only the characters needed, reducing file sizes, especially for large scripts.\n\nDelivery to desktop apps: a sync client downloads activated fonts and keeps them updated, removing them if the subscription ends.\n\nLicensing: check entitlements before activation; track web usage per domain for licensing.\n\nPerformance: modern compressed formats such as WOFF2, and preloading guidance for websites to avoid invisible text while fonts load."
+    },
+    {
+      "question": "Design a licensing and entitlement system for subscription software.",
+      "topic": "System Design",
+      "answer": "Entitlements: a service records what each user or organisation is entitled to (products, features, seat counts, expiry), updated by billing events such as purchase, renewal, cancellation and payment failure.\n\nActivation: apps check entitlements at sign-in and periodically, caching a signed entitlement token locally so they work offline for a grace period.\n\nTeams: admins assign seats to users; assignment fails when no seats are free.\n\nGrace periods: when payment fails, keep access for a defined period while retrying billing, to avoid locking out paying customers over card issues.\n\nAbuse: limit the number of devices per user and detect shared accounts.\n\nThe check sits on every app launch, so availability is critical; apps must degrade gracefully if the service is unreachable."
+    },
+    {
+      "question": "Design a collaborative design tool where several people edit the same canvas.",
+      "topic": "System Design",
+      "answer": "Data model: a document is a tree of objects (layers, shapes, text) with properties. Edits are operations on objects, such as changing a property or moving an object.\n\nSync: clients connect via WebSockets to a session server for the document. Because most edits change different objects or properties, conflicts can be resolved per property with last-writer-wins, using a server-assigned order, which is simpler than character-level text merging. Text boxes can use a CRDT.\n\nPresence: share cursors and selections, which are frequent and ephemeral, so don't persist them.\n\nPersistence: snapshot the document periodically and store the operation log for version history and recovery.\n\nLarge assets such as images live in object storage, referenced by ID."
+    },
+    {
+      "question": "Design a system to serve stock images, with search and downloads for subscribers.",
+      "topic": "System Design",
+      "answer": "Ingestion: contributors upload images, which go through moderation, automated tagging with ML and keyword review, then become searchable.\n\nSearch: a search engine indexing keywords, auto-generated tags, colours, orientation and popularity; visual similarity search uses image embeddings in a vector index.\n\nPreviews: watermarked, lower-resolution previews served through a CDN.\n\nDownloads: check the user's entitlement and remaining credits, record the licence for that image and user, then return a short-lived signed URL to the full-resolution file.\n\nContributor payments: royalties calculated from download records, paid periodically.\n\nScale: search and previews carry most traffic, so they need heavy caching."
+    },
+    {
+      "question": "Design a document conversion service that converts files such as Word documents to PDF.",
+      "topic": "System Design",
+      "answer": "API: clients upload a file or provide a storage reference and request a target format; the service returns a job ID, with a webhook or polling for the result.\n\nWorkers: conversion engines run in isolated containers, since documents can be malformed or malicious. Limit CPU, memory and time per job, and kill runaway conversions.\n\nQueueing: separate queues by priority and file size, so large files don't block small interactive ones.\n\nCaching: if the same file, identified by hash, is converted with the same options, return the cached result.\n\nReliability: retries for transient failures; clear errors for unsupported or corrupt files.\n\nOutputs are stored temporarily with expiry, and access uses signed URLs."
+    }
+  ],
+  "tips": [
+    "Get comfortable designing for large binary files: chunking, CDNs and object storage.",
+    "Discuss isolation when processing untrusted files.",
+    "Know offline and sync strategies for desktop and mobile apps.",
+    "Consider licensing and entitlement checks in product flows.",
+    "Explain conflict resolution for collaborative editing.",
+    "State requirements and scale before designing."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

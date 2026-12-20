@@ -1,0 +1,69 @@
+{
+  "slug": "tcs-hr-interview",
+  "company": "TCS",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "TCS HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Common TCS HR interview questions for freshers — why TCS, relocation, night shifts, strengths and weaknesses — with sample answers that sound natural.",
+  "intro": "The TCS HR round is rarely a trick, but it is a real filter. It checks that you communicate clearly, that you will accept relocation and shift requirements, and that you are likely to join and stay after the offer.",
+  "process": [
+    "The HR round usually follows the technical and managerial rounds, often on the same day.",
+    "It typically lasts 10–20 minutes with one HR interviewer.",
+    "Expect questions about yourself, your motivation for joining TCS, flexibility on location and shifts, and your documents.",
+    "The interviewer may confirm details such as your academic record, gaps and any backlogs.",
+    "Offers are released after background checks; your joining date can come months later."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about yourself.",
+      "topic": "Introduction",
+      "answer": "Keep it to about a minute and structure it as present, past, future.\n\n\"I'm Priya, a final-year Computer Science student at XYZ College with an 8.1 CGPA. Over the last two years I've focused on Java and web development; my final-year project is a hospital appointment system built with Spring Boot and MySQL, where I handled the backend APIs and database design. I also led our college coding club's weekly contests, which taught me to explain problems clearly to juniors. I'm looking to start my career somewhere that invests in training and gives exposure to real client projects, which is why I'm excited about TCS.\"\n\nAvoid repeating your resume line by line or talking about family background unless asked."
+    },
+    {
+      "question": "Why do you want to join TCS?",
+      "topic": "Motivation",
+      "answer": "Give specific reasons that connect TCS to what you want, not generic praise.\n\n\"Three reasons. First, TCS's scale: it works with clients across banking, retail and manufacturing, so as a fresher I can learn how large systems are actually built and maintained. Second, the structured training for new joiners, which matters to me because I want strong fundamentals before I specialise. Third, the long-term growth path. Many people build entire careers at TCS and move across technologies and geographies without changing companies. I want a place where I can grow for several years, not just a first job.\"\n\nIf you know something specific, such as a TCS project or initiative you read about, mention it in one line. It shows you did your homework."
+    },
+    {
+      "question": "Are you willing to relocate to any TCS location?",
+      "topic": "Flexibility",
+      "answer": "TCS assigns locations based on project needs, so the honest expected answer is yes. If you genuinely have a constraint, it is better to say so now than to decline after training.\n\n\"Yes, I'm comfortable relocating. I've lived in a hostel for four years, so living in a new city isn't a concern, and I see it as a chance to work with different teams. If I had a choice I would prefer Pune or Hyderabad, but it won't affect my decision to join.\"\n\nStating a preference is fine as long as you make it clear it is a preference, not a condition."
+    },
+    {
+      "question": "Are you comfortable working in night shifts or rotational shifts?",
+      "topic": "Flexibility",
+      "answer": "Many TCS projects support clients in other time zones, so this question is common.\n\n\"Yes. I understand client projects in the US or Europe sometimes need overlapping hours or support shifts. I'm a fresher without family responsibilities that would conflict, and I'd rather adapt my routine early in my career. I'd also like to understand how shifts usually rotate on a project so I can plan for it.\"\n\nDon't over-promise if you have a real health or family constraint. Say what you can commit to; HR teams generally prefer honesty to a dropout later."
+    },
+    {
+      "question": "What are your strengths and weaknesses?",
+      "topic": "Self-awareness",
+      "answer": "Pick one strength with evidence and one real weakness with what you're doing about it.\n\n\"My main strength is that I keep going until a problem is solved. In my final-year project, our deployment kept failing for two days; I read through the logs and found a database connection setting that differed between environments, and documented it for the team.\n\nA weakness is that I used to take on too much myself instead of asking for help. During our project I started posting quick daily updates to the group, which made it easier to ask for help early instead of at the last minute.\"\n\nAvoid fake weaknesses like \"I'm a perfectionist\"; interviewers hear it constantly."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show ambition that fits inside TCS, so the interviewer believes you will stay.\n\n\"In five years I'd like to be a strong developer who is trusted with design decisions on a project, ideally specialised in backend or cloud, and starting to mentor new joiners. I'd also like to have earned at least one cloud certification and to have worked directly with a client. I see TCS as a place where I can make that progression without switching companies.\"\n\nAvoid saying you plan to do an MBA or move abroad soon. Even if it might be true later, it signals you might leave after training."
+    },
+    {
+      "question": "Tell me about a time you had a disagreement in a team.",
+      "topic": "Teamwork",
+      "answer": "Use the STAR format: situation, task, action, result.\n\n\"In our final-year project, a teammate wanted to build the frontend in Angular while I preferred plain React because two of us already knew it. We had a deadline in six weeks. Instead of arguing, I suggested we each build the login page in our choice over one evening and compare. The React version took less time for the team as a whole, and my teammate agreed, but we kept his idea of using a component library, which saved us a week later. We delivered on time.\"\n\nThe interviewer is checking that you resolve conflicts with evidence and respect, not by winning."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Always ask one or two; saying \"no\" can read as low interest. Ask about the work, not salary or leave at this stage.\n\nGood options:\n\"What does the initial training for new joiners focus on, and how are people mapped to projects afterwards?\"\n\"What do freshers who do well in their first year at TCS tend to have in common?\"\n\nThese show you're thinking about performing well after joining. Keep it short and thank the interviewer."
+    }
+  ],
+  "tips": [
+    "Keep your answers consistent with your resume and with what you said in the technical round. HR often cross-checks.",
+    "Have your documents ready and know your exact marks, gaps and backlog status. Hesitating on these looks bad.",
+    "Say yes to relocation and shifts only if you mean it. Declining after the offer wastes everyone's time.",
+    "Prepare one STAR story each for teamwork, conflict, failure and leadership. They cover most behavioural questions.",
+    "Practise your introduction out loud until it takes about a minute and sounds natural, not memorised.",
+    "Speak simply. Clear, confident English matters more than impressive vocabulary."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

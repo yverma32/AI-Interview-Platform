@@ -1,0 +1,69 @@
+{
+  "slug": "google-googleyness-interview",
+  "company": "Google",
+  "round": "Googleyness Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Google Googleyness & Leadership Interview Questions (2026)",
+  "description": "Google Googleyness and Leadership interview questions with STAR answers — ambiguity, feedback, helping others, inclusion and disagreement.",
+  "intro": "Google's Googleyness and Leadership interview assesses how you work with others: handling ambiguity, collaborating, giving and receiving feedback, and doing the right thing for users and the team. Strong technical candidates still fail it with vague or self-centred stories.",
+  "process": [
+    "One interview in the onsite loop is usually dedicated to Googleyness and Leadership.",
+    "It typically lasts about 45 minutes and is behavioural, with some hypothetical situations.",
+    "Interviewers look for traits such as comfort with ambiguity, collaboration, humility and a bias to action.",
+    "Leadership here means influence and initiative, not just managing people.",
+    "Feedback from this round goes to the hiring committee alongside the technical rounds."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about a time you had to work on a project with unclear requirements.",
+      "topic": "Ambiguity",
+      "answer": "Situation: I was asked to \"improve onboarding\" for our internal analytics tool, with no defined metrics or scope.\n\nTask: I needed to turn a vague goal into something we could build and measure.\n\nAction: I interviewed six new users and looked at usage logs, which showed most people abandoned the tool after failing to connect a data source. I wrote a one-page proposal defining success as the share of new users who created a dashboard within a week, and suggested starting with a guided data-source setup. I shared it with my manager and two stakeholders and adjusted the scope based on their input.\n\nResult: the guided setup shipped in four weeks, and the share of new users creating a dashboard rose from about 30% to 55%.\n\nShow how you created clarity rather than waiting for it."
+    },
+    {
+      "question": "Tell me about a time you helped a teammate succeed.",
+      "topic": "Collaboration",
+      "answer": "Situation: a new engineer on my team was struggling with our deployment system and had missed two sprint commitments.\n\nTask: I wasn't his mentor, but I'd had the same problems when I joined.\n\nAction: I offered to pair with him for an hour twice a week. Rather than fixing things for him, I walked him through how I debug deployment failures. I also noticed our setup documentation was out of date, so we rewrote it together, which helped him learn and fixed the problem for future joiners.\n\nResult: he met his next three sprint commitments and later became the person others asked about deployments. Our next two new hires got set up in half the usual time.\n\nGoogle values people who lift others, and fixing the root cause (the docs) strengthens the story."
+    },
+    {
+      "question": "Tell me about a time you received difficult feedback.",
+      "topic": "Humility / Growth",
+      "answer": "Situation: in my mid-year review, my manager said that my design documents were hard to follow and that reviewers felt I dismissed their comments.\n\nTask: I was surprised and initially defensive, but I wanted to understand and fix it.\n\nAction: I asked two reviewers for specific examples. They pointed out that I replied to comments with long justifications instead of considering changes. I started opening documents with a short summary and the key trade-offs, and I began responding to comments by first acknowledging the concern, and accepting suggestions where they made sense.\n\nResult: my next design review finished in one round instead of three, and my manager noted the improvement in my end-of-year review.\n\nAdmitting your first reaction honestly makes the story more credible."
+    },
+    {
+      "question": "Tell me about a time you disagreed with a team decision.",
+      "topic": "Disagreement",
+      "answer": "Situation: my team decided to build our own job scheduling system rather than use an existing open-source scheduler.\n\nTask: I believed building our own would take months and create maintenance work.\n\nAction: I prepared a short comparison: estimated effort, features we needed, and the open-source option's gaps. I presented it in our design review, and the team still preferred building, because the open-source tool couldn't handle our priority rules. I accepted that, and suggested we reuse its storage library to save time, which the team agreed to.\n\nResult: we shipped in six weeks instead of the estimated ten. I learned that I'd underweighted one requirement, and I now ask more questions about constraints before forming strong opinions.\n\nShow respectful disagreement, real listening, and commitment afterwards."
+    },
+    {
+      "question": "How have you made a team more inclusive?",
+      "topic": "Inclusion",
+      "answer": "Situation: in our team meetings, the same three people did most of the talking, and two quieter engineers, including one working remotely from another time zone, rarely contributed.\n\nTask: I wanted everyone's ideas to be heard, since the quieter engineers often had good insights in private conversations.\n\nAction: I suggested we share the agenda a day ahead and collect written ideas in a doc before the meeting, so people could contribute in their own time. In meetings, I started asking specific people for their view on topics they knew well. We also rotated meeting times so the remote engineer wasn't always joining late at night.\n\nResult: within a month both engineers were contributing regularly, and one of their written proposals became our next quarter's main project.\n\nConcrete changes to how a team works are more convincing than general statements."
+    },
+    {
+      "question": "Tell me about a time you failed.",
+      "topic": "Growth",
+      "answer": "Situation: I led a migration of our service to a new database, and on launch day it caused 40 minutes of errors for about 5% of users.\n\nTask: I was responsible for the migration plan.\n\nAction: we rolled back and I led the post-incident review. The root cause was a query pattern that only appeared under production traffic, which our tests didn't reproduce. I wrote a blameless review covering what I'd missed, then added shadow traffic testing, sending a copy of real traffic to the new database without affecting users, before the second attempt.\n\nResult: the second migration went smoothly, and shadow testing became standard for our team's risky changes.\n\nGood failure stories have a real failure, clear ownership, and a lasting change that came from it."
+    },
+    {
+      "question": "Tell me about a time you had to balance competing priorities.",
+      "topic": "Prioritisation",
+      "answer": "Situation: in the same week, my team needed my help on a launch, a partner team asked for an urgent API change, and I had an on-call shift.\n\nTask: I couldn't do all three well.\n\nAction: I listed the commitments with their impact and deadlines and shared the list with my manager. The launch had a fixed external date, so it came first. I asked the partner team whether their change could wait a week; it could, once I gave them a firm date. For on-call, I arranged a swap for two nights with a colleague, and covered for them the following week.\n\nResult: the launch shipped on time, the partner change shipped as promised the next week, and on-call was covered.\n\nThe interviewer wants to see you make trade-offs openly and communicate them, not silently overwork."
+    },
+    {
+      "question": "Tell me about something you did without being asked that improved things for users.",
+      "topic": "Bias to Action",
+      "answer": "Situation: while fixing an unrelated bug, I noticed our app's error messages for failed payments just said \"Something went wrong\".\n\nTask: it wasn't on our roadmap, but support tickets suggested users didn't know whether they'd been charged.\n\nAction: I analysed a month of failure codes and found that most were for three reasons: expired cards, insufficient funds and bank timeouts. I built a small change mapping these to clear messages with next steps, got a quick review from our designer, and launched it behind an experiment.\n\nResult: payment-related support tickets fell by about 25% in the experiment group, and the change was rolled out to everyone.\n\nShow initiative grounded in user impact and data, and that you involved the right people."
+    }
+  ],
+  "tips": [
+    "Prepare stories for ambiguity, collaboration, feedback, disagreement, inclusion, failure and prioritisation.",
+    "Focus on how you worked with others; purely individual heroics don't fit this round.",
+    "Show humility: admit mistakes and what you learned.",
+    "Be specific with actions and results, including numbers where possible.",
+    "Expect hypothetical questions too, such as how you'd handle a teammate who isn't contributing.",
+    "Leadership means influence. Stories where you led without authority are ideal."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

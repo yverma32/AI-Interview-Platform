@@ -1,0 +1,69 @@
+{
+  "slug": "cred-backend-interview",
+  "company": "CRED",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "CRED Backend Interview Questions & Answers (2026)",
+  "description": "CRED backend interview questions — card data security, bill payments, gRPC vs REST, feature flags, testing strategy and SOLID — with model answers.",
+  "intro": "CRED's backend interviews combine fintech fundamentals with a strong focus on engineering craft. Expect questions on handling sensitive financial data, building reliable payment flows, and writing well-designed, well-tested code.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover security, payments reliability, API design, testing and code design.",
+    "Interviewers value thoughtful trade-offs and attention to detail.",
+    "Expect deep discussion of systems you've built and decisions you made.",
+    "Code quality and design principles come up even in backend discussions."
+  ],
+  "questions": [
+    {
+      "question": "How should an app that handles credit cards store and use card data?",
+      "topic": "Security",
+      "answer": "Avoid storing raw card numbers wherever possible. RBI's tokenisation rules mean merchants and apps generally can't store full card numbers; instead, the card network or issuer issues a token for the card, device and merchant combination, which is used for future transactions.\n\nAny system that does touch card data must comply with PCI DSS: isolate it in a separate, tightly controlled environment, encrypt data in transit and at rest, restrict and audit access, and keep it out of logs.\n\nIn the rest of the system, refer to cards by internal IDs or tokens, and display only masked details such as the last four digits.\n\nThe overall principle is reducing scope: the fewer systems that ever see sensitive data, the smaller the risk and the compliance burden."
+    },
+    {
+      "question": "How would you make credit card bill payments reliable?",
+      "topic": "Payments Reliability",
+      "answer": "The flow: the user pays the app, typically via UPI or netbanking, and the app pays the card issuer, through BBPS or the issuer's own channels.\n\nThe hard part is the gap between collecting money and confirming payment to the issuer. Model the payment as a state machine: initiated, collected, sent to issuer, confirmed, or failed or refunded.\n\nUse idempotency keys at each step, and unique references with the issuer, so retries never double-pay. If the issuer's response times out, query status rather than resending. If confirmation fails permanently, refund the user automatically within a defined time.\n\nCommunicate the expected credit time clearly, since issuers can take time to reflect payments, and reconcile daily with issuer reports."
+    },
+    {
+      "question": "When would you use gRPC instead of REST?",
+      "topic": "API Design",
+      "answer": "gRPC uses HTTP/2 and Protocol Buffers. Messages are compact binary, schemas are strongly typed and generate client code in many languages, and it supports streaming in both directions. It's well suited for internal service-to-service calls where performance and strict contracts matter.\n\nREST with JSON is human-readable, easy to debug with standard tools, cacheable through HTTP and universally supported by browsers and third parties, so it suits public APIs and web clients.\n\nTrade-offs of gRPC: browsers need a proxy such as gRPC-Web, debugging requires extra tools, and load balancing long-lived HTTP/2 connections needs care.\n\nA common split is gRPC internally and REST or GraphQL at the edge. Whatever you choose, versioning and backward compatibility rules still apply."
+    },
+    {
+      "question": "How do you use feature flags and A/B tests safely?",
+      "topic": "Engineering Practices",
+      "answer": "Feature flags separate deploying code from releasing features. You can ship code turned off, enable it for internal users, then roll it out gradually, and turn it off instantly if something goes wrong.\n\nFor A/B tests, assign users to variants consistently by hashing the user ID with the experiment name, log exposure when the user actually sees the feature, and define the success metric and sample size before starting, so results aren't cherry-picked.\n\nRisks: flag debt, where old flags clutter code, so remove flags once a feature is fully launched. Test both code paths. Be careful with flags around data changes, since turning a flag off doesn't undo data already written.\n\nFor financial features, ramp up slowly and watch error and reconciliation metrics closely."
+    },
+    {
+      "question": "How do you decide what kinds of tests to write for a backend service?",
+      "topic": "Testing",
+      "answer": "Think of the testing pyramid. Many unit tests cover business logic in isolation: fast and precise, such as testing reward calculation rules with edge cases. Fewer integration tests verify the service with real dependencies like the database and queues, often using containers. Contract tests check that the service and its clients agree on APIs without running the whole system. A small number of end-to-end tests cover critical user journeys, such as paying a bill.\n\nFocus effort where bugs are costly: money calculations, state transitions and permission checks deserve thorough tests, including property-based tests for invariants like balances never going negative.\n\nTests should be deterministic and fast enough to run on every change; flaky tests erode trust and get ignored."
+    },
+    {
+      "question": "Explain the SOLID principles with examples.",
+      "topic": "Code Design",
+      "answer": "Single responsibility: a class should have one reason to change. A RewardCalculator shouldn't also send notifications.\n\nOpen/closed: extend behaviour without modifying existing code. Add a new reward type by adding a class that implements a RewardRule interface, not by editing a big if-else chain.\n\nLiskov substitution: subclasses must work wherever the parent is expected. A ReadOnlyAccount that throws on deposit() breaks code expecting a normal Account.\n\nInterface segregation: prefer small, focused interfaces over one large one, so classes don't implement methods they don't need.\n\nDependency inversion: depend on abstractions. A PaymentService depends on a PaymentGateway interface, so you can swap providers or use a fake in tests.\n\nApply them with judgement; over-applying creates needless abstraction."
+    },
+    {
+      "question": "How would you cache user data such as profile, card list and rewards balance?",
+      "topic": "Caching",
+      "answer": "Treat each type of data according to how often it changes and how costly staleness is.\n\nProfile data changes rarely, so cache it with a longer TTL and invalidate it on update. The card list changes occasionally; cache it per user and invalidate it whenever a card is added or removed.\n\nRewards balance must be accurate when spending, so read the authoritative value at the moment of redemption, even if a cached value is shown on the home screen. A briefly stale display is acceptable; spending based on stale data isn't.\n\nUse cache-aside with deletion on writes, and namespace keys by user and data version so schema changes don't read old formats.\n\nMeasure cache hit rates and the latency saved, so you know caching is worth its complexity."
+    },
+    {
+      "question": "How would you design an API that clients call to claim a limited reward?",
+      "topic": "Concurrency / API Design",
+      "answer": "Requirements: each reward has limited stock; each user can claim once; claims happen in bursts; no over-claiming.\n\nThe endpoint takes an idempotency key and the reward ID. Enforce one claim per user with a unique constraint on (user ID, reward ID) in the claims table, which is safer than checking first and inserting later.\n\nFor stock, decrement atomically: a conditional update in the database (stock > 0) or an atomic Redis operation, then record the claim. If recording fails after decrementing, restore the stock, or do both in one database transaction.\n\nReturn clear responses: claimed, already claimed or out of stock. Rate-limit per user and device to prevent abuse, and fulfil the reward asynchronously through a queue if fulfilment is slow, tracking its status."
+    }
+  ],
+  "tips": [
+    "Understand card tokenisation, PCI DSS and RBI rules at a high level.",
+    "Model payment flows as state machines with idempotency and reconciliation.",
+    "Show strong code design: SOLID, clean interfaces and testability.",
+    "Discuss testing strategy with concrete examples.",
+    "Know when to use gRPC, REST and feature flags.",
+    "Bring examples of your attention to detail in past work."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

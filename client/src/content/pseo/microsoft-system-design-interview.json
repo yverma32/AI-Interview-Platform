@@ -1,0 +1,69 @@
+{
+  "slug": "microsoft-system-design-interview",
+  "company": "Microsoft",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Microsoft System Design Interview Questions (2026)",
+  "description": "Microsoft system design interview questions — file sync, calendar scheduling, presence, job schedulers and more — with model answers and trade-offs.",
+  "intro": "Microsoft's system design interviews, mainly for experienced roles, often relate to products like Teams, Outlook, OneDrive and Azure. Interviewers look for clear requirements, sensible architecture and solid reasoning about reliability and scale.",
+  "process": [
+    "System design rounds are common for experienced hires; early-career loops may include a lighter design question.",
+    "A round typically lasts 45–60 minutes.",
+    "Start by clarifying requirements, users and scale, then sketch a high-level design.",
+    "Expect deep dives into data models, APIs, consistency and failure handling.",
+    "Some rounds are object-oriented or low-level design instead of distributed systems."
+  ],
+  "questions": [
+    {
+      "question": "Design a file sync service like OneDrive or Dropbox.",
+      "topic": "System Design",
+      "answer": "Requirements: files sync across a user's devices, sharing, version history, and efficient handling of large files and poor connections.\n\nChunking: split files into chunks of a few MB, identified by content hash. Only changed chunks are uploaded, and identical chunks are stored once (deduplication).\n\nComponents: a metadata service stores files, folders, versions and the list of chunks per version in a relational database. Chunks go to blob storage via signed URLs. A notification service tells other devices about changes, through long polling or WebSockets.\n\nSync: each device tracks a cursor into the user's change log and fetches changes since its last sync.\n\nConflicts: if two devices edit the same file offline, keep both versions and create a \"conflicted copy\" rather than silently overwriting.\n\nScale: shard metadata by user or account, and serve downloads through a CDN where useful."
+    },
+    {
+      "question": "Design a calendar system that schedules meetings across users.",
+      "topic": "System Design",
+      "answer": "Requirements: create events with attendees, recurring events, free/busy lookup, invitations and reminders, across time zones.\n\nData: store events with organiser, attendees, start and end in UTC plus the original time zone, and a recurrence rule rather than every occurrence. Exceptions, such as one cancelled instance, are stored separately. Each attendee has a response status.\n\nFree/busy: finding a slot for several people requires their busy intervals. Expand recurring events within the requested window, merge intervals, and find gaps. Cache free/busy for popular calendars.\n\nInvites and reminders: event changes publish messages to a queue; workers send emails and push notifications. Reminders use a scheduler that fires at the right time.\n\nTime zones and daylight saving changes are the trickiest part: recurring events should follow the organiser's local time, which is why the original zone is stored."
+    },
+    {
+      "question": "Design a presence service that shows whether users are online, away or busy.",
+      "topic": "System Design",
+      "answer": "Requirements: millions of concurrent users, near real-time updates to contacts, and low cost per update.\n\nDetection: clients keep a persistent connection and send heartbeats every 30 seconds or so. If heartbeats stop for a timeout period, the user is marked offline. Clients also send explicit changes such as \"busy in a meeting\".\n\nStorage: current presence lives in an in-memory store with TTLs, since it's ephemeral; no durable history is needed.\n\nFan-out: when a status changes, publish it to subscribers. Subscribing every contact to every change is expensive for users with many contacts, so clients subscribe only to people currently visible on screen, and fetch others on demand.\n\nSmoothing: avoid flicker by delaying offline status briefly, since mobile connections drop and reconnect frequently."
+    },
+    {
+      "question": "Design a distributed job scheduler that runs tasks at specified times.",
+      "topic": "System Design",
+      "answer": "Requirements: schedule one-off and recurring jobs, run each at least once and ideally once, survive failures, and scale to millions of jobs.\n\nStorage: jobs are stored with their next run time in a database, indexed by next run time.\n\nScheduling: scheduler nodes poll for due jobs in time buckets. To avoid two nodes picking the same job, partition jobs across schedulers, or claim jobs with a conditional update that sets an owner and lease.\n\nExecution: due jobs are put on a queue and executed by workers. Workers acknowledge completion; if a lease expires without an acknowledgement, the job is retried.\n\nCorrectness: exactly-once execution is hard in distributed systems, so jobs should be idempotent, with a unique run ID the job can use to detect repeats.\n\nFor recurring jobs, compute the next run time after each successful execution."
+    },
+    {
+      "question": "Design a monitoring and metrics system for cloud services.",
+      "topic": "System Design",
+      "answer": "Requirements: collect metrics such as CPU, latency and error rates from many services, store them as time series, support dashboards and alert quickly.\n\nCollection: agents on each host collect and pre-aggregate metrics, then send them in batches to an ingestion service, which writes to a stream for buffering.\n\nStorage: a time-series database optimised for appends and range queries, partitioned by metric and time. Downsample older data, for example keep one-second resolution for a day and one-minute resolution for a year, to control storage costs.\n\nAlerting: a rule engine evaluates alert conditions on the stream as data arrives, rather than querying storage, so alerts fire within seconds.\n\nChallenges: high-cardinality labels, such as per-user IDs, can explode storage, so they should be limited. The monitoring system itself must be highly available, because it's needed most during outages."
+    },
+    {
+      "question": "Design an email delivery system.",
+      "topic": "System Design",
+      "answer": "Sending: clients submit messages through an API that validates them, stores the message and attachments, and enqueues delivery. Outgoing mail servers look up the recipient domain's mail servers via DNS MX records and deliver over SMTP, retrying with backoff when servers are unavailable.\n\nReceiving: inbound servers accept mail, run spam and malware filtering, then store messages in the recipient's mailbox.\n\nStorage: mailbox metadata, such as folders, read status and labels, lives in a database partitioned by user; message bodies and attachments go into blob storage. A search index supports full-text search.\n\nReliability: accepted messages must never be lost, so they are durably stored before acknowledging.\n\nReputation: authenticate outgoing mail with SPF, DKIM and DMARC, and rate-limit senders, since a few spammers can get your servers blocked."
+    },
+    {
+      "question": "Design a feature flag service.",
+      "topic": "System Design",
+      "answer": "Requirements: turn features on or off without deploying, roll out to percentages of users or specific groups, and evaluate flags with almost no latency.\n\nControl plane: a web UI and API store flag definitions and targeting rules in a database, with an audit log of every change.\n\nData plane: evaluating flags with a network call per request would be too slow. Instead, services embed an SDK that downloads all flag rules and evaluates them locally in memory. Changes are pushed to SDKs through streaming connections, with periodic polling as a fallback.\n\nPercentage rollouts hash the user ID together with the flag name, so each user consistently gets the same result.\n\nResilience: if the flag service is down, SDKs keep using the last known rules, with safe defaults defined in code."
+    },
+    {
+      "question": "Design an elevator system (object-oriented design).",
+      "topic": "Low-Level Design",
+      "answer": "Clarify: number of elevators and floors, external call buttons with direction, internal floor buttons, and capacity limits.\n\nClasses: Building holds Elevators and Floors. Elevator has a current floor, direction (up, down, idle), state (moving, doors open, maintenance) and a set of target floors. Request captures floor and direction. A Dispatcher assigns external requests to elevators.\n\nScheduling: a common approach is the elevator (SCAN) algorithm: keep moving in the current direction serving requests on the way, then reverse. The dispatcher assigns a new request to the elevator with the lowest estimated cost, for example one already moving towards the floor in the same direction.\n\nUse the Strategy pattern so dispatch algorithms can be swapped. Discuss concurrency, since requests arrive while elevators move, and edge cases like overweight loads and emergency stops."
+    }
+  ],
+  "tips": [
+    "Relate designs to Microsoft products where it helps, such as Teams, Outlook and OneDrive.",
+    "Clarify requirements and scale before designing.",
+    "Discuss reliability and failure modes explicitly.",
+    "Practise object-oriented design questions as well as distributed systems.",
+    "Know Azure-style building blocks: blob storage, queues, caches and databases.",
+    "Explain trade-offs rather than presenting one fixed answer."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

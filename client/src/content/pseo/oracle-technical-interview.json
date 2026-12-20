@@ -1,0 +1,69 @@
+{
+  "slug": "oracle-technical-interview",
+  "company": "Oracle",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "faang",
+  "title": "Oracle Technical Interview Questions & Answers (2026)",
+  "description": "Oracle technical interview questions — SQL joins, indexing, normalisation, transactions and isolation, processes and threads, Java internals and OOP — with model answers.",
+  "intro": "Oracle's technical interviews go deep on fundamentals, especially databases. Expect SQL queries, indexing, transactions and normalisation, along with operating systems, Java and object-oriented design.",
+  "process": [
+    "Technical rounds typically last 45–60 minutes each.",
+    "Questions cover DBMS and SQL, OS, networking, OOP and a language such as Java or C++.",
+    "You may be asked to write SQL queries live.",
+    "Interviewers explore your projects and why you made certain choices.",
+    "Experienced candidates face design and architecture questions."
+  ],
+  "questions": [
+    {
+      "question": "Write a query to find the second highest salary in an employees table.",
+      "topic": "SQL",
+      "answer": "Several approaches work.\n\nUsing a subquery: SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);\n\nUsing a window function, which generalises to the Nth highest: SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees) WHERE rnk = 2;\n\nDENSE_RANK handles ties: if two people share the top salary, the next distinct salary still ranks 2. ROW_NUMBER would not handle ties correctly.\n\nIn Oracle Database you can also use FETCH FIRST with OFFSET on distinct salaries. Mention what should happen if no second salary exists: the subquery version returns NULL."
+    },
+    {
+      "question": "Explain the different types of SQL joins.",
+      "topic": "SQL",
+      "answer": "INNER JOIN returns rows with matches in both tables.\n\nLEFT OUTER JOIN returns all rows from the left table, with matching right-table rows or NULLs where there's no match. RIGHT OUTER JOIN is the mirror image.\n\nFULL OUTER JOIN returns all rows from both tables, matched where possible.\n\nCROSS JOIN returns every combination of rows, the Cartesian product.\n\nA SELF JOIN joins a table to itself, such as finding each employee's manager from the same employees table.\n\nA common use of LEFT JOIN is finding rows without matches: join, then filter WHERE right.id IS NULL, such as customers who never placed an order."
+    },
+    {
+      "question": "How do database indexes work, and when can they hurt performance?",
+      "topic": "DBMS",
+      "answer": "Most indexes are B-tree structures that keep key values sorted with pointers to rows, so lookups, range scans and ordered reads take O(log n) instead of scanning the whole table.\n\nComposite indexes follow column order: an index on (last_name, first_name) helps queries filtering on last_name, but not those filtering only on first_name.\n\nIndexes hurt when there are too many: every insert, update and delete must update each index, slowing writes and using storage. Indexes on low-selectivity columns, such as a yes/no flag, are often ignored by the optimiser.\n\nQueries can fail to use an index when a function is applied to the column, such as UPPER(name), unless you create a function-based index.\n\nUse the execution plan to confirm index usage."
+    },
+    {
+      "question": "What is normalisation? Explain 1NF, 2NF and 3NF.",
+      "topic": "DBMS",
+      "answer": "Normalisation organises tables to reduce redundancy and update anomalies.\n\n1NF: each column holds atomic values, with no repeating groups, such as storing several phone numbers in one column.\n\n2NF: 1NF, plus every non-key column depends on the whole primary key, not part of a composite key. For a table keyed by (order_id, product_id), product_name depends only on product_id, so it belongs in a products table.\n\n3NF: 2NF, plus no non-key column depends on another non-key column. If employees store dept_id and dept_name, dept_name depends on dept_id, so move it to a departments table.\n\nDenormalisation is sometimes chosen deliberately for read performance, such as in reporting tables."
+    },
+    {
+      "question": "Explain transaction isolation levels and the anomalies they prevent.",
+      "topic": "Transactions",
+      "answer": "Anomalies: dirty reads (seeing uncommitted changes), non-repeatable reads (a row changes between two reads in one transaction), and phantom reads (new rows appear in a repeated range query).\n\nStandard levels: READ UNCOMMITTED allows all three. READ COMMITTED prevents dirty reads. REPEATABLE READ also prevents non-repeatable reads. SERIALIZABLE prevents all of them, as if transactions ran one at a time.\n\nOracle Database supports READ COMMITTED, its default, and SERIALIZABLE, and uses multiversion concurrency control: readers see a consistent snapshot and don't block writers.\n\nHigher isolation means more conflicts or aborted transactions, so pick the lowest level that keeps your data correct."
+    },
+    {
+      "question": "What is the difference between a process and a thread?",
+      "topic": "Operating Systems",
+      "answer": "A process is a running program with its own address space, memory, file handles and resources. Processes are isolated: one crashing doesn't directly affect another, and communication requires inter-process mechanisms such as pipes, sockets or shared memory.\n\nA thread is a unit of execution inside a process. Threads in the same process share memory and resources but have their own stack and registers.\n\nThreads are cheaper to create and switch between, and sharing memory makes communication easy, but it also creates race conditions that need synchronisation such as locks.\n\nProcesses give stronger isolation and fault tolerance; threads give lighter-weight concurrency. Browsers, for example, use separate processes for tabs for security and stability."
+    },
+    {
+      "question": "Explain how HashMap works internally in Java.",
+      "topic": "Java",
+      "answer": "A HashMap stores entries in an array of buckets. For a key, it computes hashCode(), spreads the bits, and takes the result modulo the array size to choose a bucket.\n\nCollisions, when keys land in the same bucket, are stored in a linked list; since Java 8, a bucket with many entries (by default more than 8, in a large enough table) converts to a balanced tree, improving the worst case from O(n) to O(log n).\n\nWhen the number of entries exceeds capacity × load factor (0.75 by default), the array doubles and entries are redistributed.\n\nKeys must implement equals() and hashCode() consistently; mutable keys that change after insertion become impossible to find.\n\nHashMap isn't thread-safe; use ConcurrentHashMap for concurrent access."
+    },
+    {
+      "question": "Explain the four pillars of object-oriented programming.",
+      "topic": "OOP",
+      "answer": "Encapsulation: bundling data with the methods that operate on it, and hiding internal state behind a public interface. A BankAccount keeps its balance private and exposes deposit() and withdraw(), which enforce rules.\n\nAbstraction: exposing only what's necessary and hiding complexity. A caller uses a List interface without knowing whether it's an array or a linked list.\n\nInheritance: a class reuses and extends another's behaviour. SavingsAccount extends Account. Overusing it creates fragile hierarchies, so composition is often preferred.\n\nPolymorphism: the same call behaves differently depending on the object's actual type, through method overriding at runtime, or overloading at compile time.\n\nGive short real examples rather than textbook definitions alone."
+    }
+  ],
+  "tips": [
+    "Practise writing SQL queries by hand, including joins and window functions.",
+    "Know indexing, normalisation and transactions in depth.",
+    "Revise OS fundamentals: processes, threads, scheduling and memory.",
+    "Understand Java collections and memory management.",
+    "Use examples from your projects to illustrate concepts.",
+    "Admit when you don't know something, and reason about it aloud."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -287,3 +287,11 @@
 .blog-footer .footer-links a:hover {
   color: var(--neon-cyan, #00f0ff);
 }
+
+.pseo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 24px;
+  text-decoration: none;
+}

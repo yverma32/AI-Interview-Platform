@@ -1,0 +1,69 @@
+{
+  "slug": "ibm-technical-interview",
+  "company": "IBM",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "IBM Technical Interview Questions & Answers (2026)",
+  "description": "IBM technical interview questions — OOP, Java basics, DBMS, SQL, cloud computing, Linux commands, SDLC and project discussion — with model answers.",
+  "intro": "IBM's technical interviews for freshers and early-career engineers cover programming fundamentals, databases, cloud basics and your projects. Interviewers want clear explanations and evidence that you understand what you've built.",
+  "process": [
+    "Technical interviews typically last 20–45 minutes.",
+    "Questions cover OOP, a programming language, DBMS and computer fundamentals.",
+    "Cloud, Linux and software process questions are common.",
+    "Interviewers discuss your projects and internships in detail.",
+    "You may be asked to write a short program or SQL query."
+  ],
+  "questions": [
+    {
+      "question": "Explain encapsulation and abstraction with examples.",
+      "topic": "OOP",
+      "answer": "Encapsulation bundles data and the methods that operate on it into a class, and restricts direct access to the data. A BankAccount class keeps balance private and exposes deposit() and withdraw(), which validate amounts, so the balance can't be set to an invalid value from outside.\n\nAbstraction hides implementation details and exposes only what's needed. A driver uses a car's steering and pedals without knowing how the engine works. In code, a PaymentProcessor interface lets callers pay without knowing whether it's a card or UPI implementation.\n\nIn short: encapsulation protects internal state; abstraction simplifies how others use the object."
+    },
+    {
+      "question": "What is the difference between JDK, JRE and JVM?",
+      "topic": "Java",
+      "answer": "The JVM (Java Virtual Machine) runs Java bytecode. It loads classes, verifies bytecode, manages memory with garbage collection and uses a just-in-time compiler to turn bytecode into native code. JVMs exist for different platforms, which is why compiled Java runs anywhere.\n\nThe JRE (Java Runtime Environment) is the JVM plus the standard class libraries needed to run Java applications.\n\nThe JDK (Java Development Kit) is the JRE plus development tools such as the compiler (javac), debugger and packaging tools.\n\nTo run Java you need a runtime; to develop it you need the JDK. Since Java 11, separate JRE downloads are generally not offered, and the JDK is used."
+    },
+    {
+      "question": "What is the difference between DELETE, TRUNCATE and DROP in SQL?",
+      "topic": "SQL",
+      "answer": "DELETE removes rows from a table, optionally filtered with WHERE. It logs each row, fires triggers and can be rolled back inside a transaction. The table structure remains.\n\nTRUNCATE removes all rows quickly, usually by deallocating data pages rather than deleting rows one by one. It can't use WHERE, typically doesn't fire row triggers and often resets identity counters. Rollback behaviour depends on the database.\n\nDROP removes the table entirely: structure, data, indexes and constraints.\n\nUse DELETE for selective removal, TRUNCATE to empty a table fast and DROP to remove it permanently."
+    },
+    {
+      "question": "Explain primary keys, foreign keys and unique keys.",
+      "topic": "DBMS",
+      "answer": "A primary key uniquely identifies each row in a table. It can't be NULL, and a table has only one primary key, which may combine several columns.\n\nA unique key also enforces uniqueness, but a table can have several, and most databases allow NULL values in them.\n\nA foreign key is a column that references a primary or unique key in another table, enforcing referential integrity: you can't add an order for a customer who doesn't exist. Options such as ON DELETE CASCADE control what happens when the referenced row is deleted.\n\nExample: orders.customer_id is a foreign key referencing customers.customer_id."
+    },
+    {
+      "question": "What are IaaS, PaaS and SaaS? Give examples.",
+      "topic": "Cloud Computing",
+      "answer": "These are cloud service models, differing in how much the provider manages.\n\nIaaS (Infrastructure as a Service) provides virtual machines, storage and networks; you manage the operating system and applications. Examples: virtual servers on IBM Cloud, AWS EC2 or Azure Virtual Machines.\n\nPaaS (Platform as a Service) provides a managed platform to deploy applications without managing servers. Examples: managed Kubernetes and app platforms such as Red Hat OpenShift or Heroku.\n\nSaaS (Software as a Service) delivers complete applications over the internet. Examples: Gmail, Salesforce and Microsoft 365.\n\nAlso know deployment models: public, private and hybrid cloud. Hybrid cloud is a major focus for IBM."
+    },
+    {
+      "question": "Name some common Linux commands and what they do.",
+      "topic": "Linux",
+      "answer": "Navigation and files: ls lists files, cd changes directory, pwd prints the current directory, cp copies, mv moves or renames, rm removes, mkdir creates directories.\n\nViewing: cat prints a file, less pages through it, head and tail show the start or end, and tail −f follows a log as it grows.\n\nSearching: grep searches text, find locates files.\n\nPermissions: chmod changes permissions, chown changes ownership.\n\nProcesses: ps lists processes, top shows resource usage, kill stops a process.\n\nNetworking and disk: ping, curl, df for disk space and du for directory sizes.\n\nMention commands you've used in real projects, such as checking server logs."
+    },
+    {
+      "question": "Explain the phases of the software development life cycle.",
+      "topic": "Software Engineering",
+      "answer": "The SDLC describes how software moves from idea to maintenance.\n\nRequirements: gather and document what users need. Design: plan the architecture, data models and interfaces. Implementation: write the code. Testing: verify it works through unit, integration, system and acceptance testing. Deployment: release to users. Maintenance: fix bugs and add improvements.\n\nModels differ in how phases are arranged. Waterfall runs them in sequence, suiting stable requirements. Agile runs short iterations through all phases, suiting changing requirements. DevOps adds automation and continuous delivery.\n\nRelate this to how your own projects were planned and tested."
+    },
+    {
+      "question": "Explain your final-year project and your role in it.",
+      "topic": "Project Discussion",
+      "answer": "Structure your answer clearly: the problem the project solves, who it's for, the technologies used and why, your specific contributions, a challenge you faced and how you solved it, and the outcome.\n\nExample: \"We built a crop disease detection app. Farmers upload a leaf photo and get a diagnosis. I trained the image classification model using transfer learning and built the Flask API that served it. Our first model overfitted because the dataset was small, so I added data augmentation, which improved accuracy on the test set noticeably.\"\n\nBe ready for follow-up questions on any technology you mention, and be honest about what teammates did."
+    }
+  ],
+  "tips": [
+    "Revise OOP, Java basics and DBMS concepts.",
+    "Learn cloud computing fundamentals; IBM focuses on hybrid cloud and AI.",
+    "Know common Linux commands and basic networking.",
+    "Practise explaining your projects clearly and honestly.",
+    "Write simple SQL queries confidently.",
+    "Ask for clarification if a question is unclear."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "google-dsa-interview",
+  "company": "Google",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Google DSA Interview Questions & Answers (2026)",
+  "description": "Google coding interview questions — heaps, topological sort, BFS, DP and tree serialisation — with the approach, complexity and follow-ups explained.",
+  "intro": "Google's coding interviews put more weight on problem solving than on recalling known problems. Questions are often unfamiliar variations, and interviewers watch how you clarify, explore approaches, analyse complexity and handle follow-ups.",
+  "process": [
+    "After a recruiter call, there are typically one or two technical phone or video screens with coding.",
+    "The onsite loop, usually virtual, typically has four or five interviews, most of them coding.",
+    "Each coding interview is about 45 minutes, usually one problem with follow-ups.",
+    "You code in a shared document or editor without running the code.",
+    "Feedback goes to a hiring committee, followed by team matching."
+  ],
+  "questions": [
+    {
+      "question": "Design a data structure that returns the median of a stream of numbers at any time.",
+      "topic": "Heaps",
+      "answer": "Keep two heaps: a max-heap for the smaller half of the numbers and a min-heap for the larger half. Keep their sizes equal, or the max-heap one larger.\n\nTo add a number, push it into the max-heap, then move the max-heap's top to the min-heap, and if the min-heap becomes larger, move its top back. The median is the max-heap's top when sizes differ, or the average of both tops when they are equal.\n\nAdding is O(log n) and finding the median is O(1).\n\nCommon follow-ups: if all numbers are in the range 0 to 100, use a count array and find the median in O(100); if only the last k numbers matter, you need a sliding window with deletions, using balanced trees or lazy deletion."
+    },
+    {
+      "question": "Given courses and prerequisite pairs, can you finish all courses? Return a valid order.",
+      "topic": "Graphs / Topological Sort",
+      "answer": "Model courses as nodes and prerequisites as directed edges. You can finish everything only if the graph has no cycle, and a valid order is a topological sort.\n\nUse Kahn's algorithm: compute each node's in-degree, and start a queue with all nodes of in-degree 0. Repeatedly remove a node, add it to the order, and decrement its neighbours' in-degrees, enqueuing any that reach 0. If the order contains every course, it's valid; otherwise a cycle exists.\n\nTime and space are O(V + E). DFS with three colours (unvisited, visiting, done) also works and detects cycles when you reach a node marked visiting. A follow-up asks for the minimum number of semesters, which is the number of BFS levels."
+    },
+    {
+      "question": "Find the length of the longest substring with at most k distinct characters.",
+      "topic": "Sliding Window",
+      "answer": "Use a sliding window with a hash map of character counts. Expand the right end one character at a time, incrementing its count. While the map has more than k distinct characters, shrink from the left, decrementing counts and removing characters that reach zero. After each step, record the window length.\n\nEach character enters and leaves the window at most once, so it's O(n) time and O(k) space.\n\nFor \"eceba\" with k = 2, the answer is 3 (\"ece\"). A follow-up for streams that can't fit in memory changes the approach: keep each character's last position so you can jump the left pointer directly."
+    },
+    {
+      "question": "Transform one word into another by changing one letter at a time, each step being a valid dictionary word. Find the shortest sequence length.",
+      "topic": "Graphs / BFS",
+      "answer": "Each word is a node, and words differing by one letter are connected. The shortest transformation is a shortest path in an unweighted graph, so use BFS.\n\nBuilding all edges by comparing every pair is O(N² × L). Instead, for each word in the queue, try changing each position to every letter from a to z and check the dictionary set. Or precompute pattern buckets such as h*t, which group words one change apart.\n\nTime is about O(N × L × 26). Remove words from the set when visited so they aren't revisited. Bidirectional BFS from both the start and end words cuts the search space dramatically, and is a strong follow-up answer."
+    },
+    {
+      "question": "Compute the minimum number of edits (insert, delete, replace) to turn one string into another.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i][j] be the edit distance between the first i characters of word1 and the first j of word2. dp[i][0] = i and dp[0][j] = j, since you need that many deletions or insertions.\n\nIf word1[i−1] equals word2[j−1], dp[i][j] = dp[i−1][j−1]. Otherwise dp[i][j] = 1 + min(dp[i−1][j] for delete, dp[i][j−1] for insert, dp[i−1][j−1] for replace).\n\nTime is O(m × n). Since each row only depends on the previous row, space can be reduced to O(min(m, n)).\n\nFor \"horse\" and \"ros\" the answer is 3. Interviewers often ask you to reconstruct the actual edit operations, which means keeping the full table and tracing back."
+    },
+    {
+      "question": "Given meeting time intervals, find the minimum number of rooms required.",
+      "topic": "Heaps / Intervals",
+      "answer": "Sort meetings by start time. Keep a min-heap of end times for meetings currently using rooms. For each meeting, if the earliest-ending meeting has finished by this one's start, pop it to reuse the room. Push the current meeting's end time. The heap's maximum size is the answer.\n\nTime is O(n log n) and space is O(n).\n\nAn alternative sorts all start times and end times separately and sweeps with two pointers, incrementing a counter on a start and decrementing on an end, tracking the maximum. Clarify whether a meeting ending at 10:00 frees the room for one starting at 10:00."
+    },
+    {
+      "question": "Design a data structure that supports insert, delete and getRandom, all in average O(1) time.",
+      "topic": "Hash Map / Array",
+      "answer": "Combine an array with a hash map from value to its index in the array.\n\nInsert: if the value is new, append it to the array and store its index in the map. getRandom: pick a random index in the array. Delete: look up the value's index, move the last element of the array into that position, update the moved element's index in the map, then remove the last element and the deleted value from the map.\n\nAll operations are average O(1). Swapping with the last element is the key trick, since deleting from the middle of an array is otherwise O(n).\n\nA follow-up allows duplicates; then the map stores a set of indices for each value."
+    },
+    {
+      "question": "Serialize a binary tree to a string and deserialize it back.",
+      "topic": "Trees",
+      "answer": "Use a preorder traversal that records null children explicitly. For the tree with root 1, left child 2 and right child 3, the string is \"1,2,#,#,3,#,#\", where # means null.\n\nTo deserialize, split the string and consume tokens in the same preorder: read a token; if it's #, return null; otherwise create a node, build its left subtree recursively, then its right.\n\nBoth directions are O(n) time and space. Recording nulls is what makes the encoding unambiguous; preorder alone without nulls cannot reconstruct a general tree. Level-order with nulls also works. Follow-ups ask how to make the encoding more compact, or how to handle a BST, where preorder alone is enough."
+    }
+  ],
+  "tips": [
+    "Practise solving unfamiliar problems, not memorising known ones. Google often changes a classic problem slightly.",
+    "Think aloud. Interviewers grade your reasoning, not just the final code.",
+    "Always state the time and space complexity, and be ready to improve them.",
+    "Prepare for follow-ups that change constraints, such as streaming data or limited memory.",
+    "Practise writing code in a plain document without autocomplete.",
+    "Cover graphs, DP, heaps, trees and sliding windows thoroughly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

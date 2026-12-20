@@ -1,0 +1,69 @@
+{
+  "slug": "zomato-dsa-interview",
+  "company": "Zomato",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Zomato DSA Interview Questions & Answers (2026)",
+  "description": "Zomato coding interview questions — tries, hashing, sliding windows, union-find, DP and heaps — with clear approaches and complexity for each.",
+  "intro": "Zomato's coding rounds test core data structures with practical framing: autocomplete, grouping duplicate listings, time-based queries and ranking. Expect medium-difficulty problems where clean code and clear reasoning matter.",
+  "process": [
+    "The process usually begins with an online assessment or a phone screen with coding.",
+    "There are typically one or two problem-solving rounds of about an hour each.",
+    "Some roles include a machine coding round.",
+    "Backend and system design rounds follow for experienced engineers.",
+    "A final round with a hiring manager or senior engineer covers past work and fit."
+  ],
+  "questions": [
+    {
+      "question": "Implement a trie that supports inserting dish names and returning all names that start with a prefix.",
+      "topic": "Tries",
+      "answer": "Each trie node has a map of children and a flag marking the end of a word. Insert walks the characters, creating nodes as needed, and sets the flag at the end. For prefix search, walk to the prefix's node; if it doesn't exist, return nothing. Otherwise run a DFS from that node collecting every word.\n\nInsert is O(L) for a word of length L. Prefix search is O(P + output size).\n\nFor real autocomplete you'd return only the top few results, so store the top-k most popular completions at each node during insertion, making a query just a walk to the prefix node. Normalise case and spaces before inserting."
+    },
+    {
+      "question": "Find the length of the longest sequence of consecutive integers in an unsorted array, in O(n) time.",
+      "topic": "Hashing",
+      "answer": "Put all numbers in a hash set. For each number, check whether number − 1 is in the set; if it is, this number isn't the start of a sequence, so skip it. If it isn't, count upward (number + 1, number + 2, …) while the set contains them, and record the length.\n\nEach number is part of exactly one upward count, so the total work is O(n), with O(n) space.\n\nFor [100, 4, 200, 1, 3, 2] the answer is 4 (1, 2, 3, 4). Sorting first is O(n log n), which the question rules out. The start-of-sequence check is the key insight."
+    },
+    {
+      "question": "Find all starting indices where an anagram of a pattern appears in a string.",
+      "topic": "Sliding Window",
+      "answer": "Keep two frequency arrays of size 26: one for the pattern and one for the current window of the same length. Slide the window across the string: add the incoming character, remove the outgoing one, and whenever the arrays are equal, record the window's start index.\n\nComparing two 26-element arrays is constant time, so the total is O(n). You can also track a count of matching letters to avoid the comparison entirely.\n\nFor s = \"cbaebabacd\" and p = \"abc\", the answer is [0, 6]. Handle the case where the pattern is longer than the string by returning an empty list."
+    },
+    {
+      "question": "Count the number of inversions in an array: pairs where a larger element comes before a smaller one.",
+      "topic": "Divide and Conquer",
+      "answer": "Checking all pairs is O(n²). Use merge sort and count inversions while merging.\n\nWhen merging two sorted halves, if an element from the right half is smaller than the current element from the left half, it is smaller than every remaining element in the left half too. So add the number of remaining left elements to the inversion count.\n\nTotal time is O(n log n), with O(n) extra space.\n\nA practical framing: inversions measure how much two rankings disagree, for example a restaurant ranking versus users' actual order counts. A Fenwick tree over compressed values is an alternative O(n log n) approach. Use a long for the count, since it can reach about n²/2."
+    },
+    {
+      "question": "Restaurant listings share phone numbers or addresses. Group listings that refer to the same restaurant.",
+      "topic": "Union-Find",
+      "answer": "Treat each listing as a node. Listings that share any attribute, such as a phone number or address, belong together, and so do listings connected through a chain of shared attributes.\n\nUse union-find: keep a hash map from each attribute value to the first listing that had it. For each listing and each of its attributes, if the attribute was seen before, union the two listings; otherwise record it. At the end, group listings by their root.\n\nWith path compression and union by rank, operations are nearly O(1), so the total is about O(total attributes).\n\nThis is the same as the accounts merge problem. Normalise attributes first, such as phone number formats, or obvious duplicates will be missed."
+    },
+    {
+      "question": "Find the minimum path sum from the top-left to the bottom-right of a grid, moving only right or down.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[i][j] be the minimum sum to reach cell (i, j). The first row and column can only be reached one way, so they're running sums. For other cells, dp[i][j] = grid[i][j] + min(dp[i−1][j], dp[i][j−1]).\n\nThe answer is the bottom-right cell. Time is O(m × n). Since each row only depends on the previous row, space can be O(n), or O(1) by updating the grid in place if that's allowed.\n\nIf moves in all four directions are allowed, DP no longer works because of cycles, and you need Dijkstra instead. That's a common follow-up."
+    },
+    {
+      "question": "Given restaurants' opening intervals, answer many queries of how many restaurants are open at time t.",
+      "topic": "Sorting / Binary Search",
+      "answer": "Sort all opening times into one array and all closing times into another. For a query t, the number of restaurants open is (number of openings ≤ t) − (number of closings ≤ t), assuming a restaurant is closed at its closing time.\n\nEach count is a binary search, so each query is O(log n) after O(n log n) preprocessing.\n\nIf time is in minutes of a day, a simpler approach is a difference array over 1,440 minutes followed by a prefix sum, giving O(1) queries.\n\nClarify boundaries, such as whether a restaurant closing at 23:00 is open at 23:00, and how to handle intervals that cross midnight, which can be split into two."
+    },
+    {
+      "question": "Find the kth smallest element in a matrix where every row and column is sorted.",
+      "topic": "Heaps / Binary Search",
+      "answer": "Heap approach: push the first element of each row into a min-heap with its position. Pop k times; each time, push the next element in the same row. The kth pop is the answer. Time is O(k log n).\n\nBinary search on values: the answer lies between the smallest and largest elements. For a candidate value mid, count how many elements are ≤ mid by walking from the bottom-left corner, which takes O(n). If the count is less than k, search higher; otherwise search lower. Time is O(n log(max − min)).\n\nThe binary search approach is better when k is large. Explaining both shows breadth."
+    }
+  ],
+  "tips": [
+    "Know tries, union-find and sliding windows well; they come up in practical problems.",
+    "Practise reasoning about time-based queries and intervals.",
+    "Explain at least two approaches when they exist, with their trade-offs.",
+    "Write clean, readable code and test it with an example.",
+    "Clarify boundary conditions, such as inclusive or exclusive times.",
+    "Prepare for a machine coding round if your role includes one."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

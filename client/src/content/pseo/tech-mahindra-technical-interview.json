@@ -1,0 +1,69 @@
+{
+  "slug": "tech-mahindra-technical-interview",
+  "company": "Tech Mahindra",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Tech Mahindra Technical Interview Questions & Answers (2026)",
+  "description": "Tech Mahindra technical interview questions — C and Java basics, OOP, DBMS and SQL, networking, operating systems, 5G and telecom basics — with model answers.",
+  "intro": "Tech Mahindra's technical interview for freshers checks programming fundamentals, core computer science subjects and your projects. With Tech Mahindra's strong telecom focus, basic networking knowledge is a useful bonus.",
+  "process": [
+    "The technical interview typically lasts 20–40 minutes.",
+    "Questions cover a programming language, OOP, DBMS, OS and networking.",
+    "You may be asked to write a simple program or explain code.",
+    "Interviewers discuss your final-year project and internships.",
+    "Some drives combine technical and HR questions in one interview."
+  ],
+  "questions": [
+    {
+      "question": "Write a program to check whether a number is prime.",
+      "topic": "Programming",
+      "answer": "A prime number is greater than 1 and divisible only by 1 and itself.\n\nboolean isPrime(int n) { if (n < 2) return false; for (int i = 2; (long) i * i <= n; i++) { if (n % i == 0) return false; } return true; }\n\nChecking divisors only up to √n works because any factor larger than √n pairs with one smaller than √n. This makes it O(√n) instead of O(n).\n\nFurther optimisation: handle 2 separately, then check only odd divisors.\n\nTo find all primes up to a limit, use the Sieve of Eratosthenes instead."
+    },
+    {
+      "question": "What is the difference between C and Java?",
+      "topic": "Programming Languages",
+      "answer": "C is a procedural language compiled directly to machine code for a specific platform. It gives low-level control with pointers and manual memory management (malloc and free), making it suitable for operating systems, embedded systems and drivers.\n\nJava is object-oriented, compiled to bytecode that runs on the JVM on any platform. It manages memory automatically with garbage collection, doesn't expose pointers directly, and has a large standard library, making it suitable for enterprise applications, Android and web backends.\n\nJava adds exceptions, built-in threading and stronger safety checks, such as array bounds checking. C is generally faster and lighter but easier to make memory errors in."
+    },
+    {
+      "question": "What is a constructor? Can it be overloaded?",
+      "topic": "OOP",
+      "answer": "A constructor is a special method that runs when an object is created, used to initialise its fields. It has the same name as the class and no return type.\n\nIf you don't define one, Java provides a default no-argument constructor. Once you define any constructor, the default isn't added automatically.\n\nYes, constructors can be overloaded with different parameter lists: Student() might set defaults, while Student(String name, int rollNo) sets specific values. One constructor can call another with this(...), which reduces duplication.\n\nConstructors can't be inherited or overridden, but a subclass constructor calls the parent's with super(...)."
+    },
+    {
+      "question": "Explain the difference between a primary key and a foreign key, and write a query using a JOIN.",
+      "topic": "DBMS / SQL",
+      "answer": "A primary key uniquely identifies each row in a table and can't be NULL. A foreign key in one table references the primary key of another, linking the tables and enforcing referential integrity.\n\nExample tables: students(student_id PRIMARY KEY, name, dept_id) and departments(dept_id PRIMARY KEY, dept_name), where students.dept_id is a foreign key.\n\nQuery listing students with department names: SELECT s.name, d.dept_name FROM students s INNER JOIN departments d ON s.dept_id = d.dept_id;\n\nUse LEFT JOIN instead to include students without a department, who would appear with a NULL department name."
+    },
+    {
+      "question": "What are the layers of the OSI model?",
+      "topic": "Networking",
+      "answer": "From bottom to top:\n\n1. Physical: transmits raw bits over cables or radio. 2. Data link: frames, MAC addresses and switches. 3. Network: logical addressing and routing, with IP and routers. 4. Transport: end-to-end delivery, with TCP and UDP and port numbers. 5. Session: manages sessions between applications. 6. Presentation: data formats, encryption and compression. 7. Application: protocols used by applications, such as HTTP, DNS and SMTP.\n\nThe TCP/IP model used in practice combines these into four layers: link, internet, transport and application.\n\nA mnemonic for the order from the bottom: \"Please Do Not Throw Sausage Pizza Away\"."
+    },
+    {
+      "question": "What is virtual memory, and why is it useful?",
+      "topic": "Operating Systems",
+      "answer": "Virtual memory gives each process its own large, continuous address space, which the operating system maps to physical RAM through page tables, with the hardware's memory management unit translating addresses.\n\nMemory is divided into fixed-size pages. Pages not currently needed can be stored on disk and loaded into RAM when accessed; accessing a page that isn't in RAM causes a page fault, which the OS handles by loading it.\n\nBenefits: programs can use more memory than physically available; processes are isolated from each other, improving security and stability; and memory can be shared between processes, such as shared libraries.\n\nToo many page faults cause thrashing, where the system spends most of its time moving pages."
+    },
+    {
+      "question": "What is 5G, and how is it different from 4G?",
+      "topic": "Telecom Basics",
+      "answer": "Tech Mahindra has a large telecom business, so basic awareness helps.\n\n5G is the fifth generation of mobile networks. Compared with 4G, it offers much higher peak data speeds, lower latency and the ability to connect far more devices per area.\n\nThis enables use cases such as enhanced mobile broadband, Internet of Things deployments with huge numbers of sensors, and low-latency applications such as industrial automation.\n\nKey ideas: new radio frequencies, including higher-frequency bands with more capacity but shorter range; network slicing, which creates virtual networks tailored to different needs on shared infrastructure; and software-defined, cloud-based network functions.\n\nYou won't need deep detail as a fresher, but showing interest is a plus."
+    },
+    {
+      "question": "Explain your final-year project.",
+      "topic": "Project Discussion",
+      "answer": "Prepare a clear two-minute explanation: the problem, your solution, the technologies used, your role, a challenge and the result.\n\nExample: \"We built a smart parking system that shows free parking slots in real time. Sensors detect cars in each slot and send data to a server, and users see availability on a mobile app. I developed the backend in Node.js and the database schema. Our main challenge was unreliable sensor readings, which we fixed by averaging readings over a few seconds.\"\n\nExpect follow-up questions on every technology you mention, so only include what you can explain."
+    }
+  ],
+  "tips": [
+    "Revise programming basics in one language thoroughly.",
+    "Know OOP, DBMS, OS and networking fundamentals.",
+    "Learn basic telecom concepts such as 5G, given Tech Mahindra's focus.",
+    "Practise writing simple programs by hand.",
+    "Prepare a clear explanation of your project.",
+    "Speak confidently and ask for clarification when needed."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

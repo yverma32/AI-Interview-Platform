@@ -1,0 +1,69 @@
+{
+  "slug": "razorpay-backend-interview",
+  "company": "Razorpay",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Razorpay Backend Interview Questions & Answers (2026)",
+  "description": "Razorpay backend interview questions — idempotency, isolation levels, locking, webhooks, API design and queues — with model answers for payments engineers.",
+  "intro": "Razorpay's backend round goes deep on the fundamentals that make payment systems correct: transactions, concurrency, idempotency, APIs and messaging. Interviewers want to see that you understand what can go wrong when money moves, and how to prevent it.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover databases, concurrency, API design, messaging and reliability.",
+    "Many questions are framed around payments scenarios, such as preventing double charges.",
+    "Interviewers often go deeper with follow-ups until they find the edge of your knowledge.",
+    "You may be asked to design an API or a database schema during the round."
+  ],
+  "questions": [
+    {
+      "question": "What is idempotency, and how do you make a payment API idempotent?",
+      "topic": "API Design",
+      "answer": "An operation is idempotent if performing it several times has the same effect as performing it once. Payment creation must be idempotent because clients retry when a request times out, and without protection a retry could charge the customer twice.\n\nImplementation: the client sends a unique idempotency key with the request. The server inserts the key into a table with a unique constraint before processing. If the insert succeeds, process the payment and store the response against the key. If the key already exists, return the stored response, or a \"still processing\" status if the first request hasn't finished.\n\nThe unique constraint matters because two concurrent retries can both pass a simple \"does it exist?\" check. Keys should expire after a reasonable period, and the request body should be checked so the same key isn't reused for a different payment."
+    },
+    {
+      "question": "Explain transaction isolation levels and the problems each prevents.",
+      "topic": "Databases",
+      "answer": "Read uncommitted allows dirty reads: seeing another transaction's uncommitted changes. Read committed prevents dirty reads, but a row read twice can change in between (non-repeatable reads). Repeatable read guarantees rows you've read won't change, but new matching rows can appear (phantom reads), depending on the database. Serializable makes transactions behave as if run one at a time, preventing all of these at the cost of more conflicts and retries.\n\nPostgreSQL defaults to read committed, MySQL InnoDB to repeatable read.\n\nIn payments, a classic bug under read committed: two transactions read a balance of 100, both deduct 80, and both succeed. Prevent it with SELECT … FOR UPDATE, an atomic conditional update such as UPDATE … SET balance = balance − 80 WHERE balance >= 80, or serializable isolation."
+    },
+    {
+      "question": "What is the difference between optimistic and pessimistic locking?",
+      "topic": "Concurrency",
+      "answer": "Pessimistic locking assumes conflicts are likely, so it locks data before changing it, for example with SELECT … FOR UPDATE. Other transactions wait until the lock is released. It's safe but reduces throughput, and careless use can cause deadlocks.\n\nOptimistic locking assumes conflicts are rare. Each row has a version number; you read it, and your update includes WHERE version = the version you read, incrementing it. If no row is updated, someone else changed it first, so you retry.\n\nUse pessimistic locking for hot, contended rows where retries would be frequent, such as a merchant's balance during peak traffic. Use optimistic locking for low-contention data such as merchant settings, where it avoids holding locks."
+    },
+    {
+      "question": "How would you design reliable webhook delivery to merchants?",
+      "topic": "Reliability",
+      "answer": "Webhooks notify merchants about events like payment.captured. Merchant servers can be slow or down, so delivery must be asynchronous and retried.\n\nWhen an event occurs, store it and enqueue a delivery job. Workers POST the event to the merchant's URL with a timeout. On failure, retry with exponential backoff over several hours, then mark it failed and alert the merchant. Use separate queues or rate limits per merchant so one slow merchant can't delay everyone else.\n\nSecurity: sign each payload with an HMAC using a secret shared with the merchant, and include the signature in a header so the merchant can verify the webhook genuinely came from you.\n\nDelivery is at-least-once, so include an event ID; merchants should deduplicate. Provide a dashboard to view and replay deliveries."
+    },
+    {
+      "question": "How would you design the REST API for creating and capturing payments?",
+      "topic": "API Design",
+      "answer": "Model payments as resources with a clear lifecycle: created, authorized, captured, failed, refunded.\n\nEndpoints: POST /orders creates an order for an amount; the customer pays against it. GET /payments/{id} fetches a payment. POST /payments/{id}/capture captures an authorized payment, with the amount in the body for partial captures. POST /payments/{id}/refunds creates a refund resource.\n\nPrinciples: amounts as integers in the smallest unit with an explicit currency; idempotency keys on all POST requests; clear error codes such as BAD_REQUEST_ERROR and GATEWAY_ERROR with human-readable descriptions; cursor-based pagination for listing; versioning to avoid breaking merchants.\n\nUse correct status codes: 201 for creation, 400 for validation errors, 401 for authentication failures, 409 for state conflicts, such as capturing an already captured payment."
+    },
+    {
+      "question": "A customer's account was debited but the payment shows as failed. How would you handle this?",
+      "topic": "Payments Reliability",
+      "answer": "This usually happens when the bank debits the customer but the response is lost or times out, so our system marks the payment failed or pending.\n\nPrevention and handling: don't mark payments as failed on a timeout; mark them pending. Run a status check job that queries the bank or network for pending payments after a delay to find out the real status. Process late success callbacks from the bank, updating the payment to captured if appropriate.\n\nReconciliation: daily settlement files from banks are matched against our records; mismatches, like a debit with no successful payment, trigger automatic refunds within the required timelines, or move the payment to success.\n\nCommunicate clearly to the customer that the money will be refunded or the payment confirmed, since uncertainty causes most complaints."
+    },
+    {
+      "question": "How would you index a large transactions table for common queries?",
+      "topic": "Databases",
+      "answer": "Start from the query patterns. Typical ones: fetch a transaction by ID, list a merchant's transactions by date, and find transactions by status for retry jobs.\n\nThe primary key covers lookups by ID. A composite index on (merchant_id, created_at) supports listing a merchant's transactions in a date range, and its column order matters: equality columns first, then the range column. A partial index on status for only pending rows keeps the retry job's index small.\n\nTrade-offs: each index slows down inserts and uses storage, and transaction tables are write-heavy, so avoid indexes no query uses.\n\nAt very large scale, partition the table by time, so recent data stays fast and old partitions can be archived. Use EXPLAIN to confirm queries actually use the indexes."
+    },
+    {
+      "question": "What delivery guarantees do message queues provide, and how do you handle duplicates?",
+      "topic": "Messaging",
+      "answer": "At-most-once: messages may be lost but never duplicated, such as acknowledging before processing. At-least-once: messages are never lost but may be delivered more than once, by acknowledging only after processing; this is the most common choice. Exactly-once is very hard end to end; systems like Kafka offer exactly-once semantics within their own boundaries, but side effects in external systems still need care.\n\nIn practice, use at-least-once delivery with idempotent consumers. Each message carries a unique ID; the consumer records processed IDs, ideally in the same database transaction as its side effects, and skips IDs it has already seen.\n\nThe transactional outbox pattern solves the opposite problem: writing to the database and publishing an event reliably, by writing the event to an outbox table in the same transaction and publishing it afterwards."
+    }
+  ],
+  "tips": [
+    "Know idempotency, isolation levels and locking deeply; they're central to payments.",
+    "Always think about failures: timeouts, retries, duplicates and partial failures.",
+    "Never use floating point for amounts.",
+    "Be ready to design APIs and schemas during the interview.",
+    "Understand webhooks, signatures and reconciliation.",
+    "Read about how UPI and card payments work at a high level."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "zomato-backend-interview",
+  "company": "Zomato",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Zomato Backend Interview Questions & Answers (2026)",
+  "description": "Zomato backend interview questions — REST vs GraphQL, SQL vs NoSQL, search, pagination, N+1 queries and mobile API versioning — with model answers.",
+  "intro": "Zomato's backend interviews focus on building fast, reliable APIs for mobile apps used by millions. Expect questions on API design, databases, search, performance problems and keeping old app versions working.",
+  "process": [
+    "Backend rounds typically last about an hour.",
+    "Questions cover API design, databases, search, caching and performance.",
+    "Interviewers often ask how you'd solve real problems you've faced.",
+    "Expect follow-ups on trade-offs for each decision.",
+    "Your past projects are discussed in depth."
+  ],
+  "questions": [
+    {
+      "question": "When would you choose GraphQL over REST?",
+      "topic": "API Design",
+      "answer": "REST exposes resources at fixed endpoints. It's simple, works well with HTTP caching and is widely understood, but clients often over-fetch (getting fields they don't need) or under-fetch (needing several calls for one screen).\n\nGraphQL exposes a single endpoint where clients request exactly the fields they need, and one query can fetch related data. That's useful for mobile apps with screens combining many data types, such as a restaurant page with menu, reviews and offers, especially on slow networks.\n\nGraphQL's costs are harder HTTP caching, the risk of expensive queries (so you need depth limits and cost analysis) and N+1 problems in resolvers, solved with batching tools like DataLoader.\n\nMany companies use REST for simple services and a GraphQL or backend-for-frontend layer to aggregate data for apps."
+    },
+    {
+      "question": "Would you store restaurant menus and reviews in SQL or NoSQL?",
+      "topic": "Databases",
+      "answer": "It depends on the access patterns.\n\nMenus are nested (categories, items, variants, add-ons) and usually read as a whole per restaurant, which suits a document store, or a relational schema cached as a document. Prices and availability need consistent updates, so many teams keep the source of truth in SQL and serve a denormalised document from a cache.\n\nReviews are written once and read many times, sorted by recency or helpfulness and filtered by restaurant. A relational database with good indexes handles this well up to a large scale; a wide-column store like Cassandra suits very high write volumes, partitioned by restaurant ID.\n\nThe principle is to start from queries, not from the database fashion, and to accept that different data can live in different stores."
+    },
+    {
+      "question": "How does a search engine like Elasticsearch make text search fast?",
+      "topic": "Search",
+      "answer": "Elasticsearch builds an inverted index: for each term, a list of the documents containing it. Searching for \"paneer tikka\" looks up both terms' lists and intersects or scores them, instead of scanning every document.\n\nText is processed by analysers: tokenising into words, lowercasing, removing stop words, stemming and adding synonyms, so \"biryanis\" matches \"biryani\". Results are ranked with relevance scoring such as BM25, which can be combined with business signals like ratings and distance.\n\nIt's distributed: an index is split into shards spread across nodes, with replicas for availability and read throughput.\n\nTrade-offs: it's near real-time (updates appear after a refresh, around a second) and isn't a primary database, so the source of truth stays elsewhere and is synced via events."
+    },
+    {
+      "question": "What's the difference between offset and cursor pagination?",
+      "topic": "API Design",
+      "answer": "Offset pagination uses LIMIT 20 OFFSET 40. It's simple and lets users jump to any page, but the database still scans and discards the skipped rows, so deep pages get slow. And if new items are inserted while a user scrolls, items shift between pages, causing duplicates or gaps.\n\nCursor pagination returns a cursor, typically an encoded value of the last item's sort key, such as (created_at, id). The next request asks for items after that cursor: WHERE (created_at, id) < (cursor values) ORDER BY created_at DESC, id DESC LIMIT 20. With an index, every page is fast, and results stay stable as new items arrive.\n\nFor infinite scrolling feeds and reviews, cursor pagination is the right choice. Include a unique tiebreaker such as the ID in the cursor."
+    },
+    {
+      "question": "What is the N+1 query problem, and how do you fix it?",
+      "topic": "Performance",
+      "answer": "It happens when code fetches a list with one query, then runs one more query for each item. Loading 50 restaurants and then querying each restaurant's rating separately means 51 queries, which is slow, mostly from network round trips.\n\nIt's common with ORMs that lazily load relationships.\n\nFixes: eager loading with a join or an IN query (WHERE restaurant_id IN (…)) to fetch related data for all items at once; batching, such as DataLoader in GraphQL resolvers; or denormalising frequently needed data, such as storing the average rating on the restaurant row.\n\nDetect it by logging the number of queries per request and watching for numbers that grow with the size of the result."
+    },
+    {
+      "question": "How do you evolve APIs without breaking older versions of the mobile app?",
+      "topic": "API Design",
+      "answer": "Users don't all update their apps, so old versions can call your APIs for months or years.\n\nPractices: make changes additive (adding fields is safe; removing or renaming them isn't). Old clients ignore fields they don't know about. When a breaking change is unavoidable, version the endpoint, such as /v2/…, or the request, and keep the old version until usage falls low enough.\n\nTrack the app version in every request, so you can see usage per version and serve compatible responses. For critical fixes, enforce a minimum version with a forced-update screen.\n\nServer-driven UI, where the server describes the layout, lets you change screens without an app release.\n\nContract tests between apps and backend catch accidental breaking changes."
+    },
+    {
+      "question": "How would you store and serve restaurant and dish photos efficiently?",
+      "topic": "Storage",
+      "answer": "Upload: clients upload directly to object storage such as S3 using pre-signed URLs, so app servers don't handle large files.\n\nProcessing: an upload event triggers a job that creates multiple sizes, converts to efficient formats such as WebP or AVIF, strips metadata and runs content moderation.\n\nServing: images are served through a CDN, which caches them close to users. The app requests the size matching the screen, sometimes via an image service that resizes on the fly with cached results.\n\nMetadata such as the owner, the restaurant and the storage keys lives in the database.\n\nThis matters a lot on mobile in India, where correctly sized, compressed images make pages load much faster on slower networks."
+    },
+    {
+      "question": "What does it mean for a service to be stateless, and why does it help scaling?",
+      "topic": "Scalability",
+      "answer": "A stateless service doesn't keep client-specific data in its own memory between requests. Every request carries what's needed, such as an auth token, and any shared state lives in external stores like databases or Redis.\n\nThis means any instance can handle any request, so you can add or remove instances freely behind a load balancer, autoscale for peaks, and replace crashed instances without losing user sessions.\n\nVertical scaling, using bigger machines, is simpler but has limits and a single point of failure. Horizontal scaling, using more machines, needs stateless services to work well.\n\nState still exists, in databases and caches, which become the components that are hard to scale, so they need their own strategies like replication and sharding."
+    }
+  ],
+  "tips": [
+    "Be ready to justify API design choices: REST vs GraphQL, pagination and versioning.",
+    "Understand how search engines work, since search is central to Zomato.",
+    "Know common performance problems such as N+1 queries, missing indexes and large payloads.",
+    "Think about mobile constraints: slow networks, old app versions and image sizes.",
+    "Choose databases based on access patterns and explain why.",
+    "Support answers with examples from your own work."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

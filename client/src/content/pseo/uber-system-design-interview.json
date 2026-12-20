@@ -1,0 +1,69 @@
+{
+  "slug": "uber-system-design-interview",
+  "company": "Uber",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Uber System Design Interview Questions (2026)",
+  "description": "Uber system design questions — ride matching, live location tracking, surge pricing, ETA prediction, trip payments and driver payouts — with model answers.",
+  "intro": "Uber's system design questions centre on real-time, location-heavy systems at global scale: matching riders and drivers, tracking locations, pricing and payments. Expect deep dives on geospatial indexing, consistency and failure handling.",
+  "process": [
+    "System design rounds are standard for mid-level and senior engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often come from Uber's domain: rides, delivery, maps and payments.",
+    "Interviewers expect requirements, estimates, high-level design and deep dives.",
+    "Seniority sets the expected depth and breadth."
+  ],
+  "questions": [
+    {
+      "question": "Design the system that matches riders with nearby drivers.",
+      "topic": "System Design",
+      "answer": "Location ingestion: drivers send GPS updates every few seconds to a location service, which keeps current positions in memory, indexed by geospatial cells (geohash, S2 or H3), partitioned by city.\n\nMatching: when a rider requests a trip, find available drivers in nearby cells, rank them by estimated time to pickup (from a routing service, not straight-line distance), and offer the trip to the best driver. If they decline or time out, offer the next.\n\nConsistency: a driver must not receive two trips at once, so lock the driver's state atomically when offering.\n\nBatching: matching requests in short windows and optimising assignments across them improves overall efficiency.\n\nScale and resilience: partition by city, and design for zone failures with fast failover."
+    },
+    {
+      "question": "Design live location tracking so riders see their driver moving on the map.",
+      "topic": "System Design",
+      "answer": "The driver app sends location updates every few seconds over a persistent connection or lightweight HTTP calls. The location service updates the current position and publishes it to subscribers of that trip.\n\nThe rider's app holds a WebSocket or uses push to receive updates, interpolating movement between points so it looks smooth.\n\nSnap points to roads using map matching, since raw GPS is noisy, especially in dense cities.\n\nScale: millions of updates per second globally. Keep only the latest position in memory for the live path; write the trip's location history asynchronously to storage for fare calculation, disputes and safety.\n\nHandle weak networks by sending batched points when connectivity returns."
+    },
+    {
+      "question": "Design surge pricing.",
+      "topic": "System Design",
+      "answer": "Inputs: demand (ride requests and app opens) and supply (available drivers) per geospatial cell, over short windows such as the last few minutes.\n\nPipeline: location and request events stream into a stream processor that aggregates counts per cell and window. A pricing model turns the demand-supply ratio, plus factors such as expected changes, into a multiplier, smoothed so prices don't jump around between neighbouring cells or seconds.\n\nServing: multipliers are cached per cell and read when quoting a fare. The quote is locked for a short period so the rider pays what they saw.\n\nSafeguards: caps during emergencies, regulatory limits in some cities and monitoring for anomalies.\n\nShow surge zones to drivers to attract supply where it's needed."
+    },
+    {
+      "question": "Design ETA prediction for trips.",
+      "topic": "System Design / ML",
+      "answer": "Base estimate: a routing engine computes the fastest path on a road graph whose edge weights are current travel times, derived from live driver speeds and historical patterns by time of day.\n\nCorrection: an ML model adjusts the routing estimate using features such as time, weather, events and pickup complexity, trained on actual trip durations.\n\nServing: ETAs are requested very frequently (for every quote, match and in-trip update), so the routing engine must be fast. Precomputation techniques such as contraction hierarchies speed up shortest-path queries on large graphs.\n\nFreshness: traffic data updates continuously; edge weights refresh every few minutes.\n\nMeasure accuracy as the error between predicted and actual times, tracked by city and time of day."
+    },
+    {
+      "question": "Design payments for trips, from fare calculation to charging the rider.",
+      "topic": "System Design",
+      "answer": "Fare: calculated from the locked quote, or from distance and time using the trip's location history, plus tolls, surge and promotions. Store the fare breakdown.\n\nAuthorisation: place an authorisation hold on the rider's payment method when the trip starts, then capture the final amount when it ends.\n\nIdempotency: each charge has an idempotency key per trip, so retries never double-charge.\n\nFailures: if capture fails, retry, then try alternate payment methods, and flag the account if the debt stays unpaid.\n\nLedger: record rider charges, driver earnings, platform fees and taxes as double-entry ledger entries.\n\nGlobal concerns: many currencies and local payment methods such as cash and UPI, each with its own provider integrations."
+    },
+    {
+      "question": "Design driver earnings and payouts.",
+      "topic": "System Design",
+      "answer": "Earnings: each completed trip produces ledger entries for the driver's share, incentives, tips and deductions. Drivers see a running earnings statement.\n\nCash trips: when riders pay cash, the driver collects money owed partly to the platform, so the ledger tracks a balance the driver owes, offset against future earnings.\n\nPayouts: weekly scheduled payouts, plus instant cash-out on request. Each payout has an idempotent reference with the bank or payout provider, and its status is tracked until confirmed.\n\nIncentives: rules such as \"complete 20 trips this weekend for a bonus\" are evaluated by a separate service from trip events.\n\nReconciliation: match provider confirmations against payouts daily. Accuracy and transparency matter greatly for driver trust."
+    },
+    {
+      "question": "Design a food delivery dispatch system that assigns couriers to orders.",
+      "topic": "System Design",
+      "answer": "The extra complexity over rides is food preparation time: a courier should arrive as the food is ready, not too early or late.\n\nInputs: restaurant prep-time estimates (learned from history), courier locations and ETAs, and order deadlines.\n\nAssignment: run an optimiser every few seconds over open orders and available couriers, minimising total delivery time and courier waiting. It may batch orders from the same restaurant, or nearby ones, onto one courier.\n\nDispatch: offer the assignment; reassign on decline or delay.\n\nTracking: customers see stages: preparing, picked up and arriving.\n\nFeedback: actual prep and delivery times improve future estimates. Handle restaurants that are suddenly slow by adjusting estimates in real time."
+    },
+    {
+      "question": "How would you design a highly available trip service that survives a data centre failure?",
+      "topic": "Reliability",
+      "answer": "Trips are critical state: a lost active trip strands riders and drivers.\n\nReplicate trip state across zones or regions. For active trips, use a datastore with synchronous replication within a region and asynchronous replication across regions, accepting a small window of possible loss in a full regional outage.\n\nClients can help: the driver app keeps the active trip state locally, so if the backend fails over, the app can restore it to the new region.\n\nDesign for failover: stateless services, health checks, traffic shifting by city, and regular failover drills.\n\nDegrade gracefully: if non-essential services such as promotions fail, trips continue.\n\nIdempotent operations ensure retries during failover don't create duplicate trips or charges."
+    }
+  ],
+  "tips": [
+    "Know geospatial indexing: geohash, S2 or H3 cells.",
+    "Design for real-time updates and noisy GPS data.",
+    "Treat payments and payouts with ledgers and idempotency.",
+    "Partition by city or region and plan for failover.",
+    "Use rough estimates to justify scale decisions.",
+    "Discuss trade-offs between latency, accuracy and cost."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

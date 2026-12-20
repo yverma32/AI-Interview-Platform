@@ -1,0 +1,69 @@
+{
+  "slug": "ibm-coding-round",
+  "company": "IBM",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "IBM Coding Round Questions & Answers (2026)",
+  "description": "IBM coding round questions — arrays, strings, hashing, sorting, number logic and simple data structure problems — with clear solutions for freshers.",
+  "intro": "IBM's campus and entry-level hiring typically includes an online assessment with coding questions of easy-to-medium difficulty. The problems test basic programming logic, arrays, strings and simple algorithms more than advanced techniques.",
+  "process": [
+    "The online assessment often includes cognitive or aptitude games, English and coding sections.",
+    "The coding section usually has one or two problems to solve in a set time.",
+    "Problems are typically easy to medium: arrays, strings and basic logic.",
+    "Shortlisted candidates move to technical and HR interviews.",
+    "The exact format varies by role and hiring drive."
+  ],
+  "questions": [
+    {
+      "question": "Move all zeros in an array to the end while keeping the order of the other elements.",
+      "topic": "Arrays / Two Pointers",
+      "answer": "Keep a write pointer starting at 0. Walk through the array; for each non-zero element, write it at the write pointer and increment it. Then fill the remaining positions with zeros.\n\nA swap-based version swaps each non-zero element with the element at the write pointer, which achieves the same result in one pass.\n\nTime is O(n); space is O(1).\n\nFor [0, 1, 0, 3, 12], the result is [1, 3, 12, 0, 0]. Preserving the order of non-zero elements is the important requirement; sorting won't work."
+    },
+    {
+      "question": "Count the frequency of each word in a sentence.",
+      "topic": "Hashing / Strings",
+      "answer": "Normalise the text by converting it to lowercase and removing punctuation, if required. Split it into words on whitespace. Use a hash map from word to count, incrementing for each word.\n\nTime is O(n) for n characters.\n\nTo print words in order of first appearance, use a LinkedHashMap in Java; to sort by frequency, sort the map entries by count.\n\nClarify how to treat case, punctuation and multiple spaces; these details often decide whether hidden test cases pass."
+    },
+    {
+      "question": "Find the second largest distinct element in an array.",
+      "topic": "Arrays",
+      "answer": "Track two variables, largest and second, both starting at the smallest possible value. For each number: if it's greater than largest, set second = largest and largest = number; else if it's less than largest and greater than second, set second = number.\n\nThis is O(n) time and O(1) space, better than sorting.\n\nThe \"less than largest\" check skips duplicates of the largest value, so [5, 5, 3] gives 3.\n\nIf no second distinct value exists, such as [7, 7], return an indicator such as −1, as the problem specifies."
+    },
+    {
+      "question": "Check whether a given year is a leap year.",
+      "topic": "Number Logic",
+      "answer": "A year is a leap year if it is divisible by 4 and not by 100, or if it is divisible by 400.\n\nboolean isLeap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);\n\nExamples: 2024 is a leap year; 1900 isn't, because it's divisible by 100 but not 400; 2000 is, because it's divisible by 400.\n\nThis appears simple, but many candidates forget the century rule. Related questions: counting days between two dates, finding the day of the week, and validating dates."
+    },
+    {
+      "question": "Remove duplicate characters from a string, keeping the first occurrence of each.",
+      "topic": "Strings / Hashing",
+      "answer": "Walk through the string with a set of seen characters. Append a character to the result only if it hasn't been seen, then add it to the set.\n\nFor \"programming\", the result is \"progamin\".\n\nTime is O(n); space is O(alphabet size).\n\nFor lowercase letters only, a boolean array of 26 entries replaces the set. Use a StringBuilder in Java to build the result efficiently.\n\nA variant removes all characters that appear more than once, which needs a frequency count first."
+    },
+    {
+      "question": "Given an array of integers, find the subarray of length K with the maximum average.",
+      "topic": "Sliding Window",
+      "answer": "Compute the sum of the first K elements. Then slide the window one step at a time: add the next element and subtract the element leaving the window, tracking the maximum sum. The maximum average is the maximum sum divided by K.\n\nTime is O(n); space is O(1).\n\nRecomputing each window's sum from scratch is O(n × K), the inefficient approach.\n\nWatch integer overflow for large values and return a decimal result if the average isn't a whole number."
+    },
+    {
+      "question": "Implement a queue using two stacks.",
+      "topic": "Data Structures",
+      "answer": "Use an input stack and an output stack. To enqueue, push onto the input stack. To dequeue or peek, if the output stack is empty, pop everything from the input stack and push it onto the output stack, reversing the order; then pop or peek from the output stack.\n\nEach element moves between stacks at most once, so operations are amortised O(1).\n\nThe reverse problem, a stack using queues, rotates the queue after each push so the newest element is at the front.\n\nThis question checks understanding of LIFO and FIFO order."
+    },
+    {
+      "question": "Find all prime numbers up to N.",
+      "topic": "Number Logic",
+      "answer": "Use the Sieve of Eratosthenes. Create a boolean array of size N + 1, assuming all numbers from 2 upwards are prime. For each number i from 2 while i × i ≤ N, if i is still marked prime, mark all multiples of i, starting from i × i, as not prime.\n\nTime is O(N log log N); space is O(N).\n\nChecking each number separately by trial division up to its square root is O(N √N), which is slower for large N.\n\nStarting from i × i works because smaller multiples were already marked by smaller primes."
+    }
+  ],
+  "tips": [
+    "Practise easy and medium problems on arrays, strings and number logic.",
+    "Read the input and output format carefully; hidden tests check it.",
+    "Handle edge cases such as duplicates, empty input and single elements.",
+    "Prepare for the cognitive games and English sections as well.",
+    "Code in a language you're fluent in.",
+    "Manage time so you attempt every problem."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

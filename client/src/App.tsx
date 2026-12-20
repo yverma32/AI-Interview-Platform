@@ -14,6 +14,9 @@ import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
 import ResumeRoastPage from './pages/ResumeRoastPage';
 import { getAllSlugs } from './content/blog/posts';
+import InterviewQuestionsIndexPage from './pages/InterviewQuestionsIndexPage';
+import InterviewQuestionsPage from './pages/InterviewQuestionsPage';
+import { pseoPages } from './content/pseo/pages';
 
 // Auth-gated and interactive pages — lazy-loaded. The pre-renderer cannot render
 // these (they need auth state / browser APIs) so they ship as code-split chunks
@@ -56,6 +59,14 @@ export const routes: RouteRecord[] = [
         // Tell vite-react-ssg which blog slugs to pre-render. Each one becomes
         // its own static HTML file at dist/blog/<slug>.html.
         getStaticPaths: () => getAllSlugs().map((slug) => `blog/${slug}`),
+      },
+
+      // ── Programmatic SEO: company × round question pages (pre-rendered) ──
+      { path: 'interview-questions', element: <InterviewQuestionsIndexPage /> },
+      {
+        path: 'interview-questions/:slug',
+        element: <InterviewQuestionsPage />,
+        getStaticPaths: () => pseoPages.map((p) => `interview-questions/${p.slug}`),
       },
 
       // ── Auth pages (public but not pre-rendered — needs client-side guard) ──

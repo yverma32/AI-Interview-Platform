@@ -1,0 +1,69 @@
+{
+  "slug": "tech-mahindra-hr-interview",
+  "company": "Tech Mahindra",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Tech Mahindra HR Interview Questions & Answers (2026)",
+  "description": "Tech Mahindra HR interview questions — introductions, why Tech Mahindra, relocation, shifts, service agreements, strengths and career goals — with sample answers.",
+  "intro": "Tech Mahindra's HR round is usually short and conversational. It checks your communication, attitude and willingness to accept practical conditions such as location, shifts and joining terms.",
+  "process": [
+    "The HR round usually follows the technical interview.",
+    "It typically lasts 10–25 minutes.",
+    "Questions cover introductions, motivation, flexibility and career goals.",
+    "Practical terms such as relocation, shifts and any service agreement may be discussed.",
+    "Communication and confidence are key evaluation points."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about yourself.",
+      "topic": "Introduction",
+      "answer": "Prepare a clear introduction of about a minute: your education, technical skills, a project, a strength and your interest in the company.\n\nExample: \"I've completed my B.E. in electronics and communication. I've learned Java and SQL, and built a home automation project using sensors and a mobile app. I'm a quick learner and enjoy working in teams. I'm interested in Tech Mahindra because of its work in telecom and digital transformation, which connects with my background in communications.\"\n\nSpeak clearly and avoid memorised-sounding delivery."
+    },
+    {
+      "question": "Why do you want to join Tech Mahindra?",
+      "topic": "Motivation",
+      "answer": "Show basic knowledge of the company: Tech Mahindra is part of the Mahindra Group and provides IT services, consulting and digital transformation, with a strong presence in telecommunications.\n\nExample: \"Tech Mahindra works with clients across many industries, especially telecom, and on technologies such as 5G, cloud and AI. I'd like to start my career where I can learn a range of technologies and work on large client projects. Being part of the Mahindra Group also gives it a strong reputation and stability.\"\n\nPersonalise it with something that connects to your interests."
+    },
+    {
+      "question": "Are you willing to relocate anywhere in India?",
+      "topic": "Location",
+      "answer": "Service companies assign locations based on project needs, so flexibility helps.\n\nIf flexible: \"Yes, I'm willing to relocate to any location. I see it as an opportunity to grow and gain new experiences.\"\n\nIf you have a strong constraint, be honest: \"I'm open to relocating. Pune or Hyderabad would be my preference, but I'll go wherever the company needs me.\"\n\nDon't say yes if you'd actually refuse a posting later; it creates problems for both sides."
+    },
+    {
+      "question": "Are you comfortable working night shifts or rotational shifts?",
+      "topic": "Flexibility",
+      "answer": "Some projects, especially support roles for international clients, involve shifts.\n\nIf comfortable: \"Yes, I understand some projects require shifts to support clients in other time zones, and I'm comfortable with that.\"\n\nIf you have concerns, ask a clarifying question rather than refusing outright: \"I'm open to it. Could you tell me how common shift work is for freshers in this role?\"\n\nBe honest; your answer may affect which projects you're considered for."
+    },
+    {
+      "question": "Are you comfortable with a service agreement or bond?",
+      "topic": "Terms",
+      "answer": "Some companies ask freshers to commit to a minimum period, especially after paid training. Terms vary, so read the offer letter carefully.\n\nA balanced answer: \"Yes, I'm planning to build my career here for the long term, so a commitment period isn't a concern. I'd just like to understand the exact terms in the offer letter.\"\n\nAsking to understand the terms is reasonable and professional. Don't agree to something you haven't read."
+    },
+    {
+      "question": "What are your strengths?",
+      "topic": "Self-awareness",
+      "answer": "Pick two strengths relevant to the job and support them with examples.\n\nExample: \"I'm a quick learner: for my final-year project, I learned Firebase in a week to add real-time updates to our app. I'm also a good team player: in group projects, I usually coordinate tasks and make sure everyone knows what's pending.\"\n\nAvoid listing many strengths without evidence. One clear example per strength is more convincing."
+    },
+    {
+      "question": "What will you do if you're assigned a technology you haven't worked with?",
+      "topic": "Adaptability",
+      "answer": "Service companies assign freshers to projects based on client needs, so they want to know you'll adapt.\n\nGood answer: \"I'd treat it as a learning opportunity. I'd go through the official documentation and training material, build small practice examples, and ask experienced teammates when I'm stuck. For example, I learned Python on my own for a hackathon and used it to build a working prototype within two weeks.\"\n\nShow a positive attitude and a concrete learning approach."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show growth within the company.\n\nExample: \"I see myself as a skilled software engineer with expertise in a domain such as telecom or cloud, taking ownership of important modules and guiding new team members. I'd also like to earn relevant certifications along the way.\"\n\nAvoid saying you plan to leave soon for higher studies or another company. Keep the answer realistic and focused on contribution and learning."
+    }
+  ],
+  "tips": [
+    "Prepare a confident one-minute introduction.",
+    "Learn basic facts about Tech Mahindra and the Mahindra Group.",
+    "Be honest about relocation, shifts and service agreements.",
+    "Show willingness to learn new technologies.",
+    "Keep answers short and clear.",
+    "Read any offer terms carefully before agreeing."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

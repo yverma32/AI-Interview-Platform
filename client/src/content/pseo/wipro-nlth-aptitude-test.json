@@ -1,0 +1,69 @@
+{
+  "slug": "wipro-nlth-aptitude-test",
+  "company": "Wipro",
+  "round": "NLTH Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Wipro NLTH Aptitude Test Questions & Answers (2026)",
+  "description": "Wipro NLTH / Elite NTH aptitude questions with worked solutions — quant, logical reasoning, verbal ability and the essay-writing section.",
+  "intro": "Wipro's fresher hiring test, known as the National Level Talent Hunt (NLTH) or Elite NTH, combines aptitude, a written essay and coding. The aptitude part screens out most candidates, and the essay surprises people who never practised writing under a timer.",
+  "process": [
+    "Freshers register through campus drives or Wipro's careers portal for the Elite NTH hiring programme.",
+    "The online assessment typically includes aptitude (quantitative, logical and verbal), a written communication test (essay) and an online programming test.",
+    "Sections are timed individually, and you need to clear each one.",
+    "Candidates who clear the assessment move to technical and HR interviews.",
+    "Strong performers can be considered for higher-paying role tracks than the standard Project Engineer role."
+  ],
+  "questions": [
+    {
+      "question": "Pipe A fills a tank in 20 minutes and pipe B in 30 minutes. Pipe C empties it in 15 minutes. If all three are opened together, how long will it take to fill the tank?",
+      "topic": "Pipes and Cisterns",
+      "answer": "Take the tank as 60 units, the LCM of 20, 30 and 15. A fills 3 units per minute, B fills 2 and C empties 4.\n\nNet rate = 3 + 2 − 4 = 1 unit per minute, so the tank fills in 60 minutes.\n\nTreat an emptying pipe as negative work. The LCM method avoids fractions and is much faster than adding 1/20 + 1/30 − 1/15 directly."
+    },
+    {
+      "question": "The average of five numbers is 24. When one number is removed, the average becomes 22. What number was removed?",
+      "topic": "Averages",
+      "answer": "Sum of five numbers = 5 × 24 = 120. Sum of the remaining four = 4 × 22 = 88.\n\nRemoved number = 120 − 88 = 32.\n\nFor averages, always convert to totals first. Almost every average question becomes simple subtraction once you work with sums instead of averages."
+    },
+    {
+      "question": "The price of an item is increased by 20% and then decreased by 20%. What is the net change?",
+      "topic": "Percentages",
+      "answer": "Start with 100. After a 20% increase it is 120. A 20% decrease on 120 is 24, giving 96.\n\nThe net change is a 4% decrease.\n\nUsing the successive change formula: a + b + ab/100 = 20 − 20 + (20 × −20)/100 = −4%. Equal percentage increases and decreases never cancel out; the result is always a loss of (x²/100)%."
+    },
+    {
+      "question": "A invests ₹50,000 for 12 months and B invests ₹75,000 for 8 months. How should a profit of ₹36,000 be shared?",
+      "topic": "Partnership",
+      "answer": "Profit is shared in the ratio of capital multiplied by time.\n\nA: 50,000 × 12 = 6,00,000. B: 75,000 × 8 = 6,00,000. The ratio is 1 : 1.\n\nEach gets ₹18,000.\n\nThe trap is splitting by capital alone, which would give 2 : 3. Always multiply by the months invested."
+    },
+    {
+      "question": "Pointing to a photo, Rahul says, \"She is the daughter of my grandfather's only son.\" How is the girl related to Rahul?",
+      "topic": "Blood Relations",
+      "answer": "Work from the inside out. Rahul's grandfather's only son must be Rahul's father, since Rahul's father is a son of the grandfather and there is only one.\n\nThe daughter of Rahul's father is Rahul's sister.\n\nFor blood relation questions, draw a small family tree with symbols for male and female. Phrases like \"only son\" are deliberate clues that pin down one person."
+    },
+    {
+      "question": "A car travels from A to B at 60 km/h and returns at 40 km/h. What is its average speed for the whole journey?",
+      "topic": "Speed and Distance",
+      "answer": "The answer is not 50 km/h, because the car spends more time at the slower speed.\n\nFor equal distances, average speed = 2xy / (x + y) = 2 × 60 × 40 / 100 = 48 km/h.\n\nTo verify, take the distance as 120 km. Going takes 2 hours and returning takes 3 hours, so 240 km in 5 hours is 48 km/h."
+    },
+    {
+      "question": "Fill in the blank: \"She has been working at this company ___ 2019.\" (for / since / from)",
+      "topic": "Verbal Ability",
+      "answer": "The answer is \"since\".\n\nUse \"since\" with a point in time (since 2019, since Monday) and \"for\" with a duration (for five years, for two weeks). Both are common with the present perfect continuous, \"has been working\". \"From\" needs an end point, as in \"from 2019 to 2022\".\n\nPreposition questions like this are frequent in the verbal section and are quick marks if you know the rule."
+    },
+    {
+      "question": "Write an essay on the topic: \"Will artificial intelligence create more jobs than it destroys?\"",
+      "topic": "Essay Writing",
+      "answer": "The essay is judged on structure, grammar and clarity, not on having a clever opinion. Aim for a clear four-paragraph structure within the word limit, typically 200–300 words.\n\nIntroduction: state your position in one or two sentences. For example, AI will remove some routine jobs but create new ones, provided people retrain.\n\nBody one: jobs at risk, such as data entry and basic customer support, with one concrete example.\n\nBody two: jobs created, such as AI maintenance, data labelling, and roles in sectors that grow because AI makes them cheaper.\n\nConclusion: restate the position and mention what is needed, such as reskilling.\n\nUse short sentences, avoid spelling mistakes and leave a minute to proofread."
+    }
+  ],
+  "tips": [
+    "Practise at least five timed essays before the test. Writing a structured 250 words in a fixed time is a skill of its own.",
+    "Convert averages, partnerships and mixtures into totals or units before calculating.",
+    "Learn the shortcut formulas for successive percentages and average speed; they come up often.",
+    "Draw diagrams for blood relations, directions and seating arrangements.",
+    "Revise prepositions, articles and subject-verb agreement for the verbal section.",
+    "Prepare for the coding section alongside aptitude, since it is part of the same assessment."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "google-system-design-interview",
+  "company": "Google",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Google System Design Interview Questions (2026)",
+  "description": "Google system design interview questions — web crawler, typeahead, collaborative docs, video streaming, ID generation — with model answers and trade-offs.",
+  "intro": "Google's system design interviews, usually for L4 and above, test whether you can design for very large scale while reasoning clearly about trade-offs. Interviewers care about how you handle ambiguity and how deeply you understand the components you choose.",
+  "process": [
+    "System design rounds are typically part of the loop for mid-level and senior roles.",
+    "Each round is about 45 minutes.",
+    "You start by clarifying requirements and estimating scale, then propose a high-level design.",
+    "The interviewer picks areas to go deep on, such as data storage, consistency or bottlenecks.",
+    "You're expected to discuss trade-offs and alternatives, not just one design."
+  ],
+  "questions": [
+    {
+      "question": "Design a web crawler.",
+      "topic": "System Design",
+      "answer": "Requirements: crawl billions of pages, respect robots.txt and politeness, avoid duplicates, and keep content fresh.\n\nComponents: a URL frontier holds URLs to crawl, with prioritisation and per-host queues so you never hit one site too fast. Fetcher workers download pages, using cached DNS. A parser extracts links and content. A deduplication step checks seen URLs with a Bloom filter or a distributed set, and checks content fingerprints to skip near-duplicate pages. New URLs go back into the frontier.\n\nStorage: page content in a distributed blob store, metadata in a wide-column store.\n\nScaling: partition the frontier by host hash, so each worker owns certain hosts, which also enforces politeness.\n\nFreshness: recrawl pages based on how often they change. Mention traps like infinite calendars, handled with depth and per-site limits."
+    },
+    {
+      "question": "Design search autocomplete (typeahead).",
+      "topic": "System Design",
+      "answer": "Requirements: return the top suggestions for a prefix within about 100 ms, based on popular queries, at very high request volume.\n\nData: build a trie of popular queries, where each node stores the top-K completions for that prefix, so a lookup is just walking to the prefix node. Precomputing top-K per node trades memory for very fast reads.\n\nBuilding: aggregate query logs offline, for example daily, plus a faster pipeline for trending queries. Rebuild the trie and deploy it to serving nodes.\n\nServing: shard the trie by prefix range and replicate shards. Cache very common prefixes, since short prefixes like \"a\" are requested constantly. On the client, debounce keystrokes and cache recent results.\n\nAlso mention filtering offensive suggestions and personalising by blending in the user's own history."
+    },
+    {
+      "question": "Design a collaborative document editor like Google Docs.",
+      "topic": "System Design",
+      "answer": "The core problem is concurrent edits: two users typing in the same paragraph must converge to the same document.\n\nConflict resolution: operational transformation (OT) transforms each incoming operation against concurrent ones so positions stay correct; this needs a central server to order operations. CRDTs are an alternative where every character has a unique, ordered ID, so replicas merge without a central order, which helps offline editing.\n\nArchitecture: clients hold a WebSocket to a collaboration server that owns each active document. The server orders operations, applies them, broadcasts them to other editors and appends them to an operation log. Periodic snapshots keep loading fast.\n\nPresence, such as cursors and selections, is broadcast but not stored durably.\n\nScaling: route all editors of a document to the same server using consistent hashing, with failover that rebuilds state from the latest snapshot plus the log."
+    },
+    {
+      "question": "Design a video upload and streaming platform.",
+      "topic": "System Design",
+      "answer": "Upload: clients upload to blob storage using resumable, chunked uploads via signed URLs, so app servers aren't in the data path. An upload-complete event triggers processing.\n\nProcessing: a pipeline transcodes the video into multiple resolutions and bitrates, splits it into short segments for adaptive streaming (HLS or DASH), generates thumbnails and runs content checks. This is a queue-driven workflow, since transcoding is slow and parallelisable per segment.\n\nStreaming: segments are served through a CDN close to viewers. The player switches bitrate based on network speed.\n\nMetadata such as titles, owners and processing status lives in a database, with search indexes built separately.\n\nScale considerations: most views go to a small fraction of videos, so the CDN caches popular content, while rarely watched videos are served from origin storage. View counts are aggregated asynchronously."
+    },
+    {
+      "question": "Design a system that generates unique IDs at very high scale.",
+      "topic": "System Design",
+      "answer": "Requirements: globally unique, 64-bit, roughly sortable by time, generated at millions per second without a single point of failure.\n\nA single database auto-increment is a bottleneck. UUIDs are unique but 128-bit and not time-sortable, which hurts index performance.\n\nA Snowflake-style design works well: 41 bits of milliseconds since a custom epoch, 10 bits of machine ID, and 12 bits of sequence number per millisecond. Each machine generates IDs locally with no coordination, up to 4,096 per millisecond.\n\nChallenges: machine IDs must be unique, assigned through a coordination service at startup. Clock drift is dangerous; if the clock moves backwards, the generator must wait or refuse, otherwise duplicates can occur.\n\nIDs are sortable by time, which makes them convenient as database keys."
+    },
+    {
+      "question": "Design a distributed key-value store.",
+      "topic": "System Design",
+      "answer": "Partitioning: consistent hashing spreads keys across nodes; virtual nodes balance load and make adding nodes easier.\n\nReplication: each key is stored on N nodes, for example 3. With quorums, a write waits for W acknowledgements and a read queries R replicas. If R + W > N, reads see the latest acknowledged write. Tuning R and W trades latency against consistency.\n\nConflicts: in an availability-focused design, concurrent writes can conflict; resolve with last-write-wins timestamps or vector clocks that let the application merge.\n\nFailure handling: hinted handoff stores writes for a temporarily down node; anti-entropy with Merkle trees repairs replicas that drift; gossip spreads membership information.\n\nStorage engine: a log-structured merge tree gives fast writes, with a write-ahead log for durability.\n\nExplain where the design sits on the CAP spectrum and why."
+    },
+    {
+      "question": "Design a system to count video views and show trending videos.",
+      "topic": "System Design",
+      "answer": "Writing every view directly to a database row would create hot rows for viral videos.\n\nIngestion: view events go to a partitioned stream. Stream processors aggregate counts per video in short windows and periodically write increments to storage, turning millions of writes into a few batched updates.\n\nCounting: for display, counts can be eventually consistent, a few seconds behind. Validation filters out bots and repeat views before counts become official, which is why public counts can lag.\n\nTrending: compute a score over a sliding window that favours recent growth, for example views in the last hour compared with the video's baseline. Each partition keeps a local top-K, and a final stage merges them per region.\n\nServing: store trending lists per region in a cache refreshed every few minutes."
+    },
+    {
+      "question": "Design a service that finds nearby places, like restaurants within 2 km.",
+      "topic": "System Design",
+      "answer": "Reads dominate: many searches by location, relatively few changes to places.\n\nIndexing: scanning all places by distance is too slow. Use a geospatial index: geohashes encode latitude and longitude into strings whose shared prefixes indicate proximity, or a quadtree that subdivides dense areas. S2 cells are another option.\n\nQuery: compute the cell for the user's location and its neighbouring cells, fetch candidate places from those cells, then filter by exact distance and rank by distance, rating and relevance.\n\nStorage: place details in a database; the geo index can live in memory on search servers, rebuilt periodically, with updates applied incrementally.\n\nEdge cases: searching only the user's own cell misses places just across a border, which is why neighbouring cells are included. Dense cities need smaller cells than rural areas."
+    }
+  ],
+  "tips": [
+    "Clarify requirements and constraints before designing; ambiguity is part of the test.",
+    "Do quick back-of-the-envelope estimates for traffic and storage.",
+    "Discuss trade-offs and alternatives for each major decision.",
+    "Know distributed systems fundamentals: partitioning, replication, consistency and caching.",
+    "Go deep where the interviewer leads, rather than covering everything shallowly.",
+    "Draw a clear diagram and keep it updated as the design evolves."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

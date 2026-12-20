@@ -1,0 +1,69 @@
+{
+  "slug": "phonepe-dsa-interview",
+  "company": "PhonePe",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "PhonePe DSA Interview Questions & Answers (2026)",
+  "description": "PhonePe coding interview questions — LFU cache, sliding windows, union-find, DP, heaps and greedy problems — with approaches and complexity explained.",
+  "intro": "PhonePe's problem-solving rounds are known for being rigorous: medium-to-hard problems, an expectation of optimal solutions and well-structured code. Design-flavoured problems like caches appear alongside classic algorithms.",
+  "process": [
+    "The process usually starts with an online coding test.",
+    "There are typically two problem-solving rounds, sometimes including a machine coding round.",
+    "Interviewers expect optimal complexity and production-quality code.",
+    "Experienced roles add system design and backend depth rounds.",
+    "A hiring manager round covers past work and behaviour."
+  ],
+  "questions": [
+    {
+      "question": "Design an LFU (least frequently used) cache with O(1) get and put.",
+      "topic": "Design / Hashing",
+      "answer": "Keep three structures: a map from key to (value, frequency); a map from frequency to a doubly linked list of keys with that frequency, ordered by recency; and minFreq, the lowest frequency currently present.\n\nget: if the key exists, move it from its frequency list to the list for frequency + 1. If its old list is now empty and it was minFreq, increment minFreq. Return the value.\n\nput: if the key exists, update the value and touch it like get. Otherwise, if at capacity, evict the least recent key from minFreq's list. Insert the new key with frequency 1 and set minFreq to 1.\n\nAll operations are O(1). Ties within a frequency are broken by least recent use, which is why each frequency needs an ordered list."
+    },
+    {
+      "question": "Find the longest substring you can get with all the same letter after replacing at most k characters.",
+      "topic": "Sliding Window",
+      "answer": "Use a sliding window with letter counts, tracking maxCount, the count of the most frequent letter in the window. A window is valid if its length − maxCount ≤ k, since the other letters can be replaced.\n\nExpand the right end. If the window becomes invalid, move the left end forward by one, decrementing its count. Record the best length.\n\nThis is O(n) time and O(26) space.\n\nA subtle point: maxCount doesn't need to decrease when the window shrinks. The answer only improves when maxCount grows, so a stale value never produces a wrong result. Interviewers often ask you to explain why."
+    },
+    {
+      "question": "Count the number of connected groups in a network of users, given friendship pairs.",
+      "topic": "Union-Find / Graphs",
+      "answer": "Union-find: start with each user as their own group, a count of n. For each pair, if the two users have different roots, union them and decrement the count. The remaining count is the number of groups.\n\nWith path compression and union by rank, each operation is nearly O(1), so the total is about O(n + E).\n\nDFS or BFS also works: build an adjacency list, then count how many times you start a new traversal from an unvisited node, O(n + E).\n\nUnion-find is better when pairs arrive as a stream and you need the count after each one, a common follow-up."
+    },
+    {
+      "question": "Can an array of positive integers be split into two subsets with equal sums?",
+      "topic": "Dynamic Programming",
+      "answer": "If the total is odd, it's impossible. Otherwise, the question is whether some subset sums to total / 2, a 0/1 knapsack problem.\n\nUse a boolean array dp where dp[s] means sum s is reachable, with dp[0] = true. For each number, update s from target down to the number: dp[s] = dp[s] || dp[s − num]. Iterating downward ensures each number is used at most once.\n\nTime is O(n × target) and space is O(target).\n\nFor [1, 5, 11, 5], the total is 22, the target 11, and {11} or {1, 5, 5} works. A bitset version shifts and ORs bits for a large constant-factor speed-up."
+    },
+    {
+      "question": "Rearrange a string so that no two adjacent characters are the same, or return an empty string if impossible.",
+      "topic": "Heaps / Greedy",
+      "answer": "If any character appears more than (n + 1) / 2 times, it's impossible.\n\nOtherwise, use a max-heap of (count, character). Repeatedly pop the most frequent character, append it, and hold it aside for one step: push the previously held character back if its count is still positive, then hold the current one with its count reduced.\n\nThis is O(n log k) for k distinct characters.\n\nAn O(n) alternative places the most frequent character at even indices 0, 2, 4…, then fills the remaining even and odd positions with the other characters. For \"aab\" the result is \"aba\"; for \"aaab\" it's impossible."
+    },
+    {
+      "question": "Given gas stations on a circular route with fuel available and travel costs, find the starting station that lets you complete the circuit.",
+      "topic": "Greedy",
+      "answer": "If total fuel is less than total cost, no start works.\n\nOtherwise, scan once with a running tank. Add fuel[i] − cost[i] at each station. If the tank goes negative, no station from the current start up to here can be a valid start, so set the start to i + 1 and reset the tank to 0.\n\nThe start at the end of the scan is the answer. This is O(n) time and O(1) space.\n\nThe key insight, which interviewers want explained, is why you can skip all those stations: if you ran out between start and i, starting anywhere in between only gives you less fuel at the failure point."
+    },
+    {
+      "question": "Evaluate an expression in reverse Polish notation, such as [\"2\", \"1\", \"+\", \"3\", \"*\"].",
+      "topic": "Stacks",
+      "answer": "Use a stack. For each token, if it's a number, push it. If it's an operator, pop the top two values, with the first pop being the right operand and the second the left, apply the operator and push the result. At the end, the stack holds the answer.\n\nThis is O(n) time and O(n) space.\n\nThe example evaluates as (2 + 1) × 3 = 9. Operand order matters for subtraction and division. Clarify how division should round; many versions require truncation toward zero, which differs from floor division for negative numbers in some languages, such as Python."
+    },
+    {
+      "question": "Search for a target in a matrix where each row is sorted and each row's first element is greater than the previous row's last.",
+      "topic": "Binary Search",
+      "answer": "The matrix is effectively one sorted array of m × n elements. Binary-search over indices 0 to m × n − 1, converting each mid index to a cell with row = mid / n and column = mid % n.\n\nThis is O(log(m × n)) time and O(1) space.\n\nIf instead rows and columns are only sorted individually, start at the top-right corner: move left if the value is too big, down if it's too small. That's O(m + n). Interviewers sometimes ask the second version as a follow-up, so know both."
+    }
+  ],
+  "tips": [
+    "Expect harder problems than at many companies; practise medium and hard questions.",
+    "Prepare design-style data structure problems such as LRU and LFU caches.",
+    "Explain why greedy solutions are correct, not just that they work.",
+    "Write modular, well-named code; PhonePe values code quality.",
+    "Prepare for machine coding with a focus on clean design and extensibility.",
+    "Know your complexity analysis cold."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

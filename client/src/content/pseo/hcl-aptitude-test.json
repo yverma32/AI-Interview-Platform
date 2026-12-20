@@ -1,0 +1,69 @@
+{
+  "slug": "hcl-aptitude-test",
+  "company": "HCLTech",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "HCLTech Aptitude Test Questions & Answers (2026)",
+  "description": "HCLTech aptitude test questions with worked solutions — number system, work, discounts, reasoning and computer fundamentals — for fresher hiring drives.",
+  "intro": "HCLTech's fresher assessment combines standard aptitude with computer fundamentals questions. Number system tricks, reasoning patterns and basic CS concepts like data structures and complexity all appear, so prepare beyond pure maths.",
+  "process": [
+    "Freshers typically apply through campus drives or HCLTech's careers portal.",
+    "The online test usually covers quantitative aptitude, logical reasoning and verbal ability.",
+    "Many drives also include computer fundamentals and a coding section.",
+    "Candidates who clear the test move to technical and HR interviews.",
+    "The exact sections and timings vary by drive, so check the details in your invitation."
+  ],
+  "questions": [
+    {
+      "question": "What is the unit digit of 7⁹⁵?",
+      "topic": "Number System",
+      "answer": "Powers of 7 have unit digits that repeat in a cycle of four: 7, 9, 3, 1.\n\nDivide the exponent by 4: 95 = 4 × 23 + 3, so the remainder is 3. The third digit in the cycle is 3.\n\nThe unit digit of 7⁹⁵ is 3.\n\nIf the remainder is 0, use the fourth digit in the cycle. Digits 0, 1, 5 and 6 always keep the same unit digit; 4 and 9 cycle every two; the rest cycle every four."
+    },
+    {
+      "question": "What is the smallest number that must be added to 1056 to make it divisible by 23?",
+      "topic": "Number System",
+      "answer": "Divide 1056 by 23: 23 × 45 = 1035, leaving a remainder of 21.\n\nThe next multiple of 23 is 1035 + 23 = 1058, so we need to add 1058 − 1056 = 2.\n\nIn general, the number to add is the divisor minus the remainder (23 − 21 = 2), and the number to subtract is the remainder itself (21)."
+    },
+    {
+      "question": "A and B together finish a job in 10 days. A alone takes 15 days. How long would B take alone?",
+      "topic": "Time and Work",
+      "answer": "Take the total work as 30 units, the LCM of 10 and 15. Together they do 3 units a day; A alone does 2 units a day.\n\nSo B does 3 − 2 = 1 unit a day and takes 30 days alone.\n\nUsing fractions: 1/10 − 1/15 = 3/30 − 2/30 = 1/30, giving the same 30 days."
+    },
+    {
+      "question": "What single discount is equivalent to two successive discounts of 10% and 20%?",
+      "topic": "Discounts",
+      "answer": "Start with 100. After 10% off it is 90; after a further 20% off it is 72. The total discount is 28%.\n\nThe formula for two successive discounts is a + b − ab/100 = 10 + 20 − 2 = 28%.\n\nThe order doesn't matter: 20% then 10% also gives 28%. The common wrong answer is 30%, from simply adding the two."
+    },
+    {
+      "question": "Which data structure is used to implement breadth-first search?",
+      "topic": "Computer Fundamentals",
+      "answer": "A queue.\n\nBFS visits nodes level by level. It starts by adding the source to a queue, then repeatedly removes the front node, visits it, and adds its unvisited neighbours to the back. The first-in, first-out order guarantees that closer nodes are processed before farther ones, which is also why BFS finds the shortest path in an unweighted graph.\n\nDepth-first search, by contrast, uses a stack, either explicitly or through recursion."
+    },
+    {
+      "question": "What is the time complexity of binary search on a sorted array of n elements?",
+      "topic": "Computer Fundamentals",
+      "answer": "O(log n).\n\nEach comparison halves the search range, so after k steps the range is n / 2ᵏ. The search ends when the range reaches 1, which happens after log₂ n steps. For a million elements, that is about 20 comparisons.\n\nBinary search only works on sorted data. Related MCQs often ask about linear search (O(n)), bubble sort (O(n²)) and merge sort (O(n log n))."
+    },
+    {
+      "question": "Find the odd one out: 8, 27, 64, 100, 125.",
+      "topic": "Logical Reasoning",
+      "answer": "The answer is 100.\n\n8 = 2³, 27 = 3³, 64 = 4³ and 125 = 5³ are all perfect cubes. 100 is a perfect square (10²) but not a cube.\n\nFor odd-one-out questions with numbers, check squares, cubes, primes, even/odd, and digit sums. Knowing squares up to 30 and cubes up to 15 by heart makes these quick."
+    },
+    {
+      "question": "If MONKEY is coded as XDJMNL, how is TIGER coded?",
+      "topic": "Coding-Decoding",
+      "answer": "Reverse MONKEY to get YEKNOM, then move each letter one step back: Y→X, E→D, K→J, N→M, O→N, M→L, giving XDJMNL. So the rule is reverse the word, then shift each letter back by one.\n\nApplying it to TIGER: reversed it is REGIT, and shifting back gives Q, D, F, H, S.\n\nThe code is QDFHS.\n\nWhen a simple shift doesn't match, check whether the word has been reversed first. That is a very common twist."
+    }
+  ],
+  "tips": [
+    "Learn unit digit cycles and divisibility shortcuts for number system questions.",
+    "Revise computer fundamentals: data structures, complexity, OS and networking basics.",
+    "Use the LCM method for time and work questions.",
+    "For coding-decoding, check reversals and alternate shifts if a simple shift fails.",
+    "Practise with a timer to build speed across sections.",
+    "Check your drive's exact test pattern, as HCLTech's sections vary between drives."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

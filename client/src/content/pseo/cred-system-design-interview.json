@@ -1,0 +1,69 @@
+{
+  "slug": "cred-system-design-interview",
+  "company": "CRED",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "CRED System Design Interview Questions (2026)",
+  "description": "CRED system design questions — card bill payments, reward coins, due date reminders, referrals, rent payments and fair jackpots — with model answers.",
+  "intro": "CRED's system design questions focus on fintech products for credit card users: bill payments, rewards, reminders and member experiences. Interviewers look for correct money handling, thoughtful user experience and well-reasoned trade-offs.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often relate to CRED's products, such as bill payments and rewards.",
+    "Expect deep dives on correctness, fraud and scale.",
+    "Low-level design or machine coding may be a separate round."
+  ],
+  "questions": [
+    {
+      "question": "Design a credit card bill payment system.",
+      "topic": "System Design",
+      "answer": "Card management: users add cards; the system verifies ownership and stores tokens or references, never raw card numbers.\n\nBill fetch: fetch outstanding amounts and due dates from issuers via BBPS or issuer integrations, refreshed periodically and on demand.\n\nPayment: the user pays via UPI or netbanking; the system collects the money, then pays the issuer. A state machine tracks each payment: initiated, collected, sent, confirmed, refunded. Idempotency keys and unique issuer references prevent double payments.\n\nFailures: issuer timeouts leave payments pending, resolved by status checks. If the issuer confirmation fails permanently, refund automatically.\n\nNotifications: confirm when the issuer acknowledges payment.\n\nScale: payment volumes spike near common due dates and salary days, so plan capacity, and reconcile with issuers daily."
+    },
+    {
+      "question": "Design a reward coins system where users earn coins for payments and spend them on rewards.",
+      "topic": "System Design",
+      "answer": "Ledger: treat coins like money. Every earn, spend, expiry and reversal is an immutable ledger entry, with a balance maintained in the same transaction.\n\nEarning: payment success events trigger coin grants based on rules, such as one coin per rupee paid. Grants are idempotent per payment, and are reversed if the payment is refunded.\n\nSpending: redeeming coins debits the balance atomically, failing if insufficient, then fulfils the reward. If fulfilment fails, reverse the debit.\n\nExpiry: if coins expire, track grants in batches with expiry dates, and spend the oldest first.\n\nScale and fraud: shard by user, and watch for farming patterns, such as paying and refunding repeatedly to earn coins.\n\nKeep the economics visible: the total value of outstanding coins is a financial liability that finance needs to track."
+    },
+    {
+      "question": "Design a system that reminds users before their credit card bills are due.",
+      "topic": "System Design",
+      "answer": "Data sources: due dates come from issuer bill fetches or, with permission, from parsing statement emails or SMS. Parsing needs per-issuer templates and confidence checks, with a fallback to asking the user.\n\nStorage: for each card, store the statement date, due date, amount due and payment status.\n\nScheduling: compute reminder times, such as five days, two days and on the due date, and schedule them in a job scheduler. Cancel remaining reminders when the bill is paid.\n\nDelivery: push notifications, with SMS or email for important reminders, respecting quiet hours and user preferences.\n\nAccuracy matters: reminding a user who already paid erodes trust, so refresh the bill status before sending.\n\nTrack how reminders affect on-time payments to tune timing."
+    },
+    {
+      "question": "Design a referral programme that rewards both the referrer and the new user.",
+      "topic": "System Design",
+      "answer": "Links: each user gets a unique referral code or link, ideally a signed or hard-to-guess token. Deep links carry the code through app installation via attribution tools.\n\nAttribution: when a new user signs up with a code, record the referral relationship. Rewards are granted only when the new user completes a qualifying action, such as their first bill payment, not just at signup.\n\nRewards: grant rewards to both users idempotently per referral, through the rewards ledger.\n\nFraud: referral programmes attract abuse, such as fake accounts and self-referrals. Use device fingerprinting, KYC checks, limits per referrer and delays before rewards are released.\n\nAnalytics: track funnel conversion from link click to qualifying action, and the cost per acquired user."
+    },
+    {
+      "question": "Design rent payments using a credit card, where the landlord receives money in their bank account.",
+      "topic": "System Design",
+      "answer": "Flow: the tenant adds the landlord's bank account or UPI ID, then pays with a credit card; the platform collects the card payment, including a fee, and pays out to the landlord.\n\nVerification: verify the landlord's bank account, for example with a penny-drop check that confirms the account holder's name, and collect required details for compliance.\n\nCollection: process the card payment through a payment gateway. The payment is only considered complete once captured.\n\nPayout: queue the payout via IMPS, NEFT or UPI with an idempotent reference, checking status before any retry. Show the tenant the payout status and expected arrival time.\n\nRisk: card-funded transfers attract misuse, so monitor patterns like paying the same account from many cards, and enforce limits.\n\nReconcile collections against payouts daily."
+    },
+    {
+      "question": "Design a jackpot or spin-the-wheel feature with fair odds and a fixed budget.",
+      "topic": "System Design",
+      "answer": "Outcome generation: decide outcomes on the server using a secure random generator, never on the client. The client only animates the result it receives.\n\nOdds and budget: each campaign has a prize table with probabilities and quantity limits. Draw from the weighted distribution; if a prize's stock is exhausted (tracked with atomic counters), redistribute its probability to remaining prizes, typically low-value ones.\n\nFairness and audit: log every draw with the user, timestamp, odds at that moment and the outcome. This supports audits and complaints.\n\nIdempotency: each spin has a unique ID, so retries return the same outcome rather than drawing again.\n\nAbuse: limit spins per user, and require spins to be earned through genuine actions. Monitor payout rates against expected odds in real time."
+    },
+    {
+      "question": "Design a credit score check that users can refresh periodically.",
+      "topic": "System Design",
+      "answer": "Integration: credit scores come from credit bureaus via APIs, requiring user consent and identity details. Each request may cost money and bureaus enforce rate limits.\n\nFlow: the user consents, the system requests the report, stores the score and key report details encrypted, and shows insights such as payment history and credit utilisation.\n\nRefresh policy: allow refreshes at a limited frequency, such as monthly, to control costs, and cache the last report for display.\n\nPrivacy: credit reports are highly sensitive. Encrypt them, restrict access, keep consent records, and let users delete their data.\n\nReliability: bureau APIs can be slow or fail, so process requests asynchronously and notify the user when the report is ready. Handle identity mismatches with clear guidance."
+    },
+    {
+      "question": "Design an in-app notifications inbox.",
+      "topic": "System Design",
+      "answer": "Requirements: users see a list of notifications (payment confirmations, offers, reminders) with unread counts; notifications can be marked read or deleted.\n\nStorage: notifications partitioned by user ID, sorted by time, with fields for type, content, deep link, read status and expiry. A wide-column store or a relational table with an index on (user_id, created_at) works.\n\nWrites: services publish notification events; an inbox service writes entries and also triggers push notifications if appropriate.\n\nReads: cursor-based pagination; cache the unread count per user and update it on new notifications and when items are read.\n\nBroadcast notifications, such as an offer for millions of users, shouldn't create millions of rows at once; store them once and merge them into each user's inbox at read time, with per-user read status.\n\nExpire old notifications automatically."
+    }
+  ],
+  "tips": [
+    "Treat any points or coins as money, with a ledger and idempotency.",
+    "Design payment flows with clear states, retries and refunds.",
+    "Consider fraud in every reward or referral feature.",
+    "Handle sensitive data such as credit reports with care and explicit consent.",
+    "Think about user trust: accurate reminders, fair odds and clear statuses.",
+    "Explain trade-offs and assumptions clearly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

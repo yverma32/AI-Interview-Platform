@@ -1,0 +1,69 @@
+{
+  "slug": "meta-system-design-interview",
+  "company": "Meta",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Meta System Design Interview Questions (2026)",
+  "description": "Meta system design interview questions — news feed, Instagram, live comments, ad click aggregation and nearby friends — with model answers and trade-offs.",
+  "intro": "Meta's system design interviews revolve around social products at enormous scale: feeds, media, messaging and real-time interactions. Interviewers expect you to handle fan-out, hot spots and huge read volumes, and to justify each trade-off.",
+  "process": [
+    "System design is typically part of the onsite loop for experienced engineers.",
+    "Some candidates get a product architecture interview instead, which focuses more on APIs and data models.",
+    "Each round lasts around 45 minutes.",
+    "You're expected to clarify requirements, estimate scale, design the system and go deep on bottlenecks.",
+    "Interviewers often push on scale-related edge cases, such as celebrities with millions of followers."
+  ],
+  "questions": [
+    {
+      "question": "Design a news feed.",
+      "topic": "System Design",
+      "answer": "Requirements: users see recent posts from friends and pages, ranked, with low latency; posting should feel instant.\n\nFan-out on write: when a user posts, push the post ID into each follower's precomputed feed in a cache. Reads are fast, but a celebrity with millions of followers makes writes very expensive.\n\nFan-out on read: build the feed at read time by pulling recent posts from everyone the user follows. Writes are cheap, reads are slow.\n\nHybrid: fan out on write for most users, and merge posts from celebrities at read time. This is the standard answer.\n\nRanking: fetch a few hundred candidates, then rank them with a model using signals like relationship strength, engagement and recency.\n\nStorage: posts in a sharded database, feeds in a cache as lists of post IDs, media on a CDN. Paginate with cursors."
+    },
+    {
+      "question": "Design Instagram's photo upload and feed.",
+      "topic": "System Design",
+      "answer": "Upload: clients upload photos directly to blob storage using signed URLs. An upload event triggers processing: resizing into several sizes, compression, and content safety checks. Once processed, the post becomes visible.\n\nMetadata: posts, users, follows, likes and comments live in sharded databases; the follow graph is often stored in a dedicated graph or key-value service optimised for \"who follows whom\" lookups.\n\nFeed: same hybrid fan-out approach as a news feed, storing post IDs in per-user feed caches.\n\nServing images: all images are served through a CDN, with the right size picked for each device.\n\nScale considerations: storage grows constantly, so older, rarely viewed images can move to cheaper storage tiers. Like counts on popular posts are hot keys, so use sharded counters."
+    },
+    {
+      "question": "Design live comments for a live video stream.",
+      "topic": "System Design",
+      "answer": "Requirements: viewers see new comments within a second or two; a popular stream can have millions of viewers and thousands of comments per second.\n\nWriting: comments go through an API to a store partitioned by stream ID, and are published to a pub/sub system on a topic for that stream.\n\nDelivery: viewers hold a persistent connection, via WebSockets or server-sent events, to edge servers. Each edge server subscribes to the topics of streams its viewers are watching, and fans comments out locally. This means a comment is sent once per edge server, not once per viewer.\n\nScale: for huge streams, showing every comment is pointless and overwhelming, so sample comments, prioritising friends' and verified accounts', and rate-limit what each client receives.\n\nModeration filters run before publishing, and late joiners load the recent comments from storage."
+    },
+    {
+      "question": "Design an ad click aggregation system.",
+      "topic": "System Design",
+      "answer": "Requirements: count clicks per ad per minute for billing and dashboards, at very high volume, accurately, with fraud filtering.\n\nIngestion: click events are logged and sent to a durable, partitioned stream, partitioned by ad ID.\n\nAggregation: a stream processor counts clicks per ad in one-minute windows, handling late events with watermarks, and writes results to an analytics database.\n\nAccuracy: billing needs exactly-once results. Deduplicate clicks using a click ID, use the processor's checkpointing, and make writes idempotent. A daily batch job recomputes counts from raw logs to reconcile any differences.\n\nHot ads: a very popular ad can overload one partition, so split its key into sub-keys and combine them later.\n\nFraud: filter bots and repeated clicks before counting for billing."
+    },
+    {
+      "question": "Design a nearby friends feature.",
+      "topic": "System Design",
+      "answer": "Requirements: opted-in users see which friends are within a few kilometres, updated every 30 seconds or so; location is sensitive data.\n\nLocation updates: clients send location periodically to a location service, which stores the latest location per user in an in-memory store with a TTL. History isn't stored by default, for privacy.\n\nMatching: for each update, look up the user's opted-in friends and compute distances to their latest locations. Friends lists are typically a few hundred, so this is manageable.\n\nPushing updates: use a pub/sub channel per user. Each user subscribes to their friends' channels, and when a friend's location update arrives, the client or server checks the distance.\n\nScale: millions of updates per minute means the location store and pub/sub must be sharded by user ID.\n\nPrivacy: strict opt-in, the ability to hide from specific friends, and coarse location where possible."
+    },
+    {
+      "question": "Design a like counter for posts that can receive millions of likes.",
+      "topic": "System Design",
+      "answer": "Requirements: record who liked what (to show \"liked by you\" and prevent double likes), show counts quickly, and handle viral posts.\n\nStorage: a likes table keyed by (post ID, user ID) makes each like idempotent and supports unliking.\n\nCounts: counting rows on every read is too slow. Keep a separate counter per post. For viral posts, a single counter row becomes a write hot spot, so use sharded counters: N counter rows per post, each like incrementing a random shard, and reads summing the shards. Cache the total.\n\nAsync updates: likes can be written to a queue and counters updated in batches, so counts may lag by a few seconds, which is acceptable.\n\nReconciliation: periodically recompute counts from the likes table to fix drift.\n\nFor showing which friends liked a post, intersect the likes with the viewer's friend list."
+    },
+    {
+      "question": "Design message delivery and read receipts for a messaging app.",
+      "topic": "System Design",
+      "answer": "Requirements: one-to-one and group messages, delivered in order, with sent, delivered and read status, and offline support.\n\nConnections: clients keep a persistent connection to chat servers. A session service tracks which server each user is connected to.\n\nSending: the sender's server persists the message to a store partitioned by conversation ID, with a per-conversation sequence number for ordering, then acknowledges it as sent. It routes the message to the recipient's server if they're online; otherwise it triggers a push notification, and the message is fetched on reconnect.\n\nReceipts: the recipient's client acknowledges delivery and, later, reading; these status updates travel back to the sender like small messages. In groups, track the latest message each member has read, rather than a status per message per member.\n\nClients deduplicate using message IDs, since retries can cause duplicates."
+    },
+    {
+      "question": "Design a content moderation pipeline.",
+      "topic": "System Design",
+      "answer": "Requirements: check posts, comments and images for harmful content quickly, at huge volume, with human review for uncertain cases and a way to appeal.\n\nPipeline: new content publishes an event. Fast checks run synchronously or within seconds: hash matching against known harmful content, and lightweight classifiers. High-confidence violations are blocked immediately.\n\nDeeper ML models run asynchronously and produce scores. Content above a threshold is removed or hidden; uncertain content goes to a human review queue, prioritised by severity and reach, since a viral post matters more than one with no views.\n\nFeedback: reviewer decisions are logged and used to retrain models.\n\nOther concerns: user reports feed into the same queue, decisions are audited, users can appeal, and policies differ by region. Discuss the trade-off between false positives and false negatives."
+    }
+  ],
+  "tips": [
+    "Master the fan-out-on-write versus fan-out-on-read trade-off; it appears in many Meta questions.",
+    "Plan for hot spots such as celebrity accounts and viral posts.",
+    "Know real-time delivery building blocks: WebSockets, pub/sub and edge servers.",
+    "Estimate scale early; Meta-scale numbers change design choices.",
+    "Discuss privacy and abuse where relevant, since they matter for social products.",
+    "Prepare for product architecture questions focused on APIs and data models."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

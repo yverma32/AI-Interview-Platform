@@ -1,0 +1,69 @@
+{
+  "slug": "accenture-technical-interview",
+  "company": "Accenture",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Accenture Technical Interview Questions & Answers (2026)",
+  "description": "Accenture technical interview questions for freshers on Java, OOP, SQL, Agile, SDLC, APIs and cloud, with model answers you can practise out loud.",
+  "intro": "Accenture's interview for freshers usually mixes technical and HR questions in one conversation. The technical part focuses on fundamentals, your project, and how software is delivered in practice, including Agile and cloud.",
+  "process": [
+    "Candidates who clear the online assessments are invited to an interview, typically online.",
+    "It usually lasts 20–40 minutes with technical and HR questions combined.",
+    "Expect questions on your project, one programming language, OOP, databases and software development practices.",
+    "Interviewers often ask about cloud, Agile and APIs, reflecting the kind of project work Accenture does.",
+    "Your communication is assessed throughout, not only in HR questions."
+  ],
+  "questions": [
+    {
+      "question": "What is Agile, and how is Scrum different from Waterfall?",
+      "topic": "Software Development",
+      "answer": "Agile is an approach to building software in short iterations, delivering working pieces frequently and adapting to feedback, instead of planning everything up front.\n\nScrum is a popular Agile framework. Work is done in sprints, usually two weeks long. Each sprint starts with planning, has a short daily stand-up, and ends with a review of what was built and a retrospective on how to improve. The roles are the product owner, who prioritises the backlog, the Scrum Master, who removes obstacles, and the development team.\n\nWaterfall runs in fixed sequential phases: requirements, design, build, test, deploy. It works when requirements are stable but adapts poorly to change, because testing and user feedback come at the end."
+    },
+    {
+      "question": "Explain the phases of the SDLC.",
+      "topic": "Software Development",
+      "answer": "The Software Development Life Cycle describes the stages of building software.\n\nRequirement gathering and analysis: understand what the client needs and document it. Design: decide the architecture, database and interfaces. Implementation: write the code. Testing: verify it works through unit, integration, system and user acceptance testing. Deployment: release it to production. Maintenance: fix bugs, make improvements and support users.\n\nIn Waterfall these phases happen once, in order. In Agile, they repeat in small cycles every sprint. Mentioning that difference shows you understand how the SDLC is applied in real projects."
+    },
+    {
+      "question": "What is the difference between checked and unchecked exceptions in Java?",
+      "topic": "Java",
+      "answer": "Checked exceptions are checked at compile time. If a method can throw one, it must either catch it or declare it with throws. Examples are IOException and SQLException, which represent conditions a program should reasonably expect and recover from, such as a missing file.\n\nUnchecked exceptions extend RuntimeException and are not checked by the compiler. Examples are NullPointerException, ArrayIndexOutOfBoundsException and ArithmeticException. They usually indicate programming bugs that should be fixed rather than caught.\n\nErrors, such as OutOfMemoryError, are a separate category that applications generally should not try to handle. Using try-with-resources for files and connections is a good practice to mention."
+    },
+    {
+      "question": "What is a REST API?",
+      "topic": "Web Development",
+      "answer": "A REST API lets clients interact with a server over HTTP using resources identified by URLs. Each resource, such as /users/42, is manipulated with standard HTTP methods: GET to read, POST to create, PUT or PATCH to update, and DELETE to remove.\n\nREST APIs are stateless: each request carries everything the server needs, such as an authentication token, so the server doesn't store session state between requests. Responses use status codes, like 200 for success, 201 for created, 404 for not found and 500 for server errors, and data is usually exchanged as JSON.\n\nIn my project, the React frontend called a Spring Boot REST API to fetch and save appointments, which is a typical example."
+    },
+    {
+      "question": "What is the difference between public, private and hybrid cloud?",
+      "topic": "Cloud",
+      "answer": "A public cloud is run by a provider such as AWS, Azure or Google Cloud and shared by many customers. You pay for what you use and can scale quickly, without owning hardware.\n\nA private cloud is used by one organisation, either in its own data centre or hosted by a provider. It gives more control and can help with strict security or regulatory requirements, but it costs more and scales less easily.\n\nA hybrid cloud combines both. For example, a bank might keep sensitive customer data in a private cloud while running its public website and analytics on a public cloud. Many large enterprises use hybrid or multi-cloud setups."
+    },
+    {
+      "question": "What is a stored procedure, and why use one?",
+      "topic": "SQL",
+      "answer": "A stored procedure is a named set of SQL statements saved in the database that you can call with parameters, like a function.\n\nThe benefits are reuse, since logic is written once and called by many applications; performance, since the database can cache the execution plan and fewer round trips are needed; and security, since users can be given permission to run a procedure without direct access to the tables, which also helps prevent SQL injection when parameters are used properly.\n\nThe downsides are that business logic in the database is harder to version, test and move between database vendors, so many teams keep most logic in application code."
+    },
+    {
+      "question": "What is the difference between a compiler and an interpreter?",
+      "topic": "Programming Fundamentals",
+      "answer": "A compiler translates the whole program into machine code before it runs. The result is an executable that runs fast, and many errors are caught at compile time. C and C++ are typically compiled.\n\nAn interpreter reads and executes the program line by line at runtime. It starts faster and is convenient for development, but generally runs slower, and some errors only appear when that line executes. Python is typically interpreted.\n\nJava sits in between: it is compiled into bytecode, which the Java Virtual Machine then interprets and also compiles to machine code at runtime using a just-in-time compiler."
+    },
+    {
+      "question": "Explain your final-year project. What technologies did you use and why?",
+      "topic": "Project",
+      "answer": "Structure the answer as problem, solution, your role, and one technical decision.\n\n\"We built an expense-sharing app for hostel roommates, because splitting bills on paper caused arguments. It's a React frontend with a Node.js and Express backend and a MongoDB database, deployed on AWS. I built the backend APIs and the logic that simplifies debts, so if A owes B and B owes C, the app suggests A pays C directly.\n\nWe chose MongoDB because expenses had flexible fields, but in hindsight a relational database would have made the balance calculations and reports easier, since the data is very relational.\"\n\nAdmitting a decision you'd change shows maturity, and interviewers often probe it."
+    }
+  ],
+  "tips": [
+    "Learn how software is delivered in practice: Agile, Scrum, SDLC and the role of testing. Accenture interviewers ask about it often.",
+    "Know cloud basics, including service models and deployment models.",
+    "Be solid on one language and on SQL fundamentals.",
+    "Prepare your project explanation, including one decision you would make differently.",
+    "Communicate clearly; your English and structure are being assessed throughout the interview.",
+    "Be ready for HR questions in the same conversation."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "zomato-system-design-interview",
+  "company": "Zomato",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "Zomato System Design Interview Questions (2026)",
+  "description": "Zomato system design questions — table reservations, restaurant search, group orders, event ticketing, membership benefits and refunds — with model answers.",
+  "intro": "Zomato's system design questions cover the wider restaurant ecosystem: discovery and search, dining reservations, live events, membership programmes and the order lifecycle. Interviewers look for practical designs with clear consistency and scaling decisions.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems are often drawn from Zomato's products, such as dining, delivery and events.",
+    "You're expected to define requirements, propose an architecture and dive into the hardest parts.",
+    "Trade-offs, failure handling and scale estimates are important."
+  ],
+  "questions": [
+    {
+      "question": "Design a table reservation system for restaurants.",
+      "topic": "System Design",
+      "answer": "Requirements: users see available time slots for a party size and book them; restaurants manage table capacity; no double bookings.\n\nData: restaurants define tables (with sizes) or simpler capacity per time slot. Bookings reference a restaurant, slot, party size and status.\n\nAvailability: compute available slots from capacity minus confirmed and held bookings, cached per restaurant and day, invalidated on any booking change.\n\nBooking: holding a slot during checkout needs an atomic check, such as a conditional update on the slot's remaining capacity, or a row lock per restaurant slot. Holds expire after a few minutes.\n\nIntegration: some restaurants use their own systems, so sync through APIs and reconcile regularly.\n\nAlso: reminders, cancellations releasing capacity, and no-show tracking."
+    },
+    {
+      "question": "Design restaurant search with filters like cuisine, cost for two, rating and \"open now\".",
+      "topic": "System Design",
+      "answer": "Index: restaurants are indexed in a search engine with text fields (name, cuisines, popular dishes) and structured fields for filters (cost, rating, location as a geo point, opening hours).\n\nQuery: combine full-text matching with typo tolerance and synonyms (\"biryani\" and \"biriyani\"), apply filters as fast filter clauses, and restrict by geo distance or serviceable area.\n\n\"Open now\" is tricky because of time zones, split shifts and temporary closures; store opening hours as structured intervals and filter against the current local time, with live status overrides.\n\nRanking: blend text relevance with distance, ratings, popularity, personalisation and paid promotions.\n\nUpdates flow from the restaurant database through events into the index. Cache popular searches per area."
+    },
+    {
+      "question": "Design group ordering, where friends add items to a shared cart.",
+      "topic": "System Design",
+      "answer": "Requirements: a host creates a group cart for one restaurant and shares a link; members add items in real time; the host checks out; optionally, costs are split.\n\nData: a group cart with host, restaurant, status (open, locked, ordered) and items, each tagged with the member who added it.\n\nReal-time sync: members connect via WebSockets and receive updates whenever an item changes. Each change carries a version number so clients apply updates in order and detect conflicts.\n\nLocking: when the host proceeds to checkout, the cart is locked so prices and items can't change during payment.\n\nValidation: re-check item availability and prices at checkout.\n\nSplitting: compute each member's share including a fair portion of fees and taxes, and send payment requests via UPI or a wallet."
+    },
+    {
+      "question": "Design a ticketing system for a large live music event.",
+      "topic": "System Design",
+      "answer": "Requirements: tickets go on sale at a fixed time; demand far exceeds supply; tiers or seats are limited; no overselling; no bots.\n\nSpike handling: put a virtual queue in front of the sale that admits users at a rate the backend can handle, and serve event pages from a CDN.\n\nInventory: for general admission tiers, use an atomic counter per tier in Redis. For assigned seats, hold seats with a short-lived reservation keyed by seat ID, using an atomic set-if-not-exists with a TTL.\n\nCheckout: users have a few minutes to pay; unpaid holds expire and return to the pool. Orders are created asynchronously after payment confirmation, with idempotency.\n\nAnti-abuse: per-user limits, CAPTCHA, device fingerprinting.\n\nTickets are issued as signed QR codes, validated at entry by scanners that work offline."
+    },
+    {
+      "question": "Design a membership programme that gives members discounts and free delivery.",
+      "topic": "System Design",
+      "answer": "Requirements: users buy a membership for a period; benefits apply automatically at checkout; restaurants and the company share costs according to agreements.\n\nMembership service: stores memberships with plan, start and end dates and status, and handles purchase, renewal, cancellation and refunds. Membership status is cached because it's checked on every cart.\n\nBenefit evaluation: the pricing service asks whether the user is an active member and which benefits apply for this restaurant and order (minimum order value, participating restaurants), then applies them alongside other offers with clear stacking rules.\n\nAccounting: record each benefit applied with its cost split, for settlement with restaurants.\n\nAbuse: limit sharing of accounts and detect unusual usage patterns. Track the programme's economics, such as order frequency for members versus non-members."
+    },
+    {
+      "question": "Design the cancellation and refund workflow for food orders.",
+      "topic": "System Design",
+      "answer": "Rules: whether a cancellation is allowed and how much is refunded depends on the order state. Before the restaurant accepts, a full refund; after food is prepared, a partial or no refund unless the fault is the restaurant's or the delivery's.\n\nWorkflow: a cancellation request triggers a policy engine that decides eligibility and amount based on state, reason and responsibility. The order moves to cancelled, and compensating actions run: stop restaurant preparation, release or reassign the delivery partner, and issue the refund.\n\nRefunds: the payment service refunds to the original method, or instantly to a wallet if the user chooses. Refunds are idempotent per order, and their status is tracked until the bank confirms.\n\nAccountability: record who bears the cost (restaurant, delivery, platform) for settlements.\n\nFraud: track abuse patterns such as frequent refund claims."
+    },
+    {
+      "question": "Design a personalised home feed of dishes and restaurants.",
+      "topic": "System Design",
+      "answer": "Candidate generation: gather a few hundred candidates from several sources: restaurants the user ordered from before, popular dishes nearby, restaurants similar to past orders, new restaurants and promotions. All candidates must be serviceable and open.\n\nRanking: a model scores candidates using user features (cuisine preferences, price range, ordering times), item features (rating, delivery time, popularity) and context (time of day, weather, day of week).\n\nServing: feature lookups must be fast, so user features live in a low-latency store, updated from recent activity. The ranked feed can be cached briefly per user.\n\nDiversity: avoid showing ten biryani places in a row; mix cuisines and types.\n\nMeasure success with experiments on click-through and order conversion, not just clicks."
+    },
+    {
+      "question": "Design a sales analytics dashboard for restaurant partners.",
+      "topic": "System Design",
+      "answer": "Requirements: restaurants see orders, revenue, popular items, ratings and trends by hour, day and month, with data no more than a few minutes old.\n\nPipeline: order and rating events flow into a stream. A stream processor computes near real-time aggregates, such as orders per restaurant per hour, and writes them to an analytical store.\n\nStorage: a columnar OLAP database such as ClickHouse or Druid suits aggregation queries over large volumes, with data partitioned by date and restaurant.\n\nServing: dashboard queries hit pre-aggregated tables for speed, and cache common views. Daily batch jobs recompute data from the source of truth to correct late or duplicated events.\n\nAccess control: each restaurant must see only its own data, enforced in the query layer. Export features may run as asynchronous jobs."
+    }
+  ],
+  "tips": [
+    "Practise designs with limited inventory: reservations, tickets and flash sales.",
+    "Know real-time sync patterns for collaborative features like group carts.",
+    "Understand search and ranking systems at a practical level.",
+    "Model workflows such as refunds with clear state machines and compensations.",
+    "Separate transactional stores from analytical ones.",
+    "State assumptions and trade-offs clearly."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

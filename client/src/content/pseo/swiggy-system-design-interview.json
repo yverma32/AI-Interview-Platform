@@ -1,0 +1,69 @@
+{
+  "slug": "swiggy-system-design-interview",
+  "company": "Swiggy",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "Swiggy System Design Interview Questions (2026)",
+  "description": "Swiggy system design questions — food delivery flow, delivery partner assignment, live tracking, ETA, surge pricing and quick commerce — with model answers.",
+  "intro": "Swiggy's system design round is rooted in hyperlocal logistics: matching orders, restaurants and delivery partners in real time across a city. Interviewers look for designs that handle location data, real-time updates and sharp demand peaks.",
+  "process": [
+    "System design rounds are standard for SDE2 and above.",
+    "Each round typically lasts about an hour.",
+    "Problems are often drawn from food delivery and quick commerce.",
+    "Expect deep dives on real-time location, matching, consistency and scale.",
+    "Low-level design may be tested in a separate round."
+  ],
+  "questions": [
+    {
+      "question": "Design the end-to-end order flow for a food delivery app.",
+      "topic": "System Design",
+      "answer": "Flow: the user browses restaurants, builds a cart and places an order; payment is taken; the restaurant accepts; a delivery partner is assigned; the order is picked up and delivered.\n\nServices: catalogue and search for restaurants and menus; cart; order service with a state machine (placed, accepted, preparing, picked up, delivered, cancelled); payment service; restaurant service with a partner app to accept orders; delivery assignment; tracking; notifications.\n\nCoordination: an orchestrated saga drives the order: payment first, then restaurant acceptance with a timeout, refunding if the restaurant rejects or doesn't respond.\n\nEvents: each state change is published so tracking, notifications and analytics react independently.\n\nScale: order traffic peaks at mealtimes, so scale services ahead of time, and cache menus heavily since they're read far more than written."
+    },
+    {
+      "question": "Design the delivery partner assignment system.",
+      "topic": "System Design",
+      "answer": "Goal: assign each order to a partner who can reach the restaurant around when the food is ready, while keeping partners busy and delivery times low.\n\nInputs: partners' live locations and status (idle, on a delivery, about to finish), restaurants' preparation time estimates, and travel time estimates.\n\nMatching: assigning greedily to the nearest idle partner works but isn't optimal. Batching orders over a short window, say 30 seconds, per area and solving an assignment problem gives better results overall. Partners finishing a nearby delivery are also candidates, and orders from the same restaurant can be batched to one partner.\n\nScale: partition by city zone, so matching runs independently per zone on recent location data held in memory.\n\nHandling rejections: if a partner rejects or doesn't respond, reassign quickly, tracking acceptance rates."
+    },
+    {
+      "question": "Design live order tracking that shows the delivery partner moving on the map.",
+      "topic": "System Design",
+      "answer": "Location ingestion: the partner app sends GPS updates every few seconds to a location service. With hundreds of thousands of active partners, that's a high write rate, so store only the latest location per partner in an in-memory store, and write history asynchronously for analytics.\n\nDelivery to customers: the customer app opens a WebSocket for an active order. The tracking service subscribes to the assigned partner's location channel and pushes updates to the customer.\n\nSmoothing: GPS is noisy, so snap locations to roads and interpolate movement on the client for a smooth animation.\n\nEfficiency: only customers with an active order need updates, and the app can reduce update frequency when in the background.\n\nShow the ETA alongside, recomputed as the partner moves."
+    },
+    {
+      "question": "Design restaurant discovery: show restaurants that are open and deliver to the user's location.",
+      "topic": "System Design",
+      "answer": "Serviceability: each restaurant delivers within an area, often a radius or polygon that changes with demand and rain. Precompute serviceability per geographic cell, such as a geohash, and refresh it as conditions change.\n\nQuery: from the user's location, find their cell and fetch candidate restaurants serviceable there. Filter by open status and current availability, such as kitchens temporarily closed due to load, then rank.\n\nRanking: combine distance, delivery time, ratings, popularity, personalisation and promotions.\n\nScale: the listing page is one of the most requested pages, so cache results per cell for short periods and personalise on top. Restaurant status changes, such as closing early, must propagate quickly by invalidating the relevant caches."
+    },
+    {
+      "question": "Design an ETA prediction system.",
+      "topic": "System Design",
+      "answer": "The ETA has three parts: food preparation time, the partner's travel time to the restaurant, and travel time to the customer.\n\nModels: train machine learning models on historical orders, using features like restaurant, dish types, time of day, current kitchen load, weather and road traffic. Travel times use routing on a road graph with live traffic speeds.\n\nServing: ETAs are needed at browse time for many restaurants at once, and at order time for one order, so cache precomputed estimates for common routes and keep the model service fast.\n\nUpdates: recompute the ETA as the order progresses, using real events such as the restaurant marking food ready and the partner's location.\n\nMeasure accuracy and bias: underestimating annoys customers more than overestimating slightly, so tune for that."
+    },
+    {
+      "question": "Design surge pricing for delivery fees.",
+      "topic": "System Design",
+      "answer": "Goal: when demand outstrips available partners in an area, raise delivery fees to balance demand and pay partners more to come online.\n\nSignals: per zone and time window, count incoming orders, available partners and expected wait times, computed by a stream processor every minute or so.\n\nPricing: a rules or model-based engine maps the demand/supply ratio to a fee multiplier, with caps and smoothing so prices don't jump around.\n\nConsistency: the fee shown at checkout must be honoured if the user orders within a short time, so store a quote with an expiry.\n\nFairness and trust: explain higher fees in the app, avoid excessive surges, and monitor customer complaints. Partner incentives should rise alongside fees."
+    },
+    {
+      "question": "Design inventory for a quick-commerce service delivering groceries from dark stores in minutes.",
+      "topic": "System Design",
+      "answer": "Each dark store serves a small area and has limited stock, so availability is per store.\n\nCatalogue: the user is mapped to their serving store, and the app shows only products in stock there. Stock levels are cached per store and updated in real time as orders and restocks happen.\n\nReservation: when an order is placed, decrement stock atomically, failing if the quantity isn't available. With very fast delivery promises, picking starts immediately, so reservation must be quick and accurate.\n\nAccuracy: physical stock drifts from the system through damage and picking errors, so pickers report missing items, triggering immediate stock corrections and substitutions or refunds.\n\nReplenishment: demand forecasting per store and product triggers restocking from larger warehouses."
+    },
+    {
+      "question": "Design a menu management system where restaurants can update items and availability.",
+      "topic": "System Design",
+      "answer": "Requirements: restaurants edit menus, prices and photos, and mark items out of stock instantly; customers read menus at very high volume.\n\nWrites: a menu service stores restaurants, categories, items, variants and add-ons in a relational database. Major changes like price updates may go through validation or moderation.\n\nReads: menus are cached per restaurant. On any change, publish an event that invalidates or updates the cache and the search index.\n\nAvailability toggles: out-of-stock updates must take effect within seconds, so they bypass slow paths and update the cache directly. At checkout, re-validate item availability and prices, since the user's view may be slightly stale.\n\nVersion menus so orders reference the exact prices and items at the time of ordering."
+    }
+  ],
+  "tips": [
+    "Know how to handle location data: geohashing, in-memory latest-location stores and WebSockets.",
+    "Understand matching and batching trade-offs in assignment problems.",
+    "Design for mealtime peaks and degraded conditions such as rain.",
+    "Use sagas and state machines for order flows.",
+    "Discuss caching and invalidation for read-heavy data such as menus.",
+    "Clarify requirements and scale before diving into components."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

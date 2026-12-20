@@ -1,0 +1,69 @@
+{
+  "slug": "jpmorgan-technical-interview",
+  "company": "JPMorgan Chase",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "JPMorgan Chase Technical Interview Questions & Answers (2026)",
+  "description": "JPMorgan Chase technical interview questions — OOP, Java collections, exceptions, SQL, REST APIs, Spring Boot, microservices and Agile — with model answers.",
+  "intro": "JPMorgan Chase's technical interviews for software engineers cover programming fundamentals, OOP, databases and modern backend development. Expect practical questions about Java, Spring Boot, REST APIs and how you've built your projects.",
+  "process": [
+    "Technical interviews typically last 30–60 minutes.",
+    "Questions cover OOP, a language such as Java or Python, databases and web basics.",
+    "You may be asked to write code or SQL during the interview.",
+    "Interviewers discuss your projects in depth.",
+    "Behavioural questions are often mixed into the same conversation."
+  ],
+  "questions": [
+    {
+      "question": "Explain the difference between an abstract class and an interface in Java.",
+      "topic": "OOP / Java",
+      "answer": "An abstract class can have state (fields), constructors, and both abstract and concrete methods. A class can extend only one abstract class. Use it when related classes share common state and behaviour, such as an abstract Account with a balance field.\n\nAn interface defines a contract. Since Java 8 it can include default and static methods, but it can't hold instance state. A class can implement many interfaces. Use interfaces for capabilities that unrelated classes might share, such as Comparable or a Payable interface implemented by invoices and salaries.\n\nIn modern Java design, prefer interfaces for flexibility and use abstract classes when sharing implementation and state is genuinely helpful."
+    },
+    {
+      "question": "What is the difference between ArrayList and LinkedList?",
+      "topic": "Java Collections",
+      "answer": "ArrayList is backed by a resizable array. Random access by index is O(1). Adding at the end is amortised O(1); inserting or removing in the middle is O(n) because elements shift.\n\nLinkedList is a doubly linked list. Access by index is O(n), because it walks the list. Inserting or removing is O(1) once you're at the position, such as with an iterator, but finding the position is O(n).\n\nIn practice, ArrayList is faster for most workloads because its contiguous memory is cache-friendly, and LinkedList uses more memory per element.\n\nUse ArrayDeque, rather than LinkedList, for queues and stacks."
+    },
+    {
+      "question": "What is the difference between checked and unchecked exceptions?",
+      "topic": "Java",
+      "answer": "Checked exceptions, subclasses of Exception but not RuntimeException, must be declared or handled at compile time. They represent recoverable conditions outside the program's control, such as IOException when a file is missing.\n\nUnchecked exceptions, subclasses of RuntimeException, don't need to be declared. They usually indicate programming errors, such as NullPointerException or IllegalArgumentException.\n\nErrors, such as OutOfMemoryError, represent serious problems that applications usually shouldn't catch.\n\nGood practice: don't swallow exceptions silently; catch them where you can handle them meaningfully; wrap low-level exceptions in domain-specific ones; and use try-with-resources to close resources reliably."
+    },
+    {
+      "question": "Write a SQL query to find customers who haven't made any transactions in the last 90 days.",
+      "topic": "SQL",
+      "answer": "Assume customers(customer_id, name) and transactions(txn_id, customer_id, txn_date).\n\nUsing NOT EXISTS: SELECT c.customer_id, c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM transactions t WHERE t.customer_id = c.customer_id AND t.txn_date >= CURRENT_DATE - INTERVAL '90' DAY);\n\nUsing a LEFT JOIN: join transactions within the date range and keep rows where the transaction ID is NULL.\n\nAvoid NOT IN with a subquery if customer_id could be NULL, since NULLs make NOT IN return no rows.\n\nDate syntax varies by database. An index on transactions (customer_id, txn_date) makes this efficient."
+    },
+    {
+      "question": "What makes an API RESTful? Explain HTTP methods and status codes.",
+      "topic": "Web / APIs",
+      "answer": "REST models the system as resources identified by URLs, such as /accounts/123, manipulated with standard HTTP methods, with stateless requests.\n\nMethods: GET reads and is safe and idempotent; POST creates; PUT replaces a resource and is idempotent; PATCH partially updates; DELETE removes and is idempotent.\n\nStatus codes: 200 OK, 201 Created, 204 No Content; 400 Bad Request for invalid input, 401 Unauthorised when not authenticated, 403 Forbidden when not allowed, 404 Not Found, 409 Conflict; 500 for server errors and 503 when a service is unavailable.\n\nGood APIs also use consistent naming, pagination, versioning and clear error bodies."
+    },
+    {
+      "question": "How does dependency injection work in Spring Boot?",
+      "topic": "Spring Boot",
+      "answer": "Spring creates and manages objects called beans in its application context. Instead of a class creating its dependencies with new, Spring supplies them, which is dependency injection.\n\nClasses annotated with @Component, @Service, @Repository or @Controller are discovered by component scanning. Dependencies are injected, preferably through constructors, which makes them explicit and allows final fields and easy testing.\n\n@Configuration classes with @Bean methods define beans you construct yourself, such as third-party clients.\n\nBenefits: loose coupling, easier testing with mocks, and centralised configuration. Spring Boot adds auto-configuration, creating common beans based on the libraries on the classpath."
+    },
+    {
+      "question": "What are microservices, and what challenges do they introduce?",
+      "topic": "Architecture",
+      "answer": "Microservices split an application into small, independently deployable services, each owning a business capability and its data, such as accounts, payments and notifications.\n\nBenefits: teams deploy independently, services scale separately, and failures can be isolated.\n\nChallenges: network calls fail or are slow, so you need timeouts, retries and circuit breakers; transactions across services require patterns such as sagas; data becomes eventually consistent; debugging needs centralised logging and distributed tracing; and operating many services requires automation for deployment and monitoring.\n\nFor small teams or early products, a well-structured monolith is often simpler."
+    },
+    {
+      "question": "Explain Agile and Scrum, and how they're used in software teams.",
+      "topic": "Software Process",
+      "answer": "Agile is an approach that values delivering working software in small increments, collaborating with stakeholders and adapting to change, rather than following a fixed long-term plan.\n\nScrum is a common Agile framework. Work happens in sprints, usually two weeks. Roles: the product owner prioritises the backlog, the Scrum Master facilitates the process, and the development team delivers. Events: sprint planning, daily stand-ups, a sprint review to demo work, and a retrospective to improve the process.\n\nThe benefits are faster feedback and fewer surprises. Share how your own projects or internships used these practices, even informally."
+    }
+  ],
+  "tips": [
+    "Revise OOP, Java collections and exceptions thoroughly.",
+    "Practise SQL queries, including joins and date filters.",
+    "Know REST and Spring Boot basics if you list them on your resume.",
+    "Be ready to explain every technology in your projects.",
+    "Understand Agile practices; JPMorgan teams commonly use them.",
+    "Communicate clearly and ask clarifying questions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

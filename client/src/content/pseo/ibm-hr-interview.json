@@ -1,0 +1,69 @@
+{
+  "slug": "ibm-hr-interview",
+  "company": "IBM",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "IBM HR Interview Questions & Answers (2026)",
+  "description": "IBM HR interview questions — introductions, why IBM, teamwork, adaptability, learning new skills, relocation and career goals — with sample answers.",
+  "intro": "IBM's HR round looks at communication, attitude and fit. IBM emphasises continuous learning, client focus and working in diverse teams, so prepare examples that show you're adaptable and eager to keep learning.",
+  "process": [
+    "The HR round usually follows the technical interview, and is sometimes combined with it.",
+    "It typically lasts 15–30 minutes.",
+    "Questions cover your background, motivation, teamwork and flexibility.",
+    "Location, joining date and documents are confirmed.",
+    "Interviewers assess communication skills and attitude."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about yourself.",
+      "topic": "Introduction",
+      "answer": "Give a short, structured answer: education, technical interests, a key project or internship, and why you're interested in IBM.\n\nExample: \"I've just completed my B.Tech in information technology. I'm interested in cloud computing and data, and I've completed a cloud fundamentals certification. My final-year project was a chatbot for college admissions queries, built with Python and deployed on a cloud platform. I'm excited about IBM because of its work in hybrid cloud and AI.\"\n\nKeep it under two minutes and focused on what's relevant to the role."
+    },
+    {
+      "question": "Why do you want to join IBM?",
+      "topic": "Motivation",
+      "answer": "Show that you know IBM's focus today: hybrid cloud, AI, consulting and enterprise software, plus a long history of research and innovation.\n\nExample: \"IBM works on technology that large enterprises depend on, such as hybrid cloud and AI. I'm interested in learning how complex systems are built and run for clients across industries. IBM's emphasis on learning, through training programmes and certifications, also matters to me as I start my career.\"\n\nAdd a specific detail, such as a technology or product you've explored, to make the answer your own."
+    },
+    {
+      "question": "How do you keep your technical skills up to date?",
+      "topic": "Continuous Learning",
+      "answer": "IBM values continuous learning, so give concrete examples.\n\nExample: \"I follow a few engineering blogs and newsletters, and I learn by building small projects. Recently I learned Docker by containerising my college project, and I completed an online course on cloud fundamentals. I also practise coding problems regularly to keep my problem-solving sharp.\"\n\nMention specific courses, certifications or projects rather than general statements such as \"I read a lot\"."
+    },
+    {
+      "question": "Tell me about a time you had to adapt to a significant change.",
+      "topic": "Adaptability",
+      "answer": "Use STAR.\n\nExample: \"Halfway through our final-year project, our faculty guide asked us to switch from a web app to a mobile app because the target users mainly used phones. I had no mobile development experience, so I spent a week learning Flutter through tutorials and built a small prototype first. We completed the project on time, and I added a new skill.\"\n\nShow a positive attitude to change, how you learned quickly and the result."
+    },
+    {
+      "question": "Describe a time you worked with people from different backgrounds.",
+      "topic": "Diversity and Teamwork",
+      "answer": "IBM works with global teams and clients, so this matters.\n\nExample: \"During an online internship, I worked with team members from three states and one from another country, across different time zones. We relied on written updates and a shared task board, and scheduled one short weekly call at a time that worked for everyone. Respecting each other's working styles and being clear in writing helped us deliver on time.\"\n\nShow respect, clear communication and inclusive collaboration."
+    },
+    {
+      "question": "Are you willing to relocate and work in shifts if needed?",
+      "topic": "Flexibility",
+      "answer": "IBM has offices in several Indian cities, and some client-facing roles involve shifts.\n\nIf flexible: \"Yes, I'm open to relocating and to shift work if the project requires it. I understand client needs sometimes require flexibility.\"\n\nIf you have constraints, state them honestly and politely, and ask questions: \"I'm open to relocation. Could you share what shift patterns are typical for this role?\"\n\nHonesty now prevents problems after joining."
+    },
+    {
+      "question": "What is your biggest weakness?",
+      "topic": "Self-awareness",
+      "answer": "Choose a genuine weakness that doesn't disqualify you, and show what you're doing about it.\n\nExample: \"I used to find public speaking difficult and would avoid presenting. I started volunteering to present in project reviews and joined a college speaking club. I'm much more comfortable now, though I still prepare carefully for important presentations.\"\n\nAvoid clichés such as \"I'm a perfectionist\" and weaknesses central to the job, such as being unwilling to learn new technologies."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show realistic ambition aligned with IBM.\n\nExample: \"I'd like to become a skilled engineer with expertise in cloud technologies, trusted to handle complex client projects and to guide new team members. I'd also like to earn relevant professional certifications along the way.\"\n\nAvoid saying you plan to leave soon or giving unrealistic targets. Show that you see a path to grow within IBM."
+    }
+  ],
+  "tips": [
+    "Learn about IBM's focus areas: hybrid cloud, AI and consulting.",
+    "Show a commitment to continuous learning with real examples.",
+    "Prepare STAR stories on teamwork, adaptability and challenges.",
+    "Be honest about relocation and shift preferences.",
+    "Communicate clearly and confidently.",
+    "Prepare one or two questions for the interviewer."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

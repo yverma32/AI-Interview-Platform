@@ -1,0 +1,69 @@
+{
+  "slug": "phonepe-system-design-interview",
+  "company": "PhonePe",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "startup",
+  "title": "PhonePe System Design Interview Questions (2026)",
+  "description": "PhonePe system design questions — UPI payments at scale, transaction history, merchant QR alerts, wallets, bill payments and SIP investments — with model answers.",
+  "intro": "PhonePe's system design round deals with consumer payments at massive scale: hundreds of millions of users, huge festival-day peaks and strict correctness. Interviewers look for designs that are reliable, auditable and fast.",
+  "process": [
+    "System design rounds are standard for experienced engineers and sometimes for strong early-career candidates.",
+    "A round typically lasts about an hour.",
+    "Problems are often drawn from payments, merchant services and financial products.",
+    "Expect deep dives on consistency, failure handling and scaling to peak traffic.",
+    "Low-level design may appear as a separate machine coding round."
+  ],
+  "questions": [
+    {
+      "question": "Design the backend of a UPI payments app at very high scale.",
+      "topic": "System Design",
+      "answer": "Flow: the app collects payment details and the encrypted UPI PIN, the payments service creates a transaction record in pending state, sends the request to NPCI, and updates the transaction on the response or callback.\n\nCorrectness: a transaction ID generated before the request is sent ensures each payment is unique. Timeouts leave transactions pending, and a status-check job queries NPCI until a final state is known. Never retry a payment blindly.\n\nScale: stateless services, a transaction store sharded by transaction ID with a secondary index by user for history, and connection pools to NPCI sized for peak load. Festival days and month-ends can bring multiple times normal traffic, so capacity is planned ahead.\n\nUser experience: show clear pending states and send notifications when the final status arrives. Reconcile daily with NPCI and bank reports."
+    },
+    {
+      "question": "Design transaction history for hundreds of millions of users.",
+      "topic": "System Design",
+      "answer": "Access pattern: users view their own recent transactions, newest first, with filters and search; writes are constant.\n\nStorage: a store partitioned by user ID, with transactions sorted by time within each partition, such as a wide-column store keyed by (user_id, timestamp, txn_id). Each payment creates entries for both the payer and the payee.\n\nWrites: the payments service publishes transaction events; a history service consumes them and writes history entries asynchronously. Status changes update the existing entry.\n\nReads: cursor-based pagination by timestamp. Recent pages are cached.\n\nSearch and filters across older history, such as by merchant name or amount, go to a search index built from the same events.\n\nArchive very old history to cheaper storage while keeping it retrievable."
+    },
+    {
+      "question": "Design instant payment alerts for merchants, such as a voice announcement device at a shop counter.",
+      "topic": "System Design",
+      "answer": "Requirement: when a customer pays a merchant's QR code, the merchant should hear an announcement within a couple of seconds, so they can hand over goods confidently.\n\nFlow: when a payment to the merchant succeeds, the payments service publishes an event. A notification service looks up the merchant's registered devices and pushes the alert.\n\nDevice connectivity: devices hold a persistent connection over mobile data, such as MQTT, which is lightweight and designed for unreliable networks. If a device is offline, alerts are queued and delivered on reconnection, marked as delayed.\n\nCorrectness: only announce confirmed payments, never pending ones, since a false announcement causes real losses. Include the amount and deduplicate by transaction ID.\n\nScale: millions of devices, so connection servers are sharded, with the device registry in a fast store."
+    },
+    {
+      "question": "Design a digital wallet with balances and regulatory limits.",
+      "topic": "System Design",
+      "answer": "Ledger: every load, payment and refund is a double-entry ledger record, immutable and auditable. The current balance is maintained alongside the ledger and updated in the same database transaction.\n\nConcurrency: debits use atomic conditional updates (balance ≥ amount) or row locks per wallet, so two simultaneous payments can't overspend.\n\nLimits: regulations and product rules set limits on balance and monthly transactions, which differ by KYC level. A limits service tracks usage per period with counters and checks them before each transaction.\n\nIdempotency: every operation has a unique request ID.\n\nScale: shard wallets by user ID. Hot wallets, such as large merchants receiving many payments, can use sub-accounts that are periodically consolidated.\n\nReconcile ledger totals daily against the pooled bank account backing all wallets."
+    },
+    {
+      "question": "Design a bill payments and mobile recharge platform that integrates with many billers.",
+      "topic": "System Design",
+      "answer": "Integration: billers, such as electricity boards, telecom operators and DTH providers, are reached directly or through aggregators and the Bharat Bill Payment System (BBPS). Each integration is wrapped in an adapter with a common interface: fetch bill, pay bill, check status.\n\nFlow: the user selects a biller and enters account details; the platform fetches the bill amount; the user pays; the platform confirms payment to the biller and updates the status.\n\nReliability: billers' systems are often slow or unreliable, so use timeouts, retries for status checks, and a pending state. If money is collected but the biller confirmation fails, retry confirmation and refund automatically after a deadline.\n\nCatalogue: biller details and input fields are stored as configuration, so new billers can be added without app releases.\n\nReminders for due bills use saved accounts and periodic bill fetches."
+    },
+    {
+      "question": "Design a scratch-card rewards system with a fixed budget.",
+      "topic": "System Design",
+      "answer": "Requirements: eligible transactions earn a scratch card; rewards vary (cashback amounts, vouchers); total spend must stay within campaign budgets; rewards must be fair and fraud-resistant.\n\nEligibility: a rules engine consumes transaction events and checks campaign rules, such as minimum amount, user segment and payment type.\n\nReward decision: decide the reward when the card is issued, not when scratched, so the outcome is fixed and auditable. Draw from a weighted distribution, using budget counters to make sure the campaign never overspends; as the budget depletes, high-value rewards become less likely or stop.\n\nCrediting: cashback goes to the wallet or bank through the ledger, idempotently per card.\n\nFraud: limit rewards per user and device, and detect patterns like circular transactions between accounts created to farm rewards."
+    },
+    {
+      "question": "Design payment requests and bill splitting between friends.",
+      "topic": "System Design",
+      "answer": "Requirements: a user can request money from one or more contacts; recipients get notified and pay with one tap; group expenses can be split.\n\nRequests: UPI supports collect requests, where the payee initiates and the payer approves with their PIN. The app stores request records with status (pending, paid, declined, expired) and links them to the resulting transaction.\n\nSplitting: a group expense creates individual requests with each person's share. Track settlement per person, and show a summary of who has paid.\n\nNotifications: send push notifications and reminders, with limits to prevent spam and abuse, since unsolicited collect requests are a known fraud vector.\n\nSafety: clearly show that approving a request sends money, warn on requests from unknown contacts, and let users block requesters."
+    },
+    {
+      "question": "Design a platform for monthly SIP investments in mutual funds.",
+      "topic": "System Design",
+      "answer": "Requirements: users invest a fixed amount monthly on a chosen date; payments are automatic via mandates; units are allotted at the fund's net asset value (NAV).\n\nSetup: the user completes KYC and sets up a mandate (UPI AutoPay or bank mandate) for automatic debits.\n\nScheduling: each SIP has a next execution date. A daily scheduler creates investment orders for due SIPs, debits the mandate, and submits orders to the fund house or an exchange platform before the daily cut-off time, since the cut-off determines which day's NAV applies.\n\nAllotment: units are confirmed later, after the NAV is published, so orders move through states such as debited, submitted and allotted. Holdings update once allotment is confirmed.\n\nHandle failed debits with retries and notifications, and reconcile with the fund house's records daily."
+    }
+  ],
+  "tips": [
+    "Understand UPI, mandates and settlement flows at a high level.",
+    "Treat money movement with ledgers, idempotency and reconciliation.",
+    "Design for festival-day and month-end peaks.",
+    "Plan for unreliable external partners such as banks and billers.",
+    "Consider fraud and abuse in every consumer-facing feature.",
+    "Explain state machines clearly for multi-step financial flows."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

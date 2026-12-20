@@ -1,0 +1,69 @@
+{
+  "slug": "jpmorgan-hr-interview",
+  "company": "JPMorgan Chase",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "JPMorgan Chase HR Interview Questions & Answers (2026)",
+  "description": "JPMorgan Chase HR and behavioural interview questions — why JPMorgan, teamwork, leadership, handling feedback, ethics and career goals — with sample answers.",
+  "intro": "JPMorgan Chase looks for candidates who communicate well, work effectively in teams and act with integrity. Its HR and behavioural rounds, sometimes including a recorded video interview, explore your motivation and how you handle real situations.",
+  "process": [
+    "Some candidates first complete a recorded video interview with behavioural questions.",
+    "A live HR or behavioural interview usually follows the technical rounds.",
+    "Questions use real situations from your studies, internships or projects.",
+    "Interviewers assess teamwork, communication, integrity and motivation.",
+    "Practical details such as location and joining date are confirmed."
+  ],
+  "questions": [
+    {
+      "question": "Why do you want to work at JPMorgan Chase?",
+      "topic": "Motivation",
+      "answer": "Show what draws you to technology at a large bank: scale, reliability and impact on millions of customers and businesses.\n\nExample: \"Technology is central to banking today, from mobile apps to payments and fraud detection, and JPMorgan Chase invests heavily in it. I want to build systems that people and businesses rely on every day, where security and reliability really matter. I'm also attracted by the structured training and the chance to work across different teams as I learn.\"\n\nMention a specific area that interests you, such as payments or cloud modernisation, and avoid generic answers about the brand."
+    },
+    {
+      "question": "Tell me about a time you worked in a team to achieve a goal.",
+      "topic": "Teamwork",
+      "answer": "Use STAR: situation, task, action and result.\n\nExample: \"In a college hackathon, our team of four built an expense-splitting app in 24 hours. I took responsibility for the backend API and database, and set up a shared task board so we always knew who was doing what. When the frontend developer got stuck on authentication, I paired with them for an hour to fix it. We finished a working demo and placed second.\"\n\nHighlight your specific role, how you supported others and the outcome."
+    },
+    {
+      "question": "Describe a time you showed leadership.",
+      "topic": "Leadership",
+      "answer": "Leadership doesn't require a title.\n\nExample: \"I coordinated our college coding club's workshop series. Attendance was falling, so I surveyed members and found sessions were too advanced for beginners. I reorganised them into beginner and advanced tracks and recruited senior students to lead each one. Attendance roughly doubled over the next semester.\"\n\nShow that you noticed a problem, involved others and achieved a measurable improvement."
+    },
+    {
+      "question": "Tell me about a time you received critical feedback.",
+      "topic": "Growth",
+      "answer": "Show openness and concrete improvement.\n\nExample: \"During my internship, my mentor said my code reviews were hard to follow because my pull requests were too large. I didn't enjoy hearing it, but I could see the point. I started breaking work into smaller pull requests with clear descriptions. My reviews became faster, and my mentor noticed the improvement in my final evaluation.\"\n\nAvoid sounding defensive, and make sure the feedback was real, not a disguised compliment."
+    },
+    {
+      "question": "What would you do if you saw a colleague doing something unethical?",
+      "topic": "Integrity",
+      "answer": "Banks operate under strict regulation, so integrity is essential.\n\nGood answer: \"I'd first make sure I understood the situation correctly. If it was clearly wrong, such as mishandling customer data or bypassing a control, I'd raise it directly with the colleague if appropriate, and report it to my manager or through the firm's official channels. Protecting customers and the firm matters more than avoiding an awkward conversation.\"\n\nShow that you know companies have formal reporting channels, and that you'd use them rather than ignoring the issue."
+    },
+    {
+      "question": "How do you prioritise when you have several deadlines at once?",
+      "topic": "Time Management",
+      "answer": "Describe a method and an example.\n\n\"I list everything with its deadline and importance, tackle what's urgent and important first, and break big tasks into smaller steps. If deadlines genuinely conflict, I raise it early and agree priorities with whoever set them. During my final semester, I had a project submission, exams and internship interviews in the same fortnight; planning each day in advance let me handle all three without last-minute stress.\"\n\nShowing early communication about conflicts is a sign of maturity."
+    },
+    {
+      "question": "Why should we hire you?",
+      "topic": "Value Proposition",
+      "answer": "Connect your strengths to the role in two or three points with evidence.\n\nExample: \"I have strong fundamentals in Java and databases, shown in my projects, including a banking simulation with transaction handling. I learn quickly: in my internship I picked up Spring Boot within two weeks and delivered a working API. I also work well in teams and communicate clearly, which matters in large organisations. I'm keen to grow here and contribute from the start.\"\n\nBe confident without exaggerating, and avoid comparing yourself to other candidates."
+    },
+    {
+      "question": "Are you comfortable with the location and joining date?",
+      "topic": "Logistics",
+      "answer": "Answer honestly; this determines your placement.\n\nJPMorgan Chase has large technology centres in India, such as Bengaluru, Mumbai and Hyderabad. If you're flexible, say so clearly. If you have a preference or constraint, explain it politely: \"I'm happy to join any location; Bengaluru would be my first preference, but I'm flexible.\"\n\nFor joining dates, mention any pending exams or notice periods so the firm can plan.\n\nBe consistent with anything you said earlier in the process."
+    }
+  ],
+  "tips": [
+    "Prepare STAR stories for teamwork, leadership, feedback and pressure.",
+    "Practise for recorded video interviews: speak clearly and keep to time.",
+    "Research JPMorgan Chase's technology work and business lines.",
+    "Show integrity and awareness of regulation in finance.",
+    "Be honest about location and dates.",
+    "Prepare a few questions to ask at the end."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

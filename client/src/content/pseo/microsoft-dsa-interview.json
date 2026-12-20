@@ -1,0 +1,69 @@
+{
+  "slug": "microsoft-dsa-interview",
+  "company": "Microsoft",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Microsoft DSA Interview Questions & Answers (2026)",
+  "description": "Microsoft coding interview questions — linked lists, trees, matrices and strings — with approaches, complexity and edge cases explained for each.",
+  "intro": "Microsoft's coding interviews favour classic data structure problems, especially linked lists, trees, strings and matrices, solved with clean, bug-free code. Interviewers often care as much about edge cases and testing as about the optimal algorithm.",
+  "process": [
+    "Campus and early-career candidates often start with an online coding assessment.",
+    "The interview loop usually has three or four rounds, each mostly coding with some behavioural questions.",
+    "Many loops end with an 'as appropriate' (AA) interview with a senior manager, who has a strong say in the decision.",
+    "You may code in a shared editor or on a whiteboard-style tool.",
+    "Interviewers commonly ask you to walk through test cases for your code."
+  ],
+  "questions": [
+    {
+      "question": "Reverse the nodes of a linked list in groups of k.",
+      "topic": "Linked Lists",
+      "answer": "Process the list in chunks. Use a dummy node before the head and a pointer groupPrev to the node before the current group. First check that k nodes remain; if not, leave the rest as is. Otherwise reverse the k nodes in place with the standard prev/curr/next technique, then reconnect: groupPrev.next should point to the new group head, and the old group head, now the group's tail, should point to the next group. Move groupPrev to that tail and repeat.\n\nTime is O(n) and space is O(1).\n\nThis problem is mostly about careful pointer bookkeeping. Draw the nodes and arrows for k = 3 before coding, and test with lengths that are exact multiples of k and lengths that aren't."
+    },
+    {
+      "question": "Copy a linked list where each node has a next pointer and a random pointer to any node.",
+      "topic": "Linked Lists / Hashing",
+      "answer": "The straightforward way uses a hash map from each original node to its copy. First pass: create a copy of every node. Second pass: set each copy's next and random using the map. That's O(n) time and O(n) space.\n\nThe O(1) extra-space trick interleaves copies into the original list: after each node A, insert its copy A'. Then set A'.random = A.random.next, since each original's copy sits right after it. Finally, separate the two lists, restoring the original.\n\nHandle null random pointers and an empty list. Interviewers often start with the hash map version and then ask whether you can avoid the extra memory."
+    },
+    {
+      "question": "Check whether a binary tree is a valid binary search tree.",
+      "topic": "Trees",
+      "answer": "Checking only that each node is larger than its left child and smaller than its right child is wrong: a node deep in the left subtree must also be smaller than the root.\n\nPass down a valid range. Start the root with (−infinity, +infinity). For the left child, the upper bound becomes the parent's value; for the right child, the lower bound becomes the parent's value. If any node falls outside its range, the tree isn't valid.\n\nAlternatively, an inorder traversal of a valid BST produces strictly increasing values, so track the previous value during inorder and check each new value is greater.\n\nBoth are O(n) time and O(h) space. Use long or null bounds so node values equal to the integer limits don't break the check."
+    },
+    {
+      "question": "If an element in a matrix is 0, set its entire row and column to 0, in place.",
+      "topic": "Matrices",
+      "answer": "Setting zeros as you scan is wrong, because new zeros would wipe out more rows and columns.\n\nThe simple fix records which rows and columns contain a zero in two boolean arrays, then makes a second pass to zero them. That's O(m × n) time and O(m + n) space.\n\nFor O(1) space, use the first row and first column as the markers. First remember whether the first row and first column themselves contain a zero. Then for every other cell with a zero, set matrix[i][0] and matrix[0][j] to 0. Zero the inner cells based on the markers, and finally zero the first row and column if needed.\n\nThe order of these steps matters; processing the first row too early corrupts the markers."
+    },
+    {
+      "question": "Implement atoi: convert a string to a 32-bit signed integer.",
+      "topic": "Strings",
+      "answer": "This question is about edge cases. Skip leading whitespace. Read an optional + or − sign. Then read digits until a non-digit character, building the number as result = result × 10 + digit.\n\nBefore each step, check for overflow: if result > (INT_MAX − digit) / 10, clamp to INT_MAX or INT_MIN depending on the sign. Ignore anything after the digits. If there are no digits, return 0.\n\nTest cases to mention: \"   -42\", \"4193 with words\", \"words 987\", \"-91283472332\" (clamps to INT_MIN), \"+\", and an empty string.\n\nMicrosoft interviewers often ask you to list the test cases yourself before coding, which shows a careful engineering mindset."
+    },
+    {
+      "question": "Find the maximum path sum in a binary tree, where a path can start and end at any node.",
+      "topic": "Trees / Recursion",
+      "answer": "Write a recursive function that returns the best sum of a path going down from a node through one child. For each node, compute left = max(0, gain(left child)) and right = max(0, gain(right child)), ignoring negative contributions.\n\nThe best path that bends at this node is node.value + left + right; compare it with a global maximum. The function returns node.value + max(left, right) to its parent, since a path passing upward can use only one branch.\n\nTime is O(n) and space is O(h).\n\nInitialise the global maximum to negative infinity, not zero, so a tree with all negative values returns its largest single node."
+    },
+    {
+      "question": "Group a list of strings into anagram groups.",
+      "topic": "Hashing / Strings",
+      "answer": "Words are anagrams if they have the same letters, so give each word a canonical key and group by it in a hash map.\n\nOne key is the word's sorted letters: \"eat\", \"tea\" and \"ate\" all become \"aet\". That costs O(k log k) per word of length k. A faster key counts the letters: an array of 26 counts turned into a string like \"1#0#0#…\", which is O(k) per word.\n\nTotal time is O(n × k log k) or O(n × k), with O(n × k) space.\n\nThe common bug with the count key is concatenating counts without a separator, which makes different count patterns produce the same string."
+    },
+    {
+      "question": "Find the lowest common ancestor of two nodes in a binary search tree.",
+      "topic": "Trees",
+      "answer": "Use the BST ordering. Start at the root. If both values are smaller than the current node, the LCA is in the left subtree; if both are larger, it's in the right subtree. Otherwise the values split here, or one of them equals the current node, so the current node is the LCA.\n\nThis takes O(h) time, where h is the tree's height, and O(1) space when done iteratively.\n\nIn a balanced BST h is log n, but in a skewed tree it can be n. If the interviewer changes it to a general binary tree, you need the recursive approach that searches both subtrees."
+    }
+  ],
+  "tips": [
+    "Practise linked list and tree problems until pointer manipulation feels routine.",
+    "Before coding, list edge cases and test inputs; Microsoft interviewers value this.",
+    "Walk through your code with a test case after writing it.",
+    "Be comfortable with in-place matrix and string manipulation.",
+    "Prepare a few behavioural stories; most rounds include some.",
+    "If you reach the AA round, expect a mix of harder technical and behavioural questions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

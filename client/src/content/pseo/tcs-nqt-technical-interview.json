@@ -1,0 +1,70 @@
+{
+  "slug": "tcs-nqt-technical-interview",
+  "company": "TCS",
+  "round": "NQT Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "TCS NQT Technical Interview Questions & Answers (2026)",
+  "description": "The TCS NQT technical interview questions freshers get asked most often — OOP, DBMS, SQL, OS and coding basics — with model answers you can say out loud.",
+  "intro": "After you clear the NQT, the technical interview checks whether your fundamentals are solid enough to train on a client project. Expect questions on one programming language, OOP, DBMS and SQL, basic operating systems, and your final-year project, asked by one or two engineers.",
+  "process": [
+    "You are shortlisted on your NQT score; the interview call usually comes a few weeks after results.",
+    "The technical round typically runs 20–40 minutes, on video or in person, often with a technical and a managerial interviewer on the same panel.",
+    "It usually opens with 'tell me about yourself' and your final-year project, then moves to the language you listed on your resume.",
+    "Core CS questions follow: OOP, DBMS/SQL, operating systems and sometimes networking.",
+    "You may be asked to write or explain a short program on paper or in a shared editor, such as reversing a string or checking for a prime.",
+    "The HR round normally follows on the same day if the technical panel clears you."
+  ],
+  "questions": [
+    {
+      "question": "Explain the four pillars of object-oriented programming with an example.",
+      "topic": "OOP",
+      "answer": "The four pillars are encapsulation, abstraction, inheritance and polymorphism.\n\nEncapsulation means keeping data and the methods that change it together and hiding the data behind access modifiers. A BankAccount class keeps balance private and exposes deposit and withdraw, so nobody can set a negative balance directly.\n\nAbstraction means showing what an object does and hiding how. A Payment interface with a pay method lets the caller ignore whether it is a card or UPI payment underneath.\n\nInheritance lets a class reuse another class's behaviour: SavingsAccount extends BankAccount and adds interest.\n\nPolymorphism lets one call behave differently by type. Calling pay on a CardPayment or a UpiPayment runs different code through the same method name; that is runtime polymorphism through overriding. Method overloading, where the same name takes different parameters, is compile-time polymorphism."
+    },
+    {
+      "question": "What is the difference between a process and a thread?",
+      "topic": "Operating Systems",
+      "answer": "A process is a program in execution with its own memory space: its own code, data, heap and stack. A thread is a unit of execution inside a process. Threads of the same process share the code, data and heap, but each has its own stack and registers.\n\nBecause threads share memory, creating them and switching between them is cheaper than for processes, and they communicate by reading shared variables. The cost is that you need synchronisation, such as locks, to avoid race conditions. Processes are isolated, so one crashing usually does not bring others down, but they need inter-process communication such as pipes or sockets to talk.\n\nA browser is a good example: many browsers run each tab as a separate process for isolation, while inside a tab several threads handle rendering, networking and scripts."
+    },
+    {
+      "question": "What is normalization? Explain 1NF, 2NF and 3NF.",
+      "topic": "DBMS",
+      "answer": "Normalization is organising tables to reduce redundancy and avoid update, insert and delete anomalies.\n\nFirst normal form requires atomic values: no repeating groups or comma-separated lists in a column. A phone_numbers column holding three numbers breaks 1NF; you move them to a separate table.\n\nSecond normal form requires 1NF plus no partial dependency, meaning every non-key column depends on the whole primary key, not part of a composite key. In an enrollment table keyed on (student_id, course_id), storing course_name breaks 2NF because it depends only on course_id.\n\nThird normal form requires 2NF plus no transitive dependency: non-key columns must not depend on other non-key columns. If a student table stores pincode and city, and city depends on pincode, you move pincode and city into their own table.\n\nIn practice we normalise to 3NF and sometimes denormalise later for read performance."
+    },
+    {
+      "question": "What is the difference between DELETE, TRUNCATE and DROP?",
+      "topic": "SQL",
+      "answer": "DELETE is a DML command that removes rows, optionally with a WHERE clause. It logs each row, fires triggers and can be rolled back inside a transaction. It is the slowest of the three on large tables.\n\nTRUNCATE removes all rows at once by deallocating the data pages. You cannot add a WHERE clause, it does not fire row-level delete triggers, and it usually resets identity counters. It is much faster than DELETE. Whether it can be rolled back depends on the database: SQL Server and PostgreSQL allow it inside a transaction, while Oracle and MySQL treat it as DDL with an implicit commit.\n\nDROP removes the table itself: its structure, data, indexes and constraints. After a DROP the table no longer exists.\n\nSo: DELETE for some rows, TRUNCATE to empty a table, DROP to remove it."
+    },
+    {
+      "question": "Explain the different types of SQL joins.",
+      "topic": "SQL",
+      "answer": "A join combines rows from two tables on a related column.\n\nAn INNER JOIN returns only rows that have a match in both tables. Joining employees and departments on department_id gives employees who belong to an existing department.\n\nA LEFT JOIN returns all rows from the left table and the matching rows from the right, with NULLs where there is no match. That lists every employee, including those with no department.\n\nA RIGHT JOIN is the mirror: all rows from the right table. A FULL OUTER JOIN returns all rows from both sides, with NULLs filling the gaps.\n\nA CROSS JOIN returns the Cartesian product, every row paired with every row, and a SELF JOIN joins a table to itself, for example to pair each employee with their manager in the same employees table.\n\nThe common interview follow-up is to find employees without a department: LEFT JOIN, then WHERE department_id IS NULL on the right side."
+    },
+    {
+      "question": "Write a program to check whether a string is a palindrome.",
+      "topic": "Coding",
+      "answer": "A palindrome reads the same forwards and backwards, like 'madam'.\n\nThe cleanest approach is two pointers. Put one index at the start and one at the end. While the left index is less than the right, compare the characters; if they differ, return false. Otherwise move left forward and right backward. If the loop finishes, return true.\n\nThis runs in O(n) time and O(1) extra space, which is better than reversing the string and comparing, because reversing allocates a second string of length n.\n\nI would also ask the interviewer about edge cases: should the check ignore case and spaces, as in 'A man a plan a canal Panama'? If so, I would lowercase characters and skip anything that is not a letter or digit as the pointers move. An empty string or a single character counts as a palindrome."
+    },
+    {
+      "question": "What is the difference between call by value and call by reference?",
+      "topic": "Programming Fundamentals",
+      "answer": "In call by value, the function receives a copy of the argument. Changes inside the function do not affect the caller's variable. In C, passing an int to a swap function that swaps its parameters leaves the caller's values unchanged.\n\nIn call by reference, the function receives the address or a reference to the original variable, so changes are visible to the caller. In C you do this with pointers, swap(&a, &b), and in C++ with reference parameters.\n\nJava is a common follow-up: Java is always pass by value. For objects, the value passed is a copy of the reference. So a method can change the fields of the object the reference points to, but if it reassigns the parameter to a new object, the caller still holds the original. Saying this clearly is a good way to show you understand the distinction rather than memorising it."
+    },
+    {
+      "question": "Tell me about your final-year project. What was your role?",
+      "topic": "Project",
+      "answer": "Interviewers use this to check that you actually built what is on your resume, so answer in four parts: the problem, what you built, your part, and one decision you can defend.\n\nFor example: 'Our project was an attendance system using face recognition for our department. Manual roll calls took about ten minutes per lecture. We built a Python app that captures a classroom photo, detects faces with OpenCV, matches them against enrolled students and writes attendance to a MySQL database, with a small web dashboard for faculty.\n\nI owned the recognition pipeline and the database schema. One decision I made was storing face encodings instead of raw images, which cut storage and made matching faster. The main limitation was accuracy in poor lighting, which we improved by capturing several frames and taking a majority match.'\n\nBe ready for follow-ups on the database tables, why you chose each tool, and what you would do differently."
+    }
+  ],
+  "tips": [
+    "Pick one language for the resume, usually Java, Python or C++, and know its OOP features, exceptions and collections cold. Interviewers go deep on whatever you list.",
+    "Revise DBMS and SQL properly: normalization, joins, keys and writing a query for the second-highest salary come up again and again.",
+    "Prepare a 90-second explanation of your project and a sketch of its database tables or architecture. Vague project answers are a common reason for rejection.",
+    "When asked to code, say your approach before writing, then dry-run it on a small input. A clear explanation counts for as much as a perfect program.",
+    "If you don't know something, say so and reason out loud from what you do know. Bluffing is easy for a panel to spot.",
+    "Do at least two mock interviews spoken aloud. Answers that read well on paper often come out tangled the first time you say them."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

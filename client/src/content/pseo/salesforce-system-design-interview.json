@@ -1,0 +1,69 @@
+{
+  "slug": "salesforce-system-design-interview",
+  "company": "Salesforce",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Salesforce System Design Interview Questions (2026)",
+  "description": "Salesforce system design questions — multi-tenant CRM, custom fields, governor limits, workflow automation, bulk data APIs and email campaigns — with model answers.",
+  "intro": "Salesforce pioneered multi-tenant cloud CRM, so its system design questions often explore tenancy, customisation and platform limits. Expect to design systems where many customers share infrastructure but each can heavily customise their data and logic.",
+  "process": [
+    "System design rounds are standard for experienced engineers.",
+    "A round typically lasts about an hour.",
+    "Problems often relate to CRM, platforms and enterprise SaaS.",
+    "Interviewers expect requirements, high-level design and deep dives.",
+    "Multi-tenancy, security and scale are recurring themes."
+  ],
+  "questions": [
+    {
+      "question": "Design a multi-tenant CRM where each customer can add custom objects and fields.",
+      "topic": "System Design",
+      "answer": "Adding real database columns per customer doesn't scale to thousands of tenants. A metadata-driven approach works better.\n\nMetadata: tables describe each tenant's objects and fields: names, types, validation rules and relationships.\n\nData: a shared table stores records with tenant ID, object ID and a set of generic value columns. Metadata maps each custom field to a generic column. Typed values are stored as strings and converted using the metadata.\n\nIndexing: generic columns can't be indexed normally, so separate index tables store (tenant, field, value, record ID) for fields marked as searchable or unique.\n\nThe query layer translates tenant queries into queries on these tables, always filtered by tenant. Caching metadata is essential for performance."
+    },
+    {
+      "question": "Why would a multi-tenant platform enforce limits on how much each request can do, and how would you implement them?",
+      "topic": "Platform Design",
+      "answer": "Tenants share servers and databases, so one tenant's inefficient code, such as a loop that queries the database thousands of times, could degrade service for everyone. Per-request limits keep usage predictable and fair. Salesforce calls these governor limits.\n\nExamples: maximum database queries per transaction, maximum records retrieved, CPU time, heap size and callouts to external services.\n\nImplementation: the runtime tracks counters in a context for each transaction and throws an exception when a limit is exceeded, rolling back the transaction.\n\nLimits push developers towards efficient patterns, such as bulk queries outside loops. Provide clear errors and tooling so developers can see their usage.\n\nAlso apply per-tenant rate limits at the API level."
+    },
+    {
+      "question": "Design a workflow automation engine that runs when records change.",
+      "topic": "System Design",
+      "answer": "Rules: admins define triggers (record created or updated, field conditions), and actions (update fields, create tasks, send emails, call external systems). Store them as metadata per tenant and object.\n\nExecution: synchronous actions, such as field updates, run within the record's transaction, so they're consistent. Slow or external actions, such as emails and callouts, run asynchronously from a queue after commit.\n\nOrder of execution must be defined and documented: validations, before-save automation, save, after-save automation, then asynchronous work.\n\nSafety: detect recursion, where automation updates a record that triggers itself again, by limiting depth. Enforce per-tenant limits.\n\nLogging lets admins debug why automation ran or didn't."
+    },
+    {
+      "question": "Design a bulk API that lets customers import or export millions of records.",
+      "topic": "System Design",
+      "answer": "Jobs: the client creates a job, uploads data in batches or as a file to storage, then closes the job. Processing is asynchronous; the client polls for status or receives a notification.\n\nProcessing: workers split the data into chunks and process them in parallel, applying validation and automation per record. Results record success or an error for each row, downloadable at the end.\n\nFairness: queue jobs per tenant with concurrency limits, so one large import doesn't starve others.\n\nExports: run as background queries against replicas, writing results to files in storage, delivered through signed URLs.\n\nIdempotency: support upserts using an external ID, so retrying a batch doesn't create duplicates."
+    },
+    {
+      "question": "Design a system to send marketing email campaigns to millions of contacts.",
+      "topic": "System Design",
+      "answer": "Audience: segments are defined by queries over contact data, evaluated at send time to produce a recipient list, minus unsubscribed and bounced addresses.\n\nRendering: templates are personalised per recipient. Render in parallel workers.\n\nSending: queue messages and send through mail servers or providers, respecting rate limits per sending domain and recipient provider, since sending too fast hurts deliverability.\n\nDeliverability: authenticate domains with SPF, DKIM and DMARC, warm up new IP addresses gradually, and suppress addresses that bounce or complain.\n\nTracking: opens and clicks through tracking pixels and redirect links, written as events for analytics.\n\nCompliance: honour unsubscribes immediately and respect consent rules such as GDPR."
+    },
+    {
+      "question": "How would you secure data in a multi-tenant system so no tenant can see another's data?",
+      "topic": "Security",
+      "answer": "Tenant context: derive the tenant from authentication, never from client input, and carry it through every layer.\n\nEnforcement: the data access layer adds tenant filters automatically, so developers can't forget them. Row-level security in the database adds a second layer.\n\nCaches and search indexes must include the tenant in keys and filters.\n\nWithin a tenant, enforce object, field and record-level permissions on every query and API response.\n\nEncryption: in transit, at rest, and optionally with tenant-managed keys for sensitive customers.\n\nTesting: automated tests that try to access other tenants' data, plus regular penetration testing.\n\nAudit logs record access to sensitive data."
+    },
+    {
+      "question": "Design real-time dashboards showing sales metrics for each customer.",
+      "topic": "System Design",
+      "answer": "Data flow: record changes publish events to a stream. A stream processor maintains aggregates, such as pipeline value by stage or deals closed this quarter, per tenant and dimension, stored in a fast analytical store.\n\nQueries: dashboards read precomputed aggregates for speed. For flexible, ad hoc reports, query a columnar analytics database replicated from the operational data.\n\nPermissions: results must respect what each viewer can see, which complicates caching; cache per role or apply row-level filters in queries.\n\nFreshness: show when data was last updated; aggregates may lag by seconds or minutes.\n\nLimit expensive queries per tenant to protect shared resources."
+    },
+    {
+      "question": "Design a platform event bus that lets customers' apps subscribe to changes in their CRM data.",
+      "topic": "System Design",
+      "answer": "Publishing: record changes produce change events, written to a durable log partitioned by tenant.\n\nSubscriptions: external apps subscribe via streaming APIs or webhooks, filtered by object and event type. Internal apps consume from the log directly.\n\nReplay: each event has an ID so subscribers can resume from where they left off after disconnecting, within a retention window such as a few days.\n\nDelivery: at least once, so consumers must handle duplicates.\n\nFairness: limit event volume and subscriber connections per tenant.\n\nSecurity: subscribers receive only events for data they're allowed to see.\n\nMonitoring: track lag per subscriber and alert when consumers fall behind."
+    }
+  ],
+  "tips": [
+    "Understand metadata-driven multi-tenancy well.",
+    "Explain why platform limits exist and how to enforce them.",
+    "Design automation with clear execution order and recursion limits.",
+    "Make bulk operations asynchronous, idempotent and fair.",
+    "Treat tenant isolation as a first-class security concern.",
+    "State requirements and scale assumptions first."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

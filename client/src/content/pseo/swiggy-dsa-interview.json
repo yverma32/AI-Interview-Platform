@@ -1,0 +1,69 @@
+{
+  "slug": "swiggy-dsa-interview",
+  "company": "Swiggy",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Swiggy DSA Interview Questions & Answers (2026)",
+  "description": "Swiggy coding interview questions — shortest paths, scheduling, MST, intervals and capacity problems — with approaches and complexity explained.",
+  "intro": "Swiggy's problem-solving rounds favour graph and scheduling problems that echo its delivery business: shortest paths, capacity, time windows and assignment. Expect medium-to-hard problems and questions about your approach's complexity.",
+  "process": [
+    "The process often begins with an online coding assessment.",
+    "There are typically one or two problem-solving rounds of about an hour each.",
+    "Many roles include a machine coding or low-level design round.",
+    "Backend and system design rounds follow for experienced engineers.",
+    "A hiring manager round covers past work and fit."
+  ],
+  "questions": [
+    {
+      "question": "Given a weighted graph of roads, find the shortest travel time from a source to every location.",
+      "topic": "Graphs / Dijkstra",
+      "answer": "With non-negative weights, use Dijkstra's algorithm. Keep a distance array initialised to infinity, with the source at 0, and a min-heap of (distance, node). Pop the closest node; if its popped distance is stale (greater than the recorded distance), skip it. Otherwise relax each edge: if distance[node] + weight < distance[neighbour], update it and push the neighbour.\n\nWith a binary heap, time is O((V + E) log V).\n\nDijkstra fails with negative weights; Bellman-Ford handles them in O(V × E). For a single destination, you can stop as soon as it's popped, and A* with a distance heuristic speeds up map routing further."
+    },
+    {
+      "question": "Schedule tasks with a cooldown: identical tasks must be at least n intervals apart. Find the minimum total time.",
+      "topic": "Greedy / Counting",
+      "answer": "The most frequent task determines the structure. Let maxCount be the highest frequency and k the number of tasks with that frequency. Picture maxCount − 1 full blocks of length n + 1, followed by a final block containing the k most frequent tasks.\n\nMinimum time = max(total number of tasks, (maxCount − 1) × (n + 1) + k).\n\nThe max handles the case where there are so many distinct tasks that no idle time is needed. Time is O(N) to count.\n\nFor tasks A, A, A, B, B, B with n = 2, the answer is (3 − 1) × 3 + 2 = 8: A B idle A B idle A B. A simulation with a max-heap also works and is easier to adapt if the interviewer asks for the actual schedule."
+    },
+    {
+      "question": "Find the minimum cost to connect all delivery hubs with roads, given possible connections and their costs.",
+      "topic": "Graphs / Minimum Spanning Tree",
+      "answer": "This is a minimum spanning tree. Kruskal's algorithm: sort edges by cost, then add each edge if it connects two different components, checked with union-find. Stop after V − 1 edges. If fewer edges are added, the hubs can't all be connected.\n\nTime is O(E log E) for sorting, with near-constant union-find operations thanks to path compression and union by rank.\n\nPrim's algorithm grows the tree from one node using a min-heap of edges, O(E log V), and suits dense graphs.\n\nExplain why greedy works here: the cheapest edge crossing any cut of the graph is always safe to include."
+    },
+    {
+      "question": "A vehicle with fixed capacity picks up and drops off passengers at locations along a route. Can it complete all trips?",
+      "topic": "Arrays / Difference Array",
+      "answer": "Each trip is (passengers, from, to). Use a difference array over locations: add passengers at from and subtract at to, since they leave at the drop-off point. Then take a running sum along the route; if it ever exceeds capacity, return false.\n\nTime is O(n + L) for L locations, with O(L) space.\n\nIf locations are very large or sparse, use a sorted map of events, or sort the pickup and drop-off events, processing drop-offs before pickups at the same location. That's O(n log n).\n\nThis pattern of adding at the start and subtracting at the end applies to many capacity and booking problems."
+    },
+    {
+      "question": "Find the shortest clear path from the top-left to the bottom-right of a binary grid, moving in 8 directions.",
+      "topic": "Graphs / BFS",
+      "answer": "Each cell is a node, with up to 8 neighbours. Since every move has equal cost, BFS finds the shortest path.\n\nIf the start or end cell is blocked, return -1. Otherwise start BFS from (0, 0) with path length 1, mark cells visited when they're enqueued (not when dequeued, which causes duplicates), and explore all 8 directions. Return the length when the bottom-right cell is reached.\n\nTime and space are O(n²) for an n × n grid.\n\nFor weighted cells, switch to Dijkstra. Diagonal moves are the main difference from the 4-direction version, so double-check your direction array."
+    },
+    {
+      "question": "Design a time-based key-value store that returns the value for a key at a given timestamp.",
+      "topic": "Hashing / Binary Search",
+      "answer": "Store a hash map from key to a list of (timestamp, value) pairs. If set is called with increasing timestamps, as the problem usually guarantees, each list stays sorted.\n\nFor get(key, t), binary-search the key's list for the largest timestamp ≤ t and return its value, or an empty value if none exists.\n\nset is O(1) and get is O(log n) per key.\n\nA real example is a menu price history: what did this dish cost at the time an order was placed? If timestamps can arrive out of order, use a sorted structure such as a TreeMap with floorEntry instead of a list."
+    },
+    {
+      "question": "Insert a new interval into a sorted list of non-overlapping intervals, merging where needed.",
+      "topic": "Intervals",
+      "answer": "Walk the list in three phases. First, add all intervals that end before the new one starts; they don't overlap. Second, merge every interval that overlaps the new one, extending the new interval's start to the minimum and end to the maximum. Third, add the merged interval, then all remaining intervals.\n\nThis is O(n) time and O(n) for the output, since the list is already sorted.\n\nFor [[1,3],[6,9]] and new interval [2,5], the result is [[1,5],[6,9]]. The overlap condition is interval.start ≤ new.end and interval.end ≥ new.start; get the boundary cases right by testing touching intervals."
+    },
+    {
+      "question": "Find the cheapest route from a source to a destination with at most k stops.",
+      "topic": "Graphs / Bellman-Ford",
+      "answer": "Plain Dijkstra doesn't handle the stop limit, because a cheaper path with more stops might block a valid one.\n\nBellman-Ford limited to k + 1 rounds works well: keep a cost array, and in each round relax all edges using a copy of the previous round's costs, so each round adds at most one edge to any path. After k + 1 rounds, the destination's cost is the answer, or -1 if unreachable.\n\nTime is O(k × E).\n\nAlternatively, BFS by levels, tracking (node, cost, stops), or Dijkstra with state (cost, node, stops) that allows revisiting a node with fewer stops. Using a copy of the previous round in Bellman-Ford is the detail most people miss."
+    }
+  ],
+  "tips": [
+    "Prioritise graph algorithms: BFS, Dijkstra, MST and constrained shortest paths.",
+    "Practise scheduling, interval and capacity problems.",
+    "Explain why your approach is correct, especially for greedy algorithms.",
+    "State time and space complexity for each solution.",
+    "Prepare for a machine coding round with clean, extensible code.",
+    "Relate problems to real delivery scenarios when it helps you reason."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

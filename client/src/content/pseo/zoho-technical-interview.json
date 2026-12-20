@@ -1,0 +1,69 @@
+{
+  "slug": "zoho-technical-interview",
+  "company": "Zoho",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "Zoho Technical Interview Questions & Answers (2026)",
+  "description": "Zoho technical interview questions — C pointers, memory, OOP, DBMS, SQL, operating systems, networking and project discussion — with model answers.",
+  "intro": "Zoho's technical interviews go deep on fundamentals. Expect questions on C and pointers, object-oriented programming, databases, operating systems and networking, plus a detailed discussion of the code you wrote in earlier rounds.",
+  "process": [
+    "Technical interviews usually follow the programming rounds.",
+    "Interviewers often review and question the code you wrote earlier.",
+    "Questions cover C, OOP, DBMS, OS and networking.",
+    "You may be asked to write small programs or queries on paper or a computer.",
+    "The HR round follows for successful candidates."
+  ],
+  "questions": [
+    {
+      "question": "What is a pointer, and what is the difference between a pointer and an array in C?",
+      "topic": "C Programming",
+      "answer": "A pointer is a variable that stores a memory address. int *p = &x; makes p point to x, and *p reads or writes x.\n\nArrays and pointers are closely related: in most expressions, an array name decays to a pointer to its first element, so arr[i] is equivalent to *(arr + i).\n\nDifferences: an array is a fixed block of memory whose name can't be reassigned, while a pointer is a variable that can point elsewhere. sizeof(arr) gives the whole array's size, but sizeof(p) gives the pointer's size. When passed to a function, an array decays to a pointer, so the function can't know the array's length.\n\nCommon mistakes: dereferencing uninitialised or null pointers, and returning pointers to local variables."
+    },
+    {
+      "question": "Explain stack and heap memory.",
+      "topic": "Memory Management",
+      "answer": "The stack stores function call frames: local variables, parameters and return addresses. Allocation and freeing are automatic and very fast, happening as functions are called and return. Its size is limited, so deep recursion or large local arrays can cause a stack overflow.\n\nThe heap stores dynamically allocated memory, through malloc and free in C or new in C++ and Java. It's larger and its lifetime is controlled by the program, but allocation is slower, and in C you must free memory yourself.\n\nHeap problems: memory leaks (forgetting to free), dangling pointers (using memory after freeing) and double frees.\n\nIn Java, objects live on the heap and garbage collection frees them."
+    },
+    {
+      "question": "What is the difference between malloc and calloc?",
+      "topic": "C Programming",
+      "answer": "malloc(size) allocates a block of the given size in bytes and leaves its contents uninitialised, so it may contain leftover data.\n\ncalloc(count, size) allocates memory for an array of count elements of the given size and initialises all bytes to zero.\n\nBoth return a void pointer, or NULL if allocation fails, which you should check.\n\nrealloc(ptr, newSize) resizes a block, possibly moving it to a new address, so always assign its result to a temporary pointer first to avoid losing the original if it fails.\n\nEvery allocation must be released with free exactly once."
+    },
+    {
+      "question": "Explain method overloading and method overriding.",
+      "topic": "OOP",
+      "answer": "Overloading means several methods in the same class share a name but differ in parameter types or count, such as add(int, int) and add(double, double). The compiler chooses which to call at compile time: compile-time polymorphism. Return type alone can't distinguish overloads.\n\nOverriding means a subclass provides its own implementation of a method inherited from its parent, with the same signature. Which version runs is decided at runtime based on the actual object type: runtime polymorphism. For example, Shape.area() is overridden by Circle and Rectangle.\n\nIn Java, use @Override to catch mistakes. Static, final and private methods can't be overridden."
+    },
+    {
+      "question": "Write a SQL query to find the department with the highest average salary.",
+      "topic": "SQL",
+      "answer": "Assume employees(emp_id, name, dept_id, salary).\n\nSELECT dept_id, AVG(salary) AS avg_salary FROM employees GROUP BY dept_id ORDER BY avg_salary DESC LIMIT 1;\n\nIf several departments could tie, use a subquery: SELECT dept_id FROM employees GROUP BY dept_id HAVING AVG(salary) = (SELECT MAX(avg_sal) FROM (SELECT AVG(salary) AS avg_sal FROM employees GROUP BY dept_id) t);\n\nJoin with a departments table to show names.\n\nKnow the difference between WHERE, which filters rows before grouping, and HAVING, which filters groups after aggregation. LIMIT syntax varies; some databases use TOP or FETCH FIRST."
+    },
+    {
+      "question": "What is a deadlock, and what conditions cause it?",
+      "topic": "Operating Systems",
+      "answer": "A deadlock happens when a set of processes each wait for a resource held by another, so none can proceed.\n\nFour conditions must all hold: mutual exclusion (a resource is held by one process at a time), hold and wait (processes hold resources while waiting for others), no preemption (resources can't be taken away), and circular wait (a cycle of processes, each waiting for the next).\n\nPrevention breaks one condition, for example by ordering resources and always acquiring them in that order, which prevents circular wait.\n\nAvoidance, such as the banker's algorithm, grants resources only if the system stays in a safe state. Detection and recovery find cycles and terminate or roll back a process."
+    },
+    {
+      "question": "What happens when you type a URL into a browser?",
+      "topic": "Networking",
+      "answer": "The browser parses the URL and checks its cache. It resolves the domain to an IP address through DNS: browser cache, OS cache, then a recursive resolver querying root, top-level domain and authoritative servers.\n\nIt opens a TCP connection with the three-way handshake, and for HTTPS performs a TLS handshake to agree encryption keys and verify the server's certificate.\n\nIt sends an HTTP request; the server, possibly behind load balancers, processes it and returns a response with status, headers and the HTML body.\n\nThe browser parses the HTML, requests CSS, JavaScript and images, builds the DOM and render tree, lays out the page and paints it.\n\nCaching and keep-alive connections speed up later requests."
+    },
+    {
+      "question": "Walk me through the program you wrote in the programming round. How would you improve it?",
+      "topic": "Code Review",
+      "answer": "Zoho interviewers often review your earlier code, so be ready to explain it clearly.\n\nStructure your answer: describe the approach and data structures you chose and why; walk through how it handles a sample input; state its time and space complexity; and point out edge cases it handles or misses.\n\nThen suggest improvements honestly: a more efficient algorithm, clearer function decomposition, better variable names, input validation or removing duplicated code.\n\nIf the interviewer finds a bug, don't get defensive. Trace through it, acknowledge it and explain the fix. Showing that you can critique your own code is valued highly."
+    }
+  ],
+  "tips": [
+    "Master C fundamentals: pointers, memory allocation and output prediction.",
+    "Revise OOP concepts with simple code examples.",
+    "Practise SQL queries with grouping and subqueries.",
+    "Know OS and networking basics such as deadlocks and how the web works.",
+    "Be ready to explain and improve your earlier programs.",
+    "Think aloud when solving problems on the spot."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

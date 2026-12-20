@@ -1,0 +1,69 @@
+{
+  "slug": "capgemini-aptitude-test",
+  "company": "Capgemini",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Capgemini Aptitude Test Questions & Answers (2026)",
+  "description": "Capgemini aptitude test questions with solutions: pseudocode, English, and how to approach the game-based aptitude challenges like the switch and digit games.",
+  "intro": "Capgemini's assessment is unusual: alongside pseudocode and English it includes game-based aptitude challenges that test pattern recognition, memory and logic under time pressure. Knowing how each game works in advance is a big advantage.",
+  "process": [
+    "Freshers usually apply for Analyst or Senior Analyst roles through campus or off-campus drives.",
+    "The assessment typically includes a pseudocode section, an English communication test and game-based aptitude.",
+    "A behavioural competency test and, for some roles, a coding section are also commonly reported.",
+    "Sections are usually elimination-based, so you need to clear each one to continue.",
+    "Candidates who clear the assessment move to a technical and HR interview."
+  ],
+  "questions": [
+    {
+      "question": "In the switch challenge, input symbols ▲ ● ■ ◆ become ● ◆ ▲ ■. What is the switch code?",
+      "topic": "Game-based Aptitude",
+      "answer": "The code tells you which input position ends up in each output position.\n\nOutput 1 is ●, which was input position 2. Output 2 is ◆, input position 4. Output 3 is ▲, input position 1. Output 4 is ■, input position 3.\n\nThe code is 2413.\n\nIn the game, you choose from several options under a timer, and difficulty increases as you get answers right. Work position by position instead of trying to see the whole pattern at once; with practice it takes a few seconds."
+    },
+    {
+      "question": "In the digit challenge, fill the blanks with distinct digits from 1 to 9 so that _ × _ − _ = 10.",
+      "topic": "Game-based Aptitude",
+      "answer": "Look for a product slightly above 10, then subtract. 3 × 4 = 12, and 12 − 2 = 10, so one answer is 3, 4, 2. Others work too: 2 × 7 − 4 = 10 is another valid answer.\n\nThe strategy is to handle multiplication or division first, because it narrows the options fastest, then use addition or subtraction to adjust.\n\nAnswers usually must use each digit once, so double-check for repeats before submitting. Speed improves a lot after a few practice rounds."
+    },
+    {
+      "question": "How should you approach the grid (memory) challenge?",
+      "topic": "Game-based Aptitude",
+      "answer": "In the grid challenge you are shown dots in positions on a grid, one at a time, and between them you answer quick unrelated questions, often about whether a figure is symmetrical. At the end you must recall the positions of the dots in order.\n\nTo do well, encode each position in a memorable way, such as \"top-left, centre, bottom-right\" or as a shape the dots trace. Answer the in-between questions quickly so you don't lose the sequence.\n\nAccuracy on both the memory part and the in-between questions counts, so don't sacrifice one for the other."
+    },
+    {
+      "question": "What does fun(7) return? fun(n): if n ≤ 1 return 1; else return n × fun(n − 2)",
+      "topic": "Pseudocode",
+      "answer": "Trace the recursion: fun(7) = 7 × fun(5) = 7 × 5 × fun(3) = 7 × 5 × 3 × fun(1).\n\nfun(1) returns 1, so the result is 7 × 5 × 3 × 1 = 105.\n\nThis computes the double factorial of odd numbers. For recursion questions, write each call on a new line until you hit the base case, then multiply back up. Watch the base case carefully: with n ≤ 1, fun(0) also returns 1, which matters for even inputs."
+    },
+    {
+      "question": "What are the values of a, b and c? a = 5 AND 3; b = 5 OR 3; c = 5 XOR 3 (bitwise).",
+      "topic": "Pseudocode",
+      "answer": "Write the numbers in binary: 5 = 101 and 3 = 011.\n\nAND keeps bits set in both: 001 = 1.\nOR keeps bits set in either: 111 = 7.\nXOR keeps bits set in exactly one: 110 = 6.\n\nSo a = 1, b = 7 and c = 6.\n\nBitwise operations come up regularly in Capgemini's pseudocode section. A useful check: a + b = (x AND y) + (x OR y) always equals x + y, here 1 + 7 = 8 = 5 + 3."
+    },
+    {
+      "question": "What is the final value of s? i = 0, s = 0; while i < 10: i = i + 3; s = s + i",
+      "topic": "Pseudocode",
+      "answer": "Trace each iteration, checking the condition before the body.\n\ni = 0 < 10: i becomes 3, s = 3.\ni = 3 < 10: i becomes 6, s = 9.\ni = 6 < 10: i becomes 9, s = 18.\ni = 9 < 10: i becomes 12, s = 30.\ni = 12 is not less than 10, so the loop stops.\n\ns = 30. The trap is stopping at 9: the condition is checked before i is increased, so the last addition uses 12."
+    },
+    {
+      "question": "Fill in the blank: \"She is ___ honest woman.\" (a / an / the)",
+      "topic": "English",
+      "answer": "The answer is \"an\".\n\nThe choice between \"a\" and \"an\" depends on the sound, not the letter. \"Honest\" starts with a silent h, so it begins with a vowel sound, and we say \"an honest woman\". The opposite case is \"a university\", which starts with a \"yoo\" sound.\n\nArticle questions are quick marks in the English section once you apply the sound rule."
+    },
+    {
+      "question": "How do you prepare for the behavioural competency test?",
+      "topic": "Behavioural Assessment",
+      "answer": "The behavioural test presents statements or workplace situations and asks how much you agree, or which response you'd choose. There are no strictly right answers, but it looks for traits relevant to the job, such as teamwork, reliability, adaptability and learning.\n\nAnswer honestly and consistently. These tests often repeat similar ideas in different wording, and contradictory answers can count against you.\n\nAvoid always choosing the most extreme option. Think about how you actually behave at work or in college projects, and answer at a steady pace rather than overthinking each statement."
+    }
+  ],
+  "tips": [
+    "Practise the game-based challenges before the test. Knowing how the switch, digit, grid and motion games work saves time and nerves.",
+    "Trace pseudocode with a table of variable values, especially loops, recursion and bitwise operations.",
+    "Revise English basics such as articles, prepositions and tenses.",
+    "Answer the behavioural test honestly and consistently rather than trying to guess the ideal answer.",
+    "Use a reliable internet connection and a quiet room, since the games are timed and sensitive to interruptions.",
+    "Prepare coding basics if your role includes a coding section."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

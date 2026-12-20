@@ -1,0 +1,69 @@
+{
+  "slug": "cognizant-aptitude-test",
+  "company": "Cognizant",
+  "round": "Aptitude Test",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Cognizant Aptitude Test Questions & Answers (2026)",
+  "description": "Cognizant GenC aptitude test questions with worked solutions — quantitative aptitude, logical reasoning and English — for freshers preparing for 2026 drives.",
+  "intro": "Cognizant's GenC assessments start with an aptitude section covering quantitative, logical and English ability. The questions are standard, but the time limits are tight, so shortcut methods matter more than knowing every topic.",
+  "process": [
+    "Freshers apply through campus or off-campus drives for GenC roles; higher tracks such as GenC Next and GenC Pro pay more.",
+    "The assessment typically includes quantitative aptitude, logical reasoning and English comprehension.",
+    "Higher tracks add coding problems to the assessment.",
+    "Sections are timed, and sectional performance can matter as well as the total.",
+    "Candidates who clear the assessment move to technical and HR interviews."
+  ],
+  "questions": [
+    {
+      "question": "Three bells ring at intervals of 6, 8 and 12 minutes. If they ring together at 9:00 AM, when will they next ring together?",
+      "topic": "LCM and HCF",
+      "answer": "They ring together again after the LCM of 6, 8 and 12.\n\n6 = 2 × 3, 8 = 2³, 12 = 2² × 3, so the LCM = 2³ × 3 = 24 minutes.\n\nThey next ring together at 9:24 AM.\n\nAny question about events repeating together uses the LCM. Questions about dividing things into the largest equal groups use the HCF."
+    },
+    {
+      "question": "A student needs 40% to pass. He scores 178 marks and fails by 22 marks. What are the maximum marks?",
+      "topic": "Percentages",
+      "answer": "Pass marks = 178 + 22 = 200.\n\n200 is 40% of the maximum, so maximum = 200 / 0.4 = 500.\n\nThe key step is converting \"fails by 22\" into the pass mark. If he had passed by 22 marks instead, the pass mark would be 178 − 22 = 156."
+    },
+    {
+      "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate of interest?",
+      "topic": "Simple Interest",
+      "answer": "If the sum doubles, the interest earned equals the principal. Take the principal as 100, so interest = 100 over 8 years.\n\nRate = (SI × 100) / (P × T) = (100 × 100) / (100 × 8) = 12.5% per year.\n\nShortcut: at simple interest, a sum becomes n times itself in T years at a rate of (n − 1) × 100 / T percent."
+    },
+    {
+      "question": "A, B, C, D and E sit in a row. C is in the middle. A is immediately to the left of C. B sits at one end but not next to A. E is not at an end. Who sits at the left end?",
+      "topic": "Seating Arrangement",
+      "answer": "Number the seats 1 to 5 from the left. C is in seat 3, so A is in seat 2.\n\nB is at an end, seat 1 or 5. Seat 1 is next to A, so B is in seat 5.\n\nD and E take seats 1 and 4. E is not at an end, so E is in seat 4 and D is in seat 1.\n\nThe order is D, A, C, E, B, so D sits at the left end.\n\nFix the most certain clue first (C in the middle), then place people relative to it. Drawing five blanks takes seconds and prevents errors."
+    },
+    {
+      "question": "What is the value of x? Statement 1: x² = 16. Statement 2: x > 0.",
+      "topic": "Data Sufficiency",
+      "answer": "Statement 1 alone gives x = 4 or x = −4, which is not a single value, so it is not sufficient.\n\nStatement 2 alone only says x is positive, so it is not sufficient.\n\nTogether, x must be 4. The answer is that both statements together are sufficient, but neither alone is.\n\nIn data sufficiency you don't need to solve fully; you only need to decide whether a unique answer is possible. Watch for squares, which always allow a negative root."
+    },
+    {
+      "question": "Find the next letter in the series: A, C, F, J, O, ?",
+      "topic": "Letter Series",
+      "answer": "Convert letters to positions: A = 1, C = 3, F = 6, J = 10, O = 15. The gaps are 2, 3, 4, 5, so the next gap is 6.\n\n15 + 6 = 21, which is U.\n\nMemorise the alphabet positions, or at least landmarks like E = 5, J = 10, O = 15, T = 20 and Y = 25. Letter series then become ordinary number series."
+    },
+    {
+      "question": "Improve the sentence: \"If I would have known about the meeting, I would have attended it.\"",
+      "topic": "English",
+      "answer": "The correct version is \"If I had known about the meeting, I would have attended it.\"\n\nThis is the third conditional, which describes an unreal past situation. The \"if\" clause takes the past perfect (had known), and the result clause takes would have + past participle. \"Would have\" never appears in the \"if\" clause.\n\nConditionals, tense consistency and subject-verb agreement are the most frequent sentence-correction topics in Cognizant's English section."
+    },
+    {
+      "question": "Doctor is to Hospital as Teacher is to ___?",
+      "topic": "Analogies",
+      "answer": "The answer is School.\n\nThe relationship is a professional and their place of work. A doctor works in a hospital, and a teacher works in a school.\n\nFor analogy questions, state the relationship in a short sentence first (\"A works in B\"), then test each option against it. This avoids options that are related to the word but in a different way, such as \"Student\" or \"Book\"."
+    }
+  ],
+  "tips": [
+    "Speed matters most. Learn shortcuts for percentages, interest, LCM/HCF and averages.",
+    "For seating and arrangement puzzles, fix the most certain clue first and draw the positions.",
+    "Practise data sufficiency by deciding whether an answer is unique, without fully solving.",
+    "Memorise alphabet positions to handle letter series quickly.",
+    "Revise grammar rules such as conditionals and tenses for the English section.",
+    "If you're targeting GenC Next or GenC Pro, prepare coding alongside aptitude."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

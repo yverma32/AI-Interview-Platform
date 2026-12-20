@@ -1,0 +1,69 @@
+{
+  "slug": "zoho-coding-round",
+  "company": "Zoho",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Zoho Coding Round Questions & Answers (2026)",
+  "description": "Zoho coding round questions — pattern printing, string manipulation, matrix problems, number puzzles and implementation tasks — with clear solutions.",
+  "intro": "Zoho's hiring process is known for its programming rounds, which test logic and implementation skill rather than library knowledge. Expect pattern printing, string and matrix manipulation and number problems, often solved without built-in helper functions.",
+  "process": [
+    "The process often starts with a written round of aptitude and C programming output questions.",
+    "A basic programming round follows, with several short problems.",
+    "An advanced programming round may involve a larger implementation task or system simulation.",
+    "Technical and HR interviews come after the programming rounds.",
+    "Rounds and their order can vary by role and hiring drive."
+  ],
+  "questions": [
+    {
+      "question": "Print the following pattern for n = 4: 1, then 2 3, then 4 5 6, then 7 8 9 10 on successive rows.",
+      "topic": "Pattern Printing",
+      "answer": "This is Floyd's triangle. Keep a counter starting at 1. For each row i from 1 to n, print i numbers, incrementing the counter after each, then move to a new line.\n\nfor (int i = 1, num = 1; i <= n; i++) { for (int j = 1; j <= i; j++) print(num++ + \" \"); println(); }\n\nTime is O(n²).\n\nPattern questions test loop control. Common variants: pyramids with spaces for alignment, diamond shapes, Pascal's triangle, and alphabet patterns. Work out the number of spaces and items per row as formulas in terms of the row number before coding."
+    },
+    {
+      "question": "Print a string in an X shape: for \"PROGRAM\", print characters on both diagonals of a square grid.",
+      "topic": "Pattern Printing / Strings",
+      "answer": "For a string of length n (odd), print an n × n grid. At row i, the characters belong at column i and column n − 1 − i; every other position is a space.\n\nfor i in 0..n−1: for j in 0..n−1: if j == i print s[i], else if j == n − 1 − i print s[j], else print ' '.\n\nAt the centre row the two diagonals meet at the same position, so print the character once.\n\nTime is O(n²).\n\nThis classic Zoho question tests careful indexing. Clarify which character appears on the anti-diagonal; one common version prints s[n − 1 − i] there instead of s[j]."
+    },
+    {
+      "question": "Given a string like \"a1b10c3\", expand it to \"abbbbbbbbbbccc\".",
+      "topic": "Strings",
+      "answer": "Walk through the string. When you see a letter, remember it. Then read all following digits to build the number, which may have several digits, such as 10. Append the letter that many times.\n\nint i = 0; while (i < s.length) { char c = s[i++]; int count = 0; while (i < s.length && isDigit(s[i])) count = count * 10 + (s[i++] − '0'); append c count times; }\n\nTime is O(output length).\n\nThe multi-digit count is the trap. The reverse problem, compressing \"aaabb\" to \"a3b2\", is also common."
+    },
+    {
+      "question": "Print the elements of a matrix in spiral order.",
+      "topic": "Matrices",
+      "answer": "Track four boundaries: top, bottom, left and right. Loop while top ≤ bottom and left ≤ right: print the top row from left to right, then top++; print the right column top to bottom, then right−−; if top ≤ bottom, print the bottom row right to left, then bottom−−; if left ≤ right, print the left column bottom to top, then left++.\n\nTime is O(m × n).\n\nThe two checks prevent printing a row or column twice when the matrix isn't square. Test with a single row, a single column and a 3 × 4 matrix."
+    },
+    {
+      "question": "Sort an array so that odd positions hold numbers in descending order and even positions hold numbers in ascending order.",
+      "topic": "Arrays / Sorting",
+      "answer": "Clarify whether positions are 1-based; Zoho problems often use 1-based positions.\n\nSeparate elements at odd positions and even positions into two lists. Sort the odd-position list in descending order and the even-position list in ascending order. Write them back to their original positions.\n\nFor [13, 2, 4, 15, 12, 10, 5] with 1-based positions: odd positions hold 13, 4, 12, 5, sorted descending to 13, 12, 5, 4; even positions hold 2, 15, 10, sorted ascending to 2, 10, 15. The result is [13, 2, 12, 10, 5, 15, 4].\n\nTime is O(n log n). You may be asked to write the sort yourself rather than use a library."
+    },
+    {
+      "question": "Check whether a number is a palindrome without converting it to a string.",
+      "topic": "Number Logic",
+      "answer": "Reverse the number digit by digit: take the last digit with n % 10, append it to the reversed number with reversed = reversed × 10 + digit, and drop it with n = n / 10. Compare the reversed number with the original.\n\nNegative numbers aren't palindromes because of the minus sign.\n\nTo avoid overflow, reverse only half the digits: stop when the remaining number is less than or equal to the reversed half, then compare them (dividing the reversed half by 10 for odd lengths).\n\nTime is O(number of digits).\n\nRelated questions: Armstrong numbers, perfect numbers, digit sums and strong numbers."
+    },
+    {
+      "question": "Find the longest word in a sentence that is a palindrome.",
+      "topic": "Strings",
+      "answer": "Split the sentence into words manually or with a split function, if allowed. For each word, check whether it's a palindrome with two pointers moving towards the centre, comparing characters case-insensitively. Track the longest palindrome found.\n\nTime is O(total characters).\n\nClarify ties (first or last occurrence), punctuation and whether single letters count.\n\nZoho rounds sometimes forbid built-in functions such as split or reverse, so practise writing the word splitting and comparison yourself with index loops."
+    },
+    {
+      "question": "Implement a simple railway ticket booking system with berths and a waiting list.",
+      "topic": "Implementation / OOP",
+      "answer": "This kind of task is typical of Zoho's advanced programming round: a small console application built within a time limit.\n\nModel the classes: Passenger (name, age, berth preference), Ticket (ID, passenger, allotted berth, status), and a BookingSystem holding available berths by type, a queue for reservation against cancellation (RAC) and a waiting list.\n\nBooking: allot the preferred berth if available, otherwise any free berth, then RAC, then the waiting list, rejecting when everything is full. Apply rules such as preferring lower berths for senior citizens.\n\nCancellation: free the berth, move the first RAC passenger into it, and move the first waiting-list passenger into RAC.\n\nAdd commands to book, cancel and print booked and available tickets. Clean structure and correct edge cases matter more than polish."
+    }
+  ],
+  "tips": [
+    "Practise pattern printing and string manipulation without library functions.",
+    "Revise C basics, including pointers and output-prediction questions.",
+    "Prepare for a larger implementation task in the advanced round.",
+    "Design simple classes before coding the implementation task.",
+    "Test with edge cases such as empty input and single elements.",
+    "Manage time; finishing working code beats a perfect partial solution."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

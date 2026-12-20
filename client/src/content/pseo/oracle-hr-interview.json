@@ -1,0 +1,69 @@
+{
+  "slug": "oracle-hr-interview",
+  "company": "Oracle",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Oracle HR Interview Questions & Answers (2026)",
+  "description": "Oracle HR interview questions — introductions, motivation, teamwork, handling pressure, relocation and salary — with sample answers and tips.",
+  "intro": "Oracle's HR round assesses communication, motivation and fit, and confirms practical details such as location and joining date. It's usually conversational, but prepared, honest answers make a strong impression.",
+  "process": [
+    "The HR round usually comes after the technical rounds.",
+    "It typically lasts 20–40 minutes.",
+    "Questions cover background, motivation, teamwork and expectations.",
+    "Practical details such as location, joining date and documents are confirmed.",
+    "For experienced roles, compensation discussions may happen in this round."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about yourself.",
+      "topic": "Introduction",
+      "answer": "Give a short, structured summary in under two minutes: your background, key skills, a notable achievement and why you're interested in this role.\n\nExample: \"I'm a final-year computer science student. I enjoy backend development and databases; my main project was a library management system using Java and SQL, where I designed the schema and optimised slow queries with indexes, cutting report times significantly. I also completed an internship working on REST APIs. I'm interested in Oracle because databases and cloud infrastructure are exactly where I want to build depth.\"\n\nAvoid repeating your resume line by line or sharing unrelated personal details."
+    },
+    {
+      "question": "Why do you want to join Oracle?",
+      "topic": "Motivation",
+      "answer": "Show that you know what Oracle does: its database, cloud infrastructure (OCI), enterprise applications and Java stewardship.\n\nExample: \"I've worked with SQL in most of my projects, and Oracle Database is one of the most widely used enterprise databases. I'd like to learn how software that businesses depend on is built and kept reliable. Oracle's growth in cloud infrastructure also interests me, because it combines systems engineering with large scale. I'm keen to learn from experienced engineers working on these products.\"\n\nTie your answer to your own interests, rather than only describing the company's size or brand."
+    },
+    {
+      "question": "What are your strengths and weaknesses?",
+      "topic": "Self-awareness",
+      "answer": "Strengths: pick one or two relevant to the role, backed by evidence. \"I'm persistent in debugging. In my internship I tracked down an intermittent failure caused by a time zone bug that others had given up on.\"\n\nWeakness: choose something real that doesn't undermine the role, and show what you're doing about it. \"I used to hesitate to ask questions, trying to solve everything alone, which sometimes cost time. Now I set myself a time limit before asking for help, and I've found it speeds up my work and helps me learn.\"\n\nAvoid disguised strengths such as \"I'm a perfectionist\"; interviewers hear them constantly."
+    },
+    {
+      "question": "Describe a time you worked in a team and faced a disagreement.",
+      "topic": "Teamwork",
+      "answer": "Use the STAR structure: situation, task, action and result.\n\nExample: \"In a college project, two of us disagreed about whether to use a relational database or a NoSQL store. Instead of arguing, we listed our requirements: structured data, relationships between entities and reporting needs. Seeing them written down, we agreed a relational database fit better. My teammate then took the lead on the schema, and the project went smoothly.\"\n\nShow that you listen, use facts to resolve disagreements and keep relationships positive."
+    },
+    {
+      "question": "How do you handle pressure and tight deadlines?",
+      "topic": "Work Style",
+      "answer": "Give a concrete approach and an example.\n\n\"I break the work into smaller tasks, prioritise what matters most for the deadline and communicate early if something's at risk. During final exams, I also had a project deadline; I planned the week in detail, finished the core features first and left optional improvements for the end. Both went well.\"\n\nShow calm organisation rather than heroics. Mentioning that you flag risks early, rather than silently working overtime, signals maturity."
+    },
+    {
+      "question": "Are you willing to relocate or work in shifts?",
+      "topic": "Flexibility",
+      "answer": "Answer honestly; this affects where you'll be placed.\n\nIf you're flexible: \"Yes, I'm open to relocating to any Oracle location. I see it as part of starting my career.\"\n\nIf you have a constraint, state it clearly and politely: \"I'm open to relocating; Bengaluru or Hyderabad would be my preference because of family, but I'm flexible if the role requires another location.\"\n\nFor shifts, ask what's typical for the team before committing, and be honest about any limits. Saying yes and backing out later creates bigger problems."
+    },
+    {
+      "question": "Where do you see yourself in five years?",
+      "topic": "Career Goals",
+      "answer": "Show ambition that fits the company and role.\n\nExample: \"In five years, I'd like to be a strong engineer with deep expertise in an area such as databases or distributed systems, trusted to own significant components and to mentor newer team members. I'd like to grow within Oracle by taking on bigger responsibilities as I learn.\"\n\nAvoid saying you plan to leave for higher studies or start a company soon, unless you're comfortable with how that may be received. Keep the answer about growth and contribution."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Always ask one or two thoughtful questions. They show genuine interest.\n\nGood options: \"What does the training or onboarding programme look like for new joiners?\", \"Which products or teams might I work on?\", \"How is performance evaluated in the first year?\" and \"What do engineers who succeed here have in common?\"\n\nAvoid asking only about salary, leave or work-from-home rules in your first question, and don't ask anything easily found on the company website.\n\nThank the interviewer at the end."
+    }
+  ],
+  "tips": [
+    "Prepare a crisp two-minute introduction.",
+    "Learn about Oracle's main products: database, cloud infrastructure and applications.",
+    "Use STAR stories for teamwork and challenge questions.",
+    "Be honest about relocation and constraints.",
+    "Keep your resume details consistent with what you say.",
+    "Prepare questions to ask at the end."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

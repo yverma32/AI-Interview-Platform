@@ -1,0 +1,69 @@
+{
+  "slug": "zepto-dsa-interview",
+  "company": "Zepto",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "startup",
+  "title": "Zepto DSA Interview Questions & Answers (2026)",
+  "description": "Zepto coding interview questions — intervals, Dijkstra-style grid search, binary search on the answer, multi-source BFS, sliding windows and data structure design — with solutions.",
+  "intro": "Zepto's coding rounds use medium-difficulty problems, often with a quick-commerce flavour: delivery routes, store distances and time windows. Interviewers want an optimal approach, clean code and a clear explanation of complexity.",
+  "process": [
+    "The process often begins with an online assessment or coding screen.",
+    "There are typically one or two problem-solving rounds.",
+    "Some roles include a machine coding or low-level design round.",
+    "Experienced candidates also face system design and backend rounds.",
+    "A final round with a manager covers ownership and pace."
+  ],
+  "questions": [
+    {
+      "question": "Given a list of delivery time slots as intervals, find the minimum number to remove so the rest don't overlap.",
+      "topic": "Greedy / Intervals",
+      "answer": "Sort intervals by end time. Greedily keep the interval that ends earliest, then skip any interval that starts before the last kept interval ends, counting each skipped one as removed.\n\nChoosing the earliest end leaves the most room for the remaining intervals, which is why the greedy choice is optimal.\n\nTime is O(n log n) for sorting; space is O(1) beyond sorting.\n\nFor [[1,2],[2,3],[3,4],[1,3]], remove one interval ([1,3]). Clarify whether touching intervals such as [1,2] and [2,3] count as overlapping; usually they don't."
+    },
+    {
+      "question": "A rider crosses a grid of heights. The effort of a route is the largest height difference between consecutive cells. Find the route with minimum effort.",
+      "topic": "Graphs / Dijkstra",
+      "answer": "This is a shortest-path problem where the path cost is the maximum edge weight, not the sum. Dijkstra's algorithm still works: use a min-heap of (effort, cell), where moving to a neighbour costs max(current effort, height difference). Pop the smallest effort, skip if already finalised, and stop when you reach the bottom-right cell.\n\nTime is O(m × n × log(m × n)).\n\nAlternatives: binary search on the effort value, checking with BFS whether the destination is reachable using only edges at or below it; or union-find, adding edges in increasing order of weight until start and end connect.\n\nExplaining why Dijkstra still works when cost is a maximum shows real understanding."
+    },
+    {
+      "question": "Packages with given weights must be delivered in order within D days. Find the minimum vehicle capacity needed.",
+      "topic": "Binary Search on Answer",
+      "answer": "The answer lies between the heaviest package (one package must fit) and the total weight (everything in one day). For a candidate capacity, simulate greedily: fill each day until the next package doesn't fit, then start a new day. If the days needed are ≤ D, the capacity works.\n\nFeasibility is monotonic: if a capacity works, every larger capacity works too. So binary search for the smallest feasible capacity.\n\nTime is O(n log S), where S is the total weight.\n\nThe same pattern solves many problems: minimum speed to finish within a time limit, splitting an array to minimise the largest sum, and so on. Recognising monotonic feasibility is the key skill."
+    },
+    {
+      "question": "Given a grid with dark stores and empty cells, find each cell's distance to its nearest store.",
+      "topic": "Graphs / Multi-source BFS",
+      "answer": "Running a BFS from every cell is too slow. Instead, put all stores into the queue at once with distance 0, and run a single BFS outward. The first time a cell is reached, its distance is to the nearest store, because BFS expands in order of distance from all sources simultaneously.\n\nTime and space are O(m × n).\n\nMark cells as visited when they're enqueued, not when dequeued, to avoid adding cells multiple times. Blocked cells, such as walls, are simply never enqueued.\n\nThe same technique solves rotting oranges, walls and gates, and similar problems."
+    },
+    {
+      "question": "Find the top K most ordered products in the last hour, from a stream of order events.",
+      "topic": "Sliding Window / Heaps",
+      "answer": "Maintain counts per product within a sliding one-hour window. Bucket events by minute: keep 60 buckets of product counts and a running total per product. When a minute expires, subtract its bucket from the totals.\n\nTo answer a top-K query, scan the totals with a min-heap of size K: O(n log K) for n products. If queries are frequent, maintain a sorted structure updated with each count change.\n\nBucketing trades precision (window edges are per minute) for bounded memory.\n\nAt very large scale, approximate structures such as Count-Min Sketch with a heap of heavy hitters reduce memory, accepting small errors. In an interview, ask whether exact answers are required."
+    },
+    {
+      "question": "Design a structure that adds numbers to a stream and returns the product of the last K numbers.",
+      "topic": "Prefix Products",
+      "answer": "Keep a list of prefix products, starting with [1]. When adding a number, append last × number. The product of the last K numbers is prefix[n] / prefix[n − K].\n\nZeros break division, so when a zero arrives, reset the list to [1]. For a query, if K is at least the current list length, a zero lies within the last K numbers, so return 0.\n\nBoth operations are O(1).\n\nThis is the multiplicative version of prefix sums. Watch for overflow; the problem usually guarantees products fit, but mention it."
+    },
+    {
+      "question": "Encode a list of strings into a single string and decode it back.",
+      "topic": "Strings",
+      "answer": "Delimiters alone fail because strings can contain any character. Use length prefixes: for each string, write its length, a separator such as '#', then the string itself. For [\"ab\", \"c#d\"], the encoding is \"2#ab3#c#d\".\n\nTo decode, read digits up to the '#' to get the length, then take exactly that many characters, and repeat.\n\nThis works for any content because the length tells you exactly where each string ends, so '#' inside a string is never misread.\n\nBoth operations are O(total length). This is the same idea used in network protocols that prefix messages with their length."
+    },
+    {
+      "question": "Design a system that records riders checking in and out at locations and returns the average travel time between two locations.",
+      "topic": "Hashing / Design",
+      "answer": "Use two hash maps. The first maps a rider ID to their check-in (location, time). The second maps a (start, end) pair to (total time, trip count).\n\ncheckIn(id, location, t) stores the check-in. checkOut(id, location, t) looks up the check-in, adds t − startTime to the pair's total, increments the count and removes the check-in. getAverage(start, end) returns total / count.\n\nAll operations are O(1).\n\nUse a composite key, such as a string \"start->end\" or a pair object, carefully. Discussion points: handling a rider who checks out without checking in, and keeping only recent trips for averages that reflect current traffic."
+    }
+  ],
+  "tips": [
+    "Practise binary search on the answer; it appears often in logistics-style problems.",
+    "Know BFS variants, including multi-source BFS and Dijkstra on grids.",
+    "Prove greedy choices with a short argument.",
+    "Expect data structure design questions with clean, testable code.",
+    "Ask clarifying questions about input sizes and edge cases.",
+    "Explain complexity and alternatives for each solution."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

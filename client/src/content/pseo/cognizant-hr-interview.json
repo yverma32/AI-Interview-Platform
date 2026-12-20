@@ -1,0 +1,69 @@
+{
+  "slug": "cognizant-hr-interview",
+  "company": "Cognizant",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Cognizant HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Cognizant HR interview questions for freshers — company knowledge, why Cognizant, priorities, higher studies and salary — with natural sample answers.",
+  "intro": "Cognizant's HR round is short and mostly predictable. It checks your communication, your knowledge of the company, and whether you will commit to the role, location and joining timeline.",
+  "process": [
+    "The HR interview follows the technical round, sometimes on the same day.",
+    "It typically lasts 10–15 minutes.",
+    "Questions cover your background, Cognizant, flexibility, and a behavioural question or two.",
+    "HR may confirm your academic details, gaps and backlogs.",
+    "Offers are released after the drive results and document verification."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about Cognizant?",
+      "topic": "Company Knowledge",
+      "answer": "Cover the basics and something about its work.\n\n\"Cognizant was founded in 1994, originally as a technology unit of Dun & Bradstreet, and is headquartered in Teaneck, New Jersey. It is one of the largest IT services companies, and most of its employees are in India, with major centres in Chennai, Bengaluru, Pune and Hyderabad. It works with clients in healthcare, banking, insurance and retail on digital, cloud and IT services. For freshers, its GenC programme has a clear training and career structure, which appeals to me.\"\n\nThe Dun & Bradstreet origin is a detail most candidates won't mention."
+    },
+    {
+      "question": "Why do you want to join Cognizant?",
+      "topic": "Motivation",
+      "answer": "\"I want to start my career with structured training and real client work, and Cognizant's GenC programme offers both. Cognizant is strong in healthcare and financial services, domains where software has real impact, and I'd like to build domain knowledge alongside technical skills. I've also spoken to a senior from my college who joined last year; she told me how much she learned in her first project, which convinced me this is a good place to start.\"\n\nPersonal, specific reasons are more convincing than general praise."
+    },
+    {
+      "question": "How do you prioritise when you have several deadlines at once?",
+      "topic": "Behavioural",
+      "answer": "Give a method and an example.\n\n\"I list everything, estimate how long each task takes, and order them by deadline and impact. Then I start with the task that blocks others or carries the biggest consequence if it's late. In my last semester I had a project demo, two assignments and lab exams in the same week. I finished the demo work first because my teammates depended on my part, then did the assignments in deadline order. I told one professor early that I might need an extra day, and in the end I didn't.\"\n\nCommunicating early is a point interviewers like."
+    },
+    {
+      "question": "Tell me about a time you went beyond what was expected.",
+      "topic": "Behavioural",
+      "answer": "Use STAR and make the extra effort clear.\n\n\"For a database course assignment, we only had to design the schema for a library system. I also built a small web interface on top of it, so the professor could actually search for and issue books, and I wrote test data for a thousand books to show the queries were indexed properly. It took an extra weekend. The professor used it as an example for the next batch, and I learned more about indexing from testing it than from the lectures.\"\n\nPick something where the extra effort taught you something, not just extra hours."
+    },
+    {
+      "question": "Are you planning to pursue higher studies?",
+      "topic": "Commitment",
+      "answer": "The interviewer wants to know if you'll leave soon after joining.\n\n\"Not in the near future. I want to build industry experience first and understand which area I want to specialise in. If I study further later, I'd prefer part-time options or certifications that I can do while working, such as cloud certifications, which I'm already interested in.\"\n\nIf you have firm plans to leave for a master's in a year, it's better not to accept the offer than to misrepresent it."
+    },
+    {
+      "question": "What are your salary expectations?",
+      "topic": "Compensation",
+      "answer": "For fresher roles, packages are usually fixed by the hiring track, so this mainly tests your attitude.\n\n\"As a fresher, my priority is learning and getting good project exposure. I understand the package for the GenC role is standard, and I'm comfortable with it. I'm confident that if I perform well, my compensation will grow with my skills.\"\n\nAvoid naming a number higher than the advertised package; it suggests you didn't read the role details."
+    },
+    {
+      "question": "Are you willing to work in any technology and at any location?",
+      "topic": "Flexibility",
+      "answer": "\"Yes. I'm comfortable learning whatever technology the project needs, and I've picked up new tools quickly before; I learned React in a few weeks for my final-year project. I'm also open to any location. If there were a choice I'd prefer Chennai or Pune, but it won't affect my decision to join.\"\n\nGiving a quick example of learning something new backs up your flexibility."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Ask about the role and growth.\n\n\"What does the GenC training cover, and how long does it usually last?\"\n\"Is there a path from GenC to the higher tracks, such as GenC Next or GenC Pro, based on performance?\"\n\nThese show you're thinking about growing within the company."
+    }
+  ],
+  "tips": [
+    "Know Cognizant's basics: founding year, Dun & Bradstreet origin, headquarters and main industries.",
+    "Understand the GenC tracks and which one you are interviewing for.",
+    "Prepare STAR stories on priorities, extra effort, teamwork and failure.",
+    "Answer questions about higher studies and salary honestly and briefly.",
+    "Keep your answers consistent with your resume and technical round.",
+    "Speak clearly and calmly; HR is assessing communication."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

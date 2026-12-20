@@ -1,0 +1,69 @@
+{
+  "slug": "accenture-hr-interview",
+  "company": "Accenture",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Accenture HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Accenture HR interview questions for freshers — why Accenture, company knowledge, role flexibility, leadership and difficult people — with sample answers.",
+  "intro": "Accenture's HR questions check communication, adaptability and fit with a client-facing consulting culture. Expect questions about why Accenture, your flexibility on roles and locations, and how you work with people.",
+  "process": [
+    "HR questions are usually part of the same interview as the technical questions.",
+    "They typically take 10–15 minutes of the conversation.",
+    "Expect questions on your motivation, company knowledge, flexibility and teamwork.",
+    "Interviewers pay close attention to how clearly and confidently you communicate.",
+    "Offers usually follow after document verification and background checks."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about Accenture?",
+      "topic": "Company Knowledge",
+      "answer": "Cover its background and what it does.\n\n\"Accenture is a global professional services company headquartered in Dublin, Ireland. It started as Andersen Consulting and became Accenture in 2001. It works across consulting, technology services, operations and digital transformation for clients in many industries, and India is one of its largest delivery bases. What interests me is that it combines consulting with technology, so engineers get to see the business problem behind the code.\"\n\nThe Andersen Consulting history and the Dublin headquarters are facts many candidates don't know, which makes the answer stand out."
+    },
+    {
+      "question": "Why do you want to join Accenture?",
+      "topic": "Motivation",
+      "answer": "Tie Accenture's strengths to your goals.\n\n\"I want to start my career where I can learn both technology and how businesses use it. Accenture works with clients in banking, healthcare, retail and more, so I can understand different domains. It's also known for continuous learning and certifications, especially in cloud, which is the area I want to grow in. And the scale means many career paths, from development to architecture to consulting, without changing companies.\"\n\nAvoid generic answers like \"it's a big company\"; give reasons you can expand on."
+    },
+    {
+      "question": "Would you be comfortable if you were assigned to testing or support instead of development?",
+      "topic": "Flexibility",
+      "answer": "Accenture assigns freshers based on project needs, so interviewers want adaptability.\n\n\"Yes. Every role on a project teaches something useful. Testing would teach me to think about edge cases and quality, which would make me a better developer later. Support would teach me how systems behave in production and how users actually use them. I'd do the role well and, over time, build the skills to move towards development if the opportunity comes.\"\n\nDon't sound reluctant; that is exactly what this question is testing."
+    },
+    {
+      "question": "Tell me about a time you showed leadership.",
+      "topic": "Behavioural",
+      "answer": "Use STAR and show leadership without a formal title.\n\n\"In my third year, our team of five had a group assignment due in ten days, and after the first week nothing was integrated. Nobody was officially in charge. I set up a short call, listed the remaining tasks, matched them to each person's strengths, and suggested a quick daily check-in on WhatsApp. When one teammate fell behind because of exams, I paired with him for an evening. We submitted on time and got one of the highest grades in the class.\"\n\nInterviewers look for initiative, organisation and support for teammates."
+    },
+    {
+      "question": "How would you handle a difficult teammate or client?",
+      "topic": "Behavioural",
+      "answer": "Show that you stay calm, understand the other side and focus on the outcome.\n\n\"I'd first try to understand what's behind the behaviour, by listening rather than reacting. Often the person has a valid concern, like a deadline or unclear requirements. In a college project, one teammate kept rejecting ideas in meetings. When I spoke to him privately, he said he felt his suggestions were ignored. We started noting everyone's ideas before deciding, and the tension went away.\n\nWith a client, I'd also make sure to keep my manager informed and agree on clear expectations in writing.\"\n\nIn a consulting company, client handling matters even for freshers."
+    },
+    {
+      "question": "Are you willing to relocate?",
+      "topic": "Flexibility",
+      "answer": "Accenture has offices across many Indian cities and assigns locations by project, so the expected answer is yes.\n\n\"Yes, I'm open to any location. I've lived away from home during college, so I'm comfortable settling in a new city. If there is a choice I'd prefer Bengaluru or Hyderabad, but it won't affect my decision.\"\n\nIf you have a real constraint, raise it honestly now."
+    },
+    {
+      "question": "What motivates you?",
+      "topic": "Self-awareness",
+      "answer": "Give an honest answer backed by an example.\n\n\"I'm motivated by seeing something I built being used. During my internship I wrote a small script that automated a weekly report the team made manually; it saved them about two hours a week, and seeing people use it every Monday felt better than any grade. I'm also motivated by learning; I like getting to the point where I understand a system well enough to improve it.\"\n\nAvoid saying money is your main motivation, even if it matters to you."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "Ask one or two questions about growth and the role.\n\n\"What learning opportunities or certifications do new joiners usually pursue in their first year?\"\n\"How are freshers assigned to projects, and is there a way to express interest in areas like cloud?\"\n\nThese show you're thinking about contributing and growing, which is what HR wants to see."
+    }
+  ],
+  "tips": [
+    "Learn the basics about Accenture: Dublin headquarters, Andersen Consulting origins and its mix of consulting and technology.",
+    "Show flexibility about roles. Many freshers start in testing or support.",
+    "Prepare STAR stories for leadership, conflict, teamwork and failure.",
+    "Practise speaking clearly. Accenture places strong weight on communication for client-facing work.",
+    "Keep answers concise and specific.",
+    "Be honest about relocation and shift constraints."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "atlassian-behavioral-interview",
+  "company": "Atlassian",
+  "round": "Behavioral Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Atlassian Behavioral & Values Interview Questions (2026)",
+  "description": "Atlassian values interview questions — openness, customer focus, teamwork, ownership and balance — with sample STAR answers and tips.",
+  "intro": "Atlassian's values interview assesses how you work with others. Its published company values include \"Open company, no bullshit\", \"Build with heart and balance\", \"Don't #@!% the customer\", \"Play, as a team\" and \"Be the change you seek\". Prepare honest stories that show these values in action.",
+  "process": [
+    "The values interview is typically a dedicated round of about an hour.",
+    "Questions are behavioural: describe real situations from your past.",
+    "Interviewers map your answers to Atlassian's values.",
+    "Management candidates also have a separate leadership round.",
+    "Feedback from this round carries real weight in the final decision."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about a time you gave difficult feedback to someone.",
+      "topic": "Openness",
+      "answer": "Choose a story where you were direct and kind, and the outcome improved.\n\nExample: \"A teammate's pull requests were very large and often broke the build, which slowed the team. I asked to talk privately and described specific examples and their effect on others, without labelling them. I asked how they saw it; they said they felt pressure to deliver whole features at once. We agreed on smaller pull requests behind feature flags, and I offered to review quickly. Within a few weeks, build breaks dropped, and they later said they appreciated the honesty.\"\n\nThis shows openness: honest feedback, given respectfully, focused on behaviour and impact."
+    },
+    {
+      "question": "Describe a time you put the customer first, even when it was inconvenient.",
+      "topic": "Customer Focus",
+      "answer": "Example: \"Before a release, I found a bug that could corrupt data for a small number of customers using an old import format. Fixing it meant delaying the release by a week, and the team was keen to ship. I explained the risk with data: few customers, but serious harm and hard recovery. We delayed, fixed it and added tests for old formats. I also helped write a note for the support team.\"\n\nHighlight the trade-off you weighed, how you made the case, and what you did to prevent recurrence. Avoid stories where the customer 'won' only because someone senior insisted."
+    },
+    {
+      "question": "Tell me about a time you disagreed with your team's direction.",
+      "topic": "Teamwork",
+      "answer": "Show that you raise concerns openly and commit once a decision is made.\n\nExample: \"My team planned to build our own job scheduler. I thought an existing managed service would be faster and cheaper to run. I wrote a one-page comparison with costs and risks and shared it before the design review. The team still chose to build, mainly for specific control needs I hadn't weighed enough. I committed fully and owned the retry logic. Later, we documented when to revisit the decision.\"\n\nThe point isn't being right; it's disagreeing constructively and backing the team."
+    },
+    {
+      "question": "Give an example of when you improved a process that wasn't your responsibility.",
+      "topic": "Be the Change",
+      "answer": "Example: \"Our on-call handovers happened in chat and context often got lost, causing repeated investigations. It wasn't my job to fix, but I drafted a short handover template covering open incidents, ongoing risks and pending follow-ups, tried it during my rotation and asked others for feedback. After two rotations, the team adopted it, and repeated escalations dropped noticeably.\"\n\nShow initiative, involving others rather than imposing a change, and a measurable result. Small, practical improvements are fine; you don't need a dramatic story."
+    },
+    {
+      "question": "How do you maintain balance during periods of high pressure?",
+      "topic": "Heart and Balance",
+      "answer": "Atlassian values sustainable work, so be honest and practical.\n\nGood elements: prioritising ruthlessly, saying what won't get done, flagging risks early instead of silently working long hours, and protecting recovery time after intense periods.\n\nExample: \"During a launch, our scope grew while the date stayed fixed. I listed the work with my lead, and we moved two features to a follow-up release. We worked some extra hours in the final week, but agreed on time off afterwards. Since then, I raise scope concerns at the first sign, not the last minute.\"\n\nAvoid praising constant overwork; it signals a habit that doesn't last."
+    },
+    {
+      "question": "Tell me about a mistake you made and how you handled it.",
+      "topic": "Openness / Ownership",
+      "answer": "Choose a real mistake with real consequences.\n\nExample: \"I ran a database migration that locked a large table during business hours, slowing the app for about 20 minutes. I announced the incident immediately, stopped the migration and coordinated the recovery. In the postmortem, I explained what I'd missed: I hadn't tested against production-sized data. We added a staging step with realistic data volumes and a checklist for risky migrations.\"\n\nThe structure is: own it quickly, fix the impact, find the root cause and prevent it happening again. Blameless reflection matters more than the size of the mistake."
+    },
+    {
+      "question": "Describe a time you worked with a team in a different location or time zone.",
+      "topic": "Teamwork",
+      "answer": "Atlassian has distributed teams, so this tests collaboration across distance.\n\nExample: \"I worked with a team several hours away on a shared API. Meetings were hard to schedule, so we moved most discussion to written design docs and recorded short demos. We agreed on one weekly overlap meeting for decisions and kept a shared decision log. Clear written handoffs at the end of each day meant work continued across time zones.\"\n\nMention concrete practices: async communication, documentation, clear ownership and respecting others' working hours."
+    },
+    {
+      "question": "Why do you want to work at Atlassian?",
+      "topic": "Motivation",
+      "answer": "Be specific and genuine. Connect your answer to the products, the mission of helping teams work better together, and the values.\n\nExample: \"I've used Jira and Confluence on every team I've been in, and I've seen how much tooling shapes how teams collaborate. I want to work on products where small improvements help millions of teams. The values resonate with me, especially open communication; I do my best work where people can disagree honestly. I'm also interested in the engineering challenges of large multi-tenant cloud products.\"\n\nAvoid generic answers about brand or perks."
+    }
+  ],
+  "tips": [
+    "Read Atlassian's values and prepare a story for each.",
+    "Use the STAR structure: situation, task, action, result.",
+    "Be honest about mistakes and what you learned.",
+    "Show how you collaborate, not just individual heroics.",
+    "Keep answers focused on your own actions.",
+    "Prepare thoughtful questions about team culture."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "walmart-dsa-interview",
+  "company": "Walmart Global Tech",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Walmart Global Tech DSA Interview Questions & Answers (2026)",
+  "description": "Walmart Global Tech coding interview questions — arrays, hashing, trees, sliding windows, heaps, graphs and DP — with clear solutions and complexity.",
+  "intro": "Walmart Global Tech's coding rounds test core data structures and algorithms with mostly medium-difficulty problems. Many questions have a retail flavour, such as inventory, orders and pricing, but rely on standard patterns.",
+  "process": [
+    "The process typically starts with an online coding assessment.",
+    "There are usually two or more technical rounds mixing DSA and CS fundamentals.",
+    "Experienced roles include system design and low-level design rounds.",
+    "Interviewers discuss your projects and technical decisions.",
+    "A final hiring manager round covers fit and expectations."
+  ],
+  "questions": [
+    {
+      "question": "Given an array of product prices and a budget, find two products whose prices sum exactly to the budget.",
+      "topic": "Hashing",
+      "answer": "Walk through the array with a hash map from price to index. For each price, check whether budget − price is already in the map; if so, return both indices. Otherwise, add the current price.\n\nThis is O(n) time and O(n) space, compared with O(n²) for checking every pair.\n\nIf the array is sorted, two pointers from both ends find the pair in O(n) with O(1) space.\n\nFollow-ups: return all distinct pairs, which needs care with duplicates; and find the pair closest to the budget without exceeding it, which suits sorting plus two pointers."
+    },
+    {
+      "question": "Find the length of the longest subarray with sum equal to K, where the array may contain negative numbers.",
+      "topic": "Prefix Sums",
+      "answer": "Track a running prefix sum and a map from each prefix sum to the first index where it occurred. At index i, if prefix − K exists in the map at index j, the subarray from j + 1 to i sums to K; update the best length.\n\nStore only the first occurrence of each prefix sum, because earlier starts give longer subarrays. Initialise the map with {0: −1} so subarrays starting at index 0 are counted.\n\nTime and space are O(n).\n\nA sliding window doesn't work here because negative numbers break the property that growing the window increases the sum."
+    },
+    {
+      "question": "Return the top K most frequently purchased items.",
+      "topic": "Heaps / Bucket Sort",
+      "answer": "Count frequencies with a hash map. Then either keep a min-heap of size K, giving O(n log K), or use bucket sort: an array of lists indexed by frequency, read from the highest bucket until K items are collected, giving O(n).\n\nFor small K and large n, the heap is simple and memory-efficient. Bucket sort is linear but allocates n + 1 buckets.\n\nClarify how ties are broken.\n\nAt scale, with purchases distributed across many servers, compute counts per shard and merge them, or use approximate methods such as Count-Min Sketch for streams."
+    },
+    {
+      "question": "Check whether a binary tree is a valid binary search tree.",
+      "topic": "Trees",
+      "answer": "Comparing each node only with its children is not enough; every node in the left subtree must be smaller than the node, not just the left child.\n\nPass bounds down the recursion: validate(node, low, high) checks low < node.value < high, then validates the left child with (low, node.value) and the right child with (node.value, high). Start with no bounds.\n\nAlternatively, do an in-order traversal and check that values strictly increase.\n\nTime is O(n); space is O(h).\n\nUse long or nullable bounds to avoid issues when node values equal the minimum or maximum integer."
+    },
+    {
+      "question": "Given daily sales, for each day find how many days until a higher sales figure.",
+      "topic": "Monotonic Stack",
+      "answer": "Use a stack of indices whose answers aren't known yet, keeping their values in decreasing order. For each day i, while the stack is non-empty and sales[i] is greater than sales at the top index, pop that index j and set answer[j] = i − j. Then push i. Indices left on the stack get 0.\n\nEach index is pushed and popped at most once, so it's O(n) time and O(n) space.\n\nThis is the next-greater-element pattern, which also solves stock span, largest rectangle in a histogram, and trapping rain water."
+    },
+    {
+      "question": "Warehouses are connected by roads with costs. Find the minimum total cost to connect all warehouses.",
+      "topic": "Graphs / Minimum Spanning Tree",
+      "answer": "This is a minimum spanning tree problem.\n\nKruskal's algorithm: sort edges by cost, then add each edge if it connects two different components, using union-find to check and merge. Stop after V − 1 edges. Time is O(E log E).\n\nPrim's algorithm: grow the tree from any node using a min-heap of edges to unvisited nodes, always adding the cheapest. Time is O(E log V).\n\nIf fewer than V − 1 edges are added, the graph is disconnected, so return −1.\n\nKruskal suits sparse graphs given as edge lists; Prim suits dense graphs with adjacency lists."
+    },
+    {
+      "question": "Find the minimum number of coins needed to make an amount, given coin denominations.",
+      "topic": "Dynamic Programming",
+      "answer": "Let dp[a] be the minimum coins to make amount a. dp[0] = 0, and the rest start at infinity. For each amount from 1 to the target, try every coin c ≤ a: dp[a] = min(dp[a], dp[a − c] + 1). The answer is dp[target], or −1 if it stays infinite.\n\nTime is O(amount × coins); space is O(amount).\n\nGreedily picking the largest coin fails for some denominations: with coins [1, 3, 4] and amount 6, greedy gives 4 + 1 + 1 (three coins), but 3 + 3 uses two.\n\nA related variant counts the number of ways to make the amount, looping coins in the outer loop to avoid counting orderings."
+    },
+    {
+      "question": "Find the smallest substring of a string that contains all characters of another string.",
+      "topic": "Sliding Window",
+      "answer": "Count required characters from the second string. Expand the right pointer, decrementing counts; track how many required characters are fully satisfied. When all are satisfied, shrink from the left as far as possible while still valid, recording the smallest window, then move left one more to break validity and continue.\n\nTime is O(m + n); space is O(alphabet size).\n\nFor s = \"ADOBECODEBANC\" and t = \"ABC\", the answer is \"BANC\".\n\nHandle duplicates in t correctly by counting, not just checking presence. This is a standard hard sliding-window problem."
+    }
+  ],
+  "tips": [
+    "Practise standard patterns: hashing, prefix sums, monotonic stacks and sliding windows.",
+    "Revise graph algorithms, including minimum spanning trees.",
+    "Explain why greedy fails where it does, such as coin change.",
+    "Expect CS fundamentals and project discussion alongside coding.",
+    "Write clean code and test it with examples.",
+    "Discuss complexity and possible optimisations."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

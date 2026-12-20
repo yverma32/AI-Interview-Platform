@@ -1,0 +1,69 @@
+{
+  "slug": "atlassian-dsa-interview",
+  "company": "Atlassian",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Atlassian DSA Interview Questions & Answers (2026)",
+  "description": "Atlassian coding interview questions — rate limiters, ranking with ties, file system modelling, snake game, version history and tag search — with clear solutions.",
+  "intro": "Atlassian's coding rounds often feel practical: implement a working component, such as a rate limiter or a simple file system, then extend it as the interviewer adds requirements. Clean, extensible code matters as much as the algorithm.",
+  "process": [
+    "The process usually starts with an online coding assessment.",
+    "Coding interviews often take a practical, code-design style rather than pure puzzles.",
+    "Interviewers add requirements mid-round to see how your code adapts.",
+    "There is typically a system design round for experienced roles.",
+    "A values interview assesses fit with Atlassian's company values."
+  ],
+  "questions": [
+    {
+      "question": "Implement a rate limiter that allows each customer N requests per time window.",
+      "topic": "Design / Hashing",
+      "answer": "Start with a fixed window: a hash map from customer ID to (window start, count). If the current time is past the window, reset; if count < N, allow and increment; otherwise reject. It's O(1) per request but allows bursts of up to 2N around window boundaries.\n\nA sliding log stores each customer's request timestamps in a deque, removing those older than the window; allow if the deque size is under N. It's exact, but memory grows with N.\n\nA token bucket refills tokens at a fixed rate up to a maximum; each request uses one. It allows controlled bursts with O(1) memory.\n\nA common follow-up adds credits: unused capacity carries over up to a cap, which is a token bucket. Structure code so the strategy can be swapped behind one interface."
+    },
+    {
+      "question": "Given votes ranking candidates, return the overall ranking, breaking ties by the number of first-place votes, then second-place, and so on.",
+      "topic": "Sorting / Hashing",
+      "answer": "For each candidate, keep an array of counts by position: counts[candidate][position]. Process every ballot, incrementing the right positions.\n\nSort candidates with a comparator that compares position counts from first place onwards, choosing the candidate with more votes at the first position where they differ. If all counts are equal, break the tie alphabetically.\n\nWith c candidates and k positions, counting is O(ballots × k) and sorting is O(c log c × k).\n\nFollow-ups often change the scoring, such as points per position (3 for first, 2 for second, 1 for third). Write the scoring as a separate function so the change is small. Interviewers watch for clean, extensible code here."
+    },
+    {
+      "question": "Model a file system with directories and files, supporting mkdir, adding files with sizes, and computing a directory's total size.",
+      "topic": "Trees / Design",
+      "answer": "Represent it as a tree: each directory node has a map of child names to nodes; file nodes store a size.\n\nmkdir(path) splits the path on '/' and walks from the root, creating missing directories. addFile(path, size) walks to the parent and adds a file node.\n\ntotalSize(path) walks to the node and sums sizes recursively, O(size of subtree). If size queries are frequent, cache each directory's total and update it on every ancestor when files change, making queries O(1) and updates O(depth).\n\nFollow-ups: list the top K largest directories, using a heap over cached sizes; and support file collections or tags. Validate paths and decide what happens when a name already exists."
+    },
+    {
+      "question": "Implement a snake game: the snake moves on a grid, grows when it eats food and the game ends if it hits a wall or itself.",
+      "topic": "Queues / Simulation",
+      "answer": "Store the snake's body as a deque of cells, head at the front, and a hash set of occupied cells for O(1) collision checks.\n\nOn each move, compute the new head. If it's outside the grid, the game ends. If it's food, push the new head and keep the tail, so the snake grows. Otherwise, remove the tail from the deque and the set first, then check whether the new head hits the body. Removing the tail first matters, because the head may move into the cell the tail just left.\n\nEach move is O(1).\n\nKeep the game logic separate from rendering and input, so it's easy to test, and track the score as the number of food items eaten."
+    },
+    {
+      "question": "Design a key-value store where each set records a version, and get can return the value at a given timestamp.",
+      "topic": "Binary Search / Design",
+      "answer": "Map each key to a list of (timestamp, value) pairs. Since timestamps for set calls increase, appending keeps each list sorted.\n\nget(key, t) binary-searches the list for the last entry with a timestamp ≤ t, returning its value, or empty if none exists.\n\nset is O(1) and get is O(log n) for n versions of a key.\n\nIf timestamps can arrive out of order, use a sorted map such as a TreeMap with floorEntry.\n\nThis mirrors page history in a wiki, where you view a page as it was at any time. Follow-ups include deleting keys, which records a tombstone, and limiting how many versions are kept."
+    },
+    {
+      "question": "Content items have tags. Given a set of tags, return items that have all of them, ranked by how recently they were updated.",
+      "topic": "Hashing / Sets",
+      "answer": "Build an inverted index: a map from tag to the set of item IDs with that tag. For a query, intersect the sets, starting with the smallest set and checking membership in the others, which keeps the work proportional to the smallest set.\n\nThen sort the matching items by last-updated time, or use a heap if only the top K are needed.\n\nWhen items gain or lose tags, update the index accordingly.\n\nFor very large sets, keep each tag's list sorted by item ID and intersect using a merge, or use bitmaps. Follow-ups: \"any of these tags\" (union), and ranking by the number of matching tags."
+    },
+    {
+      "question": "Given an array of meeting times, find the minimum number of rooms required.",
+      "topic": "Heaps / Intervals",
+      "answer": "Sort meetings by start time. Keep a min-heap of end times for rooms in use. For each meeting, if the earliest-ending room has finished (heap top ≤ start), pop it to reuse the room. Push the current meeting's end time. The maximum heap size is the answer.\n\nTime is O(n log n).\n\nAnother approach sorts start times and end times separately, then walks both with two pointers: a start before the next end needs a new room, otherwise a room frees up.\n\nClarify whether a meeting ending at 10 and another starting at 10 can share a room; usually they can."
+    },
+    {
+      "question": "Find the length of the longest substring without repeating characters.",
+      "topic": "Sliding Window",
+      "answer": "Use a sliding window with a map from character to its last index. Move the right pointer forward. If the character was seen at an index ≥ left, move left to one past that index. Update the best length as right − left + 1.\n\nThis is O(n) time and O(k) space for k distinct characters.\n\nFor \"abcabcbb\" the answer is 3 (\"abc\"); for \"pwwkew\" it's 3 (\"wke\").\n\nThe check that the previous index is ≥ left is essential; without it, the window can jump backwards. Variants include allowing at most K distinct characters."
+    }
+  ],
+  "tips": [
+    "Expect practical problems that grow with new requirements; write extensible code.",
+    "Use clear classes and interfaces even in a coding round.",
+    "Think aloud about trade-offs between approaches.",
+    "Write tests or walk through examples to show correctness.",
+    "Know rate limiting algorithms well; they come up often.",
+    "Prepare for a separate values interview."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

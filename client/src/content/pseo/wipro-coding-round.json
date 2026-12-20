@@ -1,0 +1,69 @@
+{
+  "slug": "wipro-coding-round",
+  "company": "Wipro",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "Wipro Coding Round Questions & Solutions (2026)",
+  "description": "Wipro online programming test questions for freshers — strings, arrays, matrices and number problems — with the approach and complexity for each.",
+  "intro": "Wipro's online programming test usually has two problems of easy to moderate difficulty. Most are strings, arrays and matrices, and the hidden test cases decide your score, so clean handling of edge cases matters as much as the core logic.",
+  "process": [
+    "The coding test is part of Wipro's fresher assessment, after the aptitude and essay sections.",
+    "You typically get two problems in an online editor, with languages such as C, C++, Java and Python available.",
+    "Code is evaluated against hidden test cases, and passing some of them can earn partial credit.",
+    "Candidates who clear the assessment move to technical and HR interviews.",
+    "Interviewers sometimes ask you to explain the logic you used in the test."
+  ],
+  "questions": [
+    {
+      "question": "Check whether two strings are anagrams of each other.",
+      "topic": "Strings / Hashing",
+      "answer": "Two strings are anagrams if they contain the same characters with the same counts, like \"listen\" and \"silent\".\n\nIf the lengths differ, return false immediately. Otherwise use an int array of 26 counts (for lowercase letters): increment for each character of the first string and decrement for each character of the second. If every count ends at zero, they are anagrams.\n\nThat is O(n) time and O(1) space. Sorting both strings and comparing also works in O(n log n). Clarify whether case and spaces matter, since hidden tests often include them."
+    },
+    {
+      "question": "Find the GCD and LCM of two numbers.",
+      "topic": "Number Problems",
+      "answer": "Use Euclid's algorithm for the GCD: gcd(a, b) = gcd(b, a % b), stopping when b is 0, at which point a is the answer. It runs in O(log(min(a, b))) time.\n\nThen LCM = a × b / gcd(a, b). To avoid overflow with large inputs, compute it as a / gcd(a, b) × b, and use a long.\n\nFor 12 and 18: gcd(12, 18) = gcd(18, 12) = gcd(12, 6) = gcd(6, 0) = 6, and LCM = 12 / 6 × 18 = 36. Checking every number down from min(a, b) also works but is far slower for large inputs."
+    },
+    {
+      "question": "Print the elements of a matrix in spiral order.",
+      "topic": "Matrices",
+      "answer": "Keep four boundaries: top, bottom, left and right. Repeat while top ≤ bottom and left ≤ right: print the top row from left to right and move top down; print the right column from top to bottom and move right left; if top ≤ bottom, print the bottom row from right to left and move bottom up; if left ≤ right, print the left column from bottom to top and move left right.\n\nEvery element is printed once, so it is O(m × n) time and O(1) extra space.\n\nThe two extra checks matter for non-square matrices, such as a single row or column. Without them, elements get printed twice, which is the most common failure on hidden tests."
+    },
+    {
+      "question": "Remove duplicates from a sorted array in place and return the new length.",
+      "topic": "Arrays / Two Pointers",
+      "answer": "Because the array is sorted, duplicates are adjacent. Use a slow pointer for the position of the last unique element and a fast pointer to scan.\n\nStart slow at 0. For each fast index from 1, if arr[fast] differs from arr[slow], increment slow and copy arr[fast] there. The new length is slow + 1.\n\nThis is O(n) time and O(1) space. Handle the empty array separately by returning 0. For [1,1,2,3,3], the first three positions become [1,2,3] and the length is 3."
+    },
+    {
+      "question": "Find all pairs in an array whose sum equals a given target.",
+      "topic": "Hashing",
+      "answer": "The brute-force check of every pair is O(n²). A hash set brings it to O(n): for each element x, check whether target − x is already in the set; if it is, you have a pair. Then add x to the set.\n\nIf the problem wants the count of pairs including duplicates, use a hash map of counts instead and add the count of target − x each time.\n\nAn alternative is to sort and use two pointers from both ends, moving the left pointer up when the sum is too small and the right pointer down when it is too large. That is O(n log n) time and O(1) extra space."
+    },
+    {
+      "question": "Find the leaders in an array. An element is a leader if it is greater than all elements to its right.",
+      "topic": "Arrays",
+      "answer": "Scan from right to left while tracking the maximum seen so far. The last element is always a leader. For each element moving left, if it is greater than the current maximum, it is a leader, so record it and update the maximum.\n\nThis is a single pass: O(n) time and O(1) extra space, apart from the output. Since you collect leaders from right to left, reverse the result if the problem wants them in original order.\n\nFor [16, 17, 4, 3, 5, 2], the leaders are 17, 5 and 2. Checking every element against everything to its right is O(n²) and can time out."
+    },
+    {
+      "question": "Convert a decimal number to binary without using built-in functions.",
+      "topic": "Number Problems",
+      "answer": "Repeatedly divide the number by 2 and record the remainder. The remainders, read in reverse order, form the binary representation.\n\nFor 13: 13 % 2 = 1, 6 % 2 = 0, 3 % 2 = 1, 1 % 2 = 1. Reading backwards gives 1101.\n\nBuild the digits into a string or list and reverse it at the end. Handle 0 as a special case, since the loop would otherwise print nothing. The time is O(log n). A bitwise version uses n & 1 and n >> 1 instead of % and /."
+    },
+    {
+      "question": "Toggle the case of every character in a string, leaving non-letters unchanged.",
+      "topic": "Strings",
+      "answer": "Loop through each character. If it is uppercase, convert it to lowercase, and vice versa. Leave digits, spaces and symbols as they are.\n\nIn ASCII, uppercase and lowercase letters differ by 32, so you can add or subtract 32, or flip the bit with c ^ 32, but only after checking the character is a letter. Using the language's isUpperCase and toLowerCase functions is clearer and safer.\n\nFor \"Hello World 123\" the output is \"hELLO wORLD 123\". The bug to avoid is applying the ± 32 trick to non-letters, which turns spaces and digits into other characters."
+    }
+  ],
+  "tips": [
+    "Practise reading input in the exact format given: number of elements on one line, values on the next, and multiple test cases.",
+    "Test edge cases before submitting: empty input, one element, all elements equal, negative numbers.",
+    "Use long for sums, products and LCMs that could exceed the int range.",
+    "Matrix problems such as spiral order and rotation are common; practise both square and rectangular cases.",
+    "Get the easier problem fully correct first, then attempt the second.",
+    "Write readable code with sensible variable names, since you may have to explain it in the interview."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

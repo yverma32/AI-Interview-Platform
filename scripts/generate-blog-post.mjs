@@ -36,39 +36,7 @@ const AUTO_DIR = path.join(BLOG_DIR, 'auto');
 const MODEL = process.env.BLOG_AGENT_MODEL ?? 'claude-sonnet-4-6';
 const RECENT_POSTS_FOR_CONTEXT = 3;
 
-// ── Banned phrases — taken from style-guide.md. Hard-fail if any appear. ──────
-const BANNED_PHRASES = [
-  // Banned openers
-  'in today',
-  'in recent years',
-  'have you ever',
-  'in the world of',
-  'are you struggling with',
-  "let's dive into",
-  'in this article',
-  'picture this:',
-  // Filler
-  'delve',
-  'delving',
-  'navigate the complexities',
-  'navigating the complexities',
-  'in the realm of',
-  'the landscape of',
-  'leveraging',
-  'seamless',
-  'cutting-edge',
-  'game-changer',
-  'revolutionize',
-  'myriad',
-  'plethora',
-  'tapestry',
-  'in essence',
-  'at the end of the day',
-  'moving forward',
-  'needless to say',
-  'in conclusion',
-  "it's important to note that",
-];
+import { BANNED_PHRASES } from './lib/banned-phrases.mjs';
 
 const isDryRun = process.argv.includes('--dry-run');
 

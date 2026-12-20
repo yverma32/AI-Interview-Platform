@@ -1,0 +1,69 @@
+{
+  "slug": "microsoft-behavioral-interview",
+  "company": "Microsoft",
+  "round": "Behavioral Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Microsoft Behavioral Interview Questions & Answers (2026)",
+  "description": "Microsoft behavioral interview questions with STAR answers — growth mindset, failure, conflict, customer focus and collaboration across teams.",
+  "intro": "Microsoft's behavioural questions centre on its culture of growth mindset, customer focus and collaboration. They are spread across the loop and are especially important in the final 'as appropriate' interview with a senior leader.",
+  "process": [
+    "Behavioural questions usually appear in every round, alongside coding or design.",
+    "The final 'as appropriate' (AA) interview often has a strong behavioural component.",
+    "Interviewers look for growth mindset: learning from mistakes and seeking feedback.",
+    "Customer focus and working across teams are also common themes.",
+    "Use the STAR format and be ready for detailed follow-up questions."
+  ],
+  "questions": [
+    {
+      "question": "Tell me about a time you demonstrated a growth mindset.",
+      "topic": "Growth Mindset",
+      "answer": "Situation: I was asked to take over our team's Kubernetes deployment setup, and I had almost no experience with it.\n\nTask: I needed to become effective quickly, because the previous owner was moving to another team in three weeks.\n\nAction: I was honest with my manager that it was new to me. I set up shadowing sessions with the previous owner, worked through a structured course in the evenings, and practised on a test cluster by deliberately breaking things and fixing them. I kept a document of everything I learned, which became our team's runbook.\n\nResult: within a month I handled two production incidents on my own, and the runbook helped two teammates learn the system faster.\n\nGrowth mindset stories show you treating a gap as something to learn, not something to hide."
+    },
+    {
+      "question": "Tell me about a mistake you made and what you learned.",
+      "topic": "Learning from Failure",
+      "answer": "Situation: I pushed a configuration change late on a Friday that disabled caching for one of our APIs.\n\nTask: by Saturday morning, database load had tripled and response times were climbing.\n\nAction: when I was paged, I identified my change within 20 minutes and rolled it back. On Monday I wrote a blameless review: the change had passed review because the config file was hard to read, and we had no alert on cache hit rate. I added a validation check for that config, a cache hit rate alert, and proposed that we avoid non-urgent deployments on Friday evenings.\n\nResult: we haven't had a similar incident since, and the validation check caught a related mistake a month later.\n\nOwn the mistake clearly, then focus on the systemic fixes."
+    },
+    {
+      "question": "Tell me about a time you had a conflict with a colleague.",
+      "topic": "Conflict Resolution",
+      "answer": "Situation: a colleague and I disagreed on how to structure a shared API; he wanted one flexible endpoint, I wanted several specific ones. Review comments were getting heated.\n\nTask: we needed a decision, and the friction was slowing the team.\n\nAction: I suggested we talk in person instead of in comments. I started by asking what problems he was trying to avoid; his concern was that partner teams kept asking for new endpoints. We agreed to write both designs against three real use cases from those teams. The comparison showed a middle ground: specific endpoints with a shared filtering pattern.\n\nResult: we shipped the API two weeks later, and our working relationship improved; we later co-led another design.\n\nShow that you sought to understand the other person before arguing your position."
+    },
+    {
+      "question": "Tell me about a time you went out of your way for a customer.",
+      "topic": "Customer Focus",
+      "answer": "Situation: an enterprise customer reported that exports from our reporting tool sometimes timed out, and their quarterly board report was due in four days.\n\nTask: it wasn't a widespread bug, but this customer's data volume was much larger than average.\n\nAction: I joined a call with them to understand their workflow, then reproduced the issue with a copy of similar-sized data. The export ran as a single query that exceeded our timeout. As a short-term fix I helped them split the export by month. Then I built background exports that emailed a download link when ready.\n\nResult: they delivered their board report on time, and the background export feature became available to all customers, reducing export-related support tickets.\n\nCombine immediate help for the customer with a lasting fix."
+    },
+    {
+      "question": "Describe a project where you had to work with other teams.",
+      "topic": "Collaboration",
+      "answer": "Situation: our team needed the identity team to add a new token field so we could support single sign-on for a major customer launch.\n\nTask: the identity team had their own priorities, and our launch date depended on them.\n\nAction: I met their lead to understand their roadmap, then wrote a short proposal with the exact change, its impact on the launch and an offer to write the code myself with their review. I joined their stand-up for two weeks so questions got answered quickly.\n\nResult: the change shipped in three weeks instead of their estimated two months, our launch was on time, and the identity team later used the same contribution model with other teams.\n\nShow how you made it easy for the other team to help you."
+    },
+    {
+      "question": "Why do you want to work at Microsoft?",
+      "topic": "Motivation",
+      "answer": "Be specific about the products, the scale and the culture, and connect them to your experience.\n\n\"Three reasons. First, the scale and reach: products like Azure, Teams and GitHub are used by millions of people and organisations, and I want my work to have that kind of impact. Second, the engineering problems; I've worked on distributed services, and cloud infrastructure at Microsoft's scale is the hardest version of the problems I enjoy. Third, the culture. The emphasis on growth mindset matches how I like to work; the most useful moments in my career have come from feedback and mistakes I learned from.\"\n\nIf you know which team you're interviewing with, mention why that product interests you."
+    },
+    {
+      "question": "Tell me about a time you worked on something with no clear direction.",
+      "topic": "Ambiguity",
+      "answer": "Situation: my manager asked me to \"look into why our service costs keep rising\", with no specific target.\n\nTask: I needed to turn an open question into concrete actions.\n\nAction: I broke the bill down by resource and found that storage and logging made up 60% of the growth. I dug into the logs and found debug logging left enabled in production and log retention set to a year by default. I wrote a short proposal with three changes ranked by savings and risk, and reviewed it with the team.\n\nResult: we implemented the top two changes in a sprint, reducing monthly costs by about 30%, and added a monthly cost review to our team routine.\n\nShow how you created structure, prioritised, and got agreement."
+    },
+    {
+      "question": "Tell me about a time you mentored or helped someone grow.",
+      "topic": "Leadership",
+      "answer": "Situation: an intern on my team was capable but hesitant to ask questions, and was stuck on a task for several days without telling anyone.\n\nTask: I was his informal mentor and wanted him to succeed and feel confident.\n\nAction: I set up short daily check-ins and made it normal to share blockers by talking about my own. I broke his project into smaller milestones with clear outcomes, and reviewed his code with explanations rather than just fixes. Halfway through, I encouraged him to present his work at our team meeting.\n\nResult: he finished his project, which shipped to production, presented it confidently, and received a return offer.\n\nMentoring stories show leadership without formal authority, which Microsoft values at every level."
+    }
+  ],
+  "tips": [
+    "Prepare stories that show growth mindset: learning something new, seeking feedback, recovering from mistakes.",
+    "Include customer-focused stories with measurable results.",
+    "Show collaboration across teams, a common reality at Microsoft's size.",
+    "Have a specific answer to 'Why Microsoft?' tied to products you care about.",
+    "Expect follow-up questions on any story; choose ones you know in detail.",
+    "Prepare well for the AA interview, which often weighs culture and judgement heavily."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

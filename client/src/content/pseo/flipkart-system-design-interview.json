@@ -1,0 +1,69 @@
+{
+  "slug": "flipkart-system-design-interview",
+  "company": "Flipkart",
+  "round": "System Design Interview",
+  "roundType": "system_design",
+  "track": "faang",
+  "title": "Flipkart System Design Interview Questions (2026)",
+  "description": "Flipkart system design questions — flash sales, product search, inventory, delivery slots, offers engine and machine-coding LLD — with model answers.",
+  "intro": "Flipkart's system design rounds draw on e-commerce at Indian scale: flash sales with huge traffic spikes, inventory across warehouses, search and delivery logistics. Interviewers expect practical designs and clear trade-offs, plus solid low-level design skills.",
+  "process": [
+    "System design rounds are typical for SDE2 and above.",
+    "A round usually lasts about an hour.",
+    "Start with requirements and scale, then high-level design, then deep dives.",
+    "Low-level design and machine coding skills are also assessed, often in a separate round.",
+    "Expect discussion of failures, consistency and handling traffic spikes."
+  ],
+  "questions": [
+    {
+      "question": "Design a flash sale system that sells a limited stock of a product to millions of users at the same moment.",
+      "topic": "System Design",
+      "answer": "The problem: traffic spikes 100× at the sale start, and you must never sell more than the stock.\n\nAbsorb the spike: serve the product page from a CDN and cache, and put a virtual waiting room in front of the buy button that admits users at a controlled rate.\n\nInventory: keep the sale stock as a counter in Redis and decrement it atomically, for example with a Lua script that checks and decrements in one step. If the counter reaches zero, reject further attempts immediately.\n\nOrders: successful reservations go to a queue, and order services create orders asynchronously, with a short payment window. Unpaid reservations are released back to the counter.\n\nAlso: rate-limit per user and device to stop bots, make requests idempotent, and pre-scale services before the sale. Load-test with realistic traffic beforehand."
+    },
+    {
+      "question": "Design product search with filters such as brand, price and rating.",
+      "topic": "System Design",
+      "answer": "Indexing: product data from the catalogue is indexed into a search engine like Elasticsearch or Solr, with text fields analysed (tokenisation, stemming, synonyms) and filter fields such as brand, price and rating stored as keyword or numeric fields. Catalogue changes flow through an event stream so the index stays up to date within seconds.\n\nQuery: parse the query, correct spelling, apply filters as fast filter clauses, and rank results by relevance combined with signals like popularity, conversion rate and availability.\n\nFacets: show counts for each filter value using aggregations.\n\nScale: shard the index, replicate shards for read throughput, and cache frequent queries.\n\nPersonalisation and learning-to-rank models can re-rank the top results. Out-of-stock items should be demoted or hidden."
+    },
+    {
+      "question": "Design inventory management across multiple warehouses.",
+      "topic": "System Design",
+      "answer": "Requirements: track stock per product per warehouse, show availability by delivery pincode, and avoid overselling.\n\nData: stock records keyed by (product, warehouse), with available, reserved and in-transit quantities.\n\nAvailability: a serviceability mapping tells which warehouses can deliver to each pincode and in how long. A product page checks available stock in those warehouses, read from a cache that's updated on every stock change.\n\nReservation: at checkout, reserve stock in a specific warehouse with a conditional update (only if available ≥ quantity). Reservations expire if payment doesn't complete.\n\nConsistency: stock changes come from orders, returns and goods received at warehouses; process them as events, and reconcile with periodic physical counts.\n\nWarehouse selection balances delivery speed, shipping cost and stock levels."
+    },
+    {
+      "question": "Design a delivery slot booking system.",
+      "topic": "System Design",
+      "answer": "Requirements: customers choose a delivery slot at checkout; each slot has limited capacity per area.\n\nData: slots per delivery hub per time window with a capacity and a booked count.\n\nShowing slots: compute available slots for the customer's pincode from the hub's capacity, cached and refreshed frequently.\n\nBooking: decrement the slot's remaining capacity atomically when the order is placed, using a conditional update. Hold the slot for a few minutes during payment and release it if payment fails.\n\nConcurrency: popular slots get many simultaneous bookings, so the atomic counter is important; showing a slot as available and then failing at booking is acceptable if handled gracefully.\n\nCapacity planning: capacity comes from the number of delivery partners and vehicles scheduled, and operations teams can adjust it."
+    },
+    {
+      "question": "Design an offers and coupons engine.",
+      "topic": "System Design",
+      "answer": "Requirements: support many offer types (percentage off, bank offers, buy-X-get-Y, cart value thresholds), evaluate them quickly at cart and checkout, and enforce usage limits.\n\nModel: each offer has eligibility rules (categories, user segments, payment methods, dates), a benefit and limits (per user, total). Store rules in a database and load active offers into memory on the pricing service.\n\nEvaluation: for a cart, find applicable offers by indexing offers by category and product, evaluate the rules, and resolve conflicts with priority and stacking rules, picking the best valid combination for the customer.\n\nLimits: track redemptions with atomic counters; reserve a use at checkout and confirm on payment.\n\nAbuse prevention: limit by device and payment instrument, not just account. Keep an audit log so finance can reconcile discounts."
+    },
+    {
+      "question": "Design the order management system and its order lifecycle.",
+      "topic": "System Design",
+      "answer": "An order moves through states such as created, payment pending, confirmed, packed, shipped, out for delivery, delivered, cancelled and returned.\n\nModel the lifecycle as a state machine with allowed transitions, enforced in the order service, so an order can't move from delivered back to packed. Store orders and order items in a relational database, plus an append-only history of state changes.\n\nIntegration: other systems, such as payments, warehouses and logistics, communicate through events. For example, PaymentSucceeded moves the order to confirmed, and WarehousePacked moves it to packed. Event handlers must be idempotent, because events can be delivered more than once.\n\nCancellation and returns trigger compensating actions: refunds, inventory release and pickup scheduling.\n\nShard by order ID or customer ID, and serve \"my orders\" from a read-optimised view."
+    },
+    {
+      "question": "Machine coding: design and implement a bill-splitting app like Splitwise.",
+      "topic": "Low-Level Design",
+      "answer": "Requirements: users add expenses split equally, by exact amounts or by percentages, and can see balances.\n\nClasses: User; Expense with payer, amount, participants and a Split list; Split as an abstract class with EqualSplit, ExactSplit and PercentSplit; an ExpenseService that validates splits (exact amounts must sum to the total, percentages to 100) and updates balances; and a BalanceSheet storing a map of who owes whom.\n\nWhen an expense is added, for each participant other than the payer, increase what they owe the payer, netting against any existing balance in the opposite direction.\n\nFor machine coding rounds, focus on a working, extensible solution: clear interfaces, validation with good error messages, a small command-line driver, and code that's easy to extend with new split types. Rounding is a common edge case: distribute leftover paise deterministically."
+    },
+    {
+      "question": "Design a \"customers also bought\" recommendation feature.",
+      "topic": "System Design",
+      "answer": "Offline: from order history, compute product co-occurrence: how often products appear in the same order or the same user's purchases within a period. Normalise for popularity, so universally popular items don't dominate every list, using measures like lift or cosine similarity. Run this as a daily batch job and store the top related products per product in a key-value store.\n\nOnline: the product page fetches related products by product ID, filters out-of-stock and already-purchased items, and can re-rank them using the user's recent behaviour.\n\nCold start: new products have no purchase history, so fall back to similar products by category, brand and price.\n\nEvaluate with A/B tests on click-through and add-to-cart rates, and refresh more frequently during sales when patterns change quickly."
+    }
+  ],
+  "tips": [
+    "Prepare for spike-heavy scenarios such as flash sales; they're central to Indian e-commerce.",
+    "Know atomic counters, queues, caches and idempotency well.",
+    "Practise machine coding: working code, clean classes and extensibility in limited time.",
+    "Discuss failure handling and consistency explicitly.",
+    "Connect designs to real constraints such as pincode serviceability and payment failures.",
+    "Explain trade-offs and alternatives for key decisions."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

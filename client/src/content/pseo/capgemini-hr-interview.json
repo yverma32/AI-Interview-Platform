@@ -1,0 +1,69 @@
+{
+  "slug": "capgemini-hr-interview",
+  "company": "Capgemini",
+  "round": "HR Interview",
+  "roundType": "hr",
+  "track": "service",
+  "title": "Capgemini HR Interview Questions & Answers for Freshers (2026)",
+  "description": "Capgemini HR interview questions for freshers — company knowledge, diverse teams, handling criticism and missed deadlines — with sample answers.",
+  "intro": "Capgemini's HR questions focus on communication, teamwork and how you handle setbacks. As a company with teams spread across many countries, it pays particular attention to how you work with people from different backgrounds.",
+  "process": [
+    "HR questions are often asked in the same interview as the technical questions, or in a short separate round.",
+    "They typically take 10–15 minutes.",
+    "Expect questions about Capgemini, your motivation, teamwork and flexibility.",
+    "Your communication skills are assessed throughout.",
+    "Offers follow after the drive results and document checks."
+  ],
+  "questions": [
+    {
+      "question": "What do you know about Capgemini?",
+      "topic": "Company Knowledge",
+      "answer": "\"Capgemini is a French multinational founded in 1967 by Serge Kampf and headquartered in Paris. It provides consulting, technology and digital transformation services, and India is home to a very large share of its workforce. It grew significantly in India after acquiring iGate in 2015. I'm interested in its work in cloud and engineering services, and in the chance to work with teams in Europe and elsewhere.\"\n\nMentioning the French origin and the iGate acquisition shows real research."
+    },
+    {
+      "question": "Why do you want to join Capgemini?",
+      "topic": "Motivation",
+      "answer": "\"Three things attract me. First, Capgemini's international culture: working with teams and clients in Europe would teach me a lot about communication and different ways of working. Second, its focus on training and certifications for freshers. Third, the variety of work, from development and testing to cloud, so I can find the area I'm best at without leaving the company.\"\n\nThe international angle fits Capgemini better than generic reasons."
+    },
+    {
+      "question": "Tell me about a time you worked with people from different backgrounds.",
+      "topic": "Teamwork",
+      "answer": "Use STAR and show how you made the differences work.\n\n\"In an inter-college hackathon, I was in a team with students from three states. Two were more comfortable in Hindi and one in Tamil, and we initially had misunderstandings about who was doing what. I suggested we write down tasks and decisions in a shared document in simple English after every discussion. It removed the confusion, and each person's different experience helped; one teammate's background in agriculture gave us our project idea. We reached the finals.\"\n\nCapgemini works across many countries, so interviewers value this skill."
+    },
+    {
+      "question": "How do you handle criticism?",
+      "topic": "Self-awareness",
+      "answer": "Show that you separate the feedback from your ego and act on it.\n\n\"I try to listen fully before responding, and ask questions to understand exactly what needs to change. During my internship, my mentor said my code worked but was hard to read, with long functions and unclear names. It stung at first, but I asked him to show me an example, then refactored my code into smaller functions. My next review went much better, and I still follow that habit.\"\n\nThe example should end with a concrete change you made."
+    },
+    {
+      "question": "What would you do if you realised you were going to miss a deadline?",
+      "topic": "Behavioural",
+      "answer": "The key is communicating early.\n\n\"I'd tell my lead as soon as I knew, not on the day of the deadline, and explain the reason, what is done, and a realistic new estimate. I'd also suggest options: delivering the most important part on time and the rest later, or getting help from a teammate. In a college project, I realised our integration wouldn't be ready, so I told the team two days early; we cut one minor feature and delivered the core on time.\"\n\nInterviewers want to hear that you raise problems early and come with options."
+    },
+    {
+      "question": "Describe yourself in three words.",
+      "topic": "Self-awareness",
+      "answer": "Pick three words and back each with a one-line example.\n\n\"Curious, dependable and calm. Curious, because I learn new tools on my own; I taught myself Docker to deploy my project. Dependable, because my teammates know I'll finish what I take on; I've never missed a project deadline. And calm, because when things go wrong, like our demo laptop crashing before a presentation, I focus on the fix instead of panicking.\"\n\nThe examples are what make this answer credible."
+    },
+    {
+      "question": "Are you comfortable with relocation and shift work?",
+      "topic": "Flexibility",
+      "answer": "\"Yes. I'm open to any Capgemini location and comfortable adjusting my hours if a project needs overlap with clients in Europe or elsewhere. I've lived away from home in college, so moving to a new city isn't a concern. If there's a choice, I'd prefer Mumbai or Pune, but it won't affect my decision.\"\n\nBe honest if you have a genuine constraint."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "topic": "Closing",
+      "answer": "\"What does training look like for new Analysts, and how are we assigned to projects?\"\n\"What skills would help me contribute quickly in my first few months?\"\n\nThese show you're thinking about performing well from the start."
+    }
+  ],
+  "tips": [
+    "Learn Capgemini's background: French origin, Paris headquarters and the iGate acquisition.",
+    "Prepare a story about working with people from different backgrounds.",
+    "Have STAR examples for criticism, missed deadlines, teamwork and achievements.",
+    "Emphasise communication; Capgemini teams often work with international clients.",
+    "Keep answers short, specific and backed by examples.",
+    "Be honest about relocation and shift constraints."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

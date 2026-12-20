@@ -1,0 +1,398 @@
+{
+  "_comment": "Feeds scripts/generate-pseo-pages.mjs. Each company \u00d7 round becomes one page at /interview-questions/<company-slug>-<round-slug>. 'label' overrides the round name where the company uses its own (e.g. TCS NQT).",
+  "rounds": {
+    "aptitude": {
+      "label": "Aptitude Test",
+      "roundType": "tech"
+    },
+    "coding": {
+      "label": "Coding Round",
+      "roundType": "dsa"
+    },
+    "technical": {
+      "label": "Technical Interview",
+      "roundType": "tech"
+    },
+    "hr": {
+      "label": "HR Interview",
+      "roundType": "hr"
+    },
+    "dsa": {
+      "label": "DSA Interview",
+      "roundType": "dsa"
+    },
+    "system-design": {
+      "label": "System Design Interview",
+      "roundType": "system_design"
+    },
+    "behavioral": {
+      "label": "Behavioral Interview",
+      "roundType": "hr"
+    },
+    "backend": {
+      "label": "Backend Interview",
+      "roundType": "tech"
+    }
+  },
+  "companies": [
+    {
+      "name": "TCS",
+      "slug": "tcs",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ],
+      "labels": {
+        "aptitude": "NQT Aptitude Test",
+        "coding": "NQT Coding Round",
+        "technical": "NQT Technical Interview"
+      }
+    },
+    {
+      "name": "Infosys",
+      "slug": "infosys",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Wipro",
+      "slug": "wipro",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ],
+      "labels": {
+        "aptitude": "NLTH Aptitude Test"
+      }
+    },
+    {
+      "name": "Accenture",
+      "slug": "accenture",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Cognizant",
+      "slug": "cognizant",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ],
+      "labels": {
+        "technical": "GenC Technical Interview"
+      }
+    },
+    {
+      "name": "Capgemini",
+      "slug": "capgemini",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "HCLTech",
+      "slug": "hcl",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Tech Mahindra",
+      "slug": "tech-mahindra",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "LTIMindtree",
+      "slug": "ltimindtree",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "IBM",
+      "slug": "ibm",
+      "track": "service",
+      "rounds": [
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Deloitte",
+      "slug": "deloitte",
+      "track": "service",
+      "rounds": [
+        "aptitude",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Zoho",
+      "slug": "zoho",
+      "track": "startup",
+      "rounds": [
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Amazon",
+      "slug": "amazon",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ],
+      "labels": {
+        "dsa": "SDE1 DSA Interview",
+        "system-design": "SDE2 System Design Interview",
+        "behavioral": "Leadership Principles Interview"
+      }
+    },
+    {
+      "name": "Google",
+      "slug": "google",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ],
+      "labels": {
+        "behavioral": "Googleyness Interview"
+      }
+    },
+    {
+      "name": "Microsoft",
+      "slug": "microsoft",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ]
+    },
+    {
+      "name": "Meta",
+      "slug": "meta",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ]
+    },
+    {
+      "name": "Adobe",
+      "slug": "adobe",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Atlassian",
+      "slug": "atlassian",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ]
+    },
+    {
+      "name": "Uber",
+      "slug": "uber",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Walmart Global Tech",
+      "slug": "walmart",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Oracle",
+      "slug": "oracle",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Salesforce",
+      "slug": "salesforce",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Intuit",
+      "slug": "intuit",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Goldman Sachs",
+      "slug": "goldman-sachs",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "JPMorgan Chase",
+      "slug": "jpmorgan",
+      "track": "service",
+      "rounds": [
+        "coding",
+        "technical",
+        "hr"
+      ]
+    },
+    {
+      "name": "Flipkart",
+      "slug": "flipkart",
+      "track": "faang",
+      "rounds": [
+        "dsa",
+        "system-design",
+        "behavioral"
+      ]
+    },
+    {
+      "name": "Razorpay",
+      "slug": "razorpay",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Swiggy",
+      "slug": "swiggy",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Zomato",
+      "slug": "zomato",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Zepto",
+      "slug": "zepto",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend"
+      ]
+    },
+    {
+      "name": "PhonePe",
+      "slug": "phonepe",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Paytm",
+      "slug": "paytm",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend"
+      ]
+    },
+    {
+      "name": "CRED",
+      "slug": "cred",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    },
+    {
+      "name": "Meesho",
+      "slug": "meesho",
+      "track": "startup",
+      "rounds": [
+        "dsa",
+        "backend",
+        "system-design"
+      ]
+    }
+  ]
+}

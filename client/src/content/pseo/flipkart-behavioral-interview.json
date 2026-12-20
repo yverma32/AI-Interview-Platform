@@ -1,0 +1,69 @@
+{
+  "slug": "flipkart-behavioral-interview",
+  "company": "Flipkart",
+  "round": "Behavioral Interview",
+  "roundType": "hr",
+  "track": "faang",
+  "title": "Flipkart Hiring Manager & Behavioral Interview Questions (2026)",
+  "description": "Flipkart hiring manager round questions with sample answers — toughest problems, production incidents, trade-offs, ownership and why Flipkart.",
+  "intro": "Flipkart's hiring manager round digs into your past work, how you make decisions and how you behave under pressure. Expect detailed questions on projects you've owned, incidents you've handled and trade-offs you've made.",
+  "process": [
+    "The hiring manager round usually comes after the coding and design rounds.",
+    "It typically lasts 45–60 minutes.",
+    "Expect deep questions about your projects, architecture decisions and your specific contributions.",
+    "Behavioural questions cover ownership, conflict, failure and working under pressure.",
+    "The manager also assesses team fit and your career motivations."
+  ],
+  "questions": [
+    {
+      "question": "What's the toughest technical problem you've solved?",
+      "topic": "Technical Depth",
+      "answer": "Choose a problem with real complexity and explain it at a level the manager can follow and probe.\n\n\"Our order service had intermittent duplicate orders, about 0.1% of orders, mostly during sales. I traced it to clients retrying after timeouts, while the original request was still being processed. The fix wasn't just adding a check, because two requests could pass the check at the same time. I introduced idempotency keys: clients send a unique key, and the service stores it with a unique constraint before processing, returning the stored result for repeats. I also changed the client's retry timing to back off. Duplicates went to zero, and the pattern was adopted by two other services.\"\n\nExpect follow-ups on alternatives you considered and why you rejected them."
+    },
+    {
+      "question": "Tell me about a production incident you handled.",
+      "topic": "Ownership",
+      "answer": "\"During a sale event, our checkout latency jumped from 200 ms to 3 seconds. I was on call. I checked dashboards and saw database connections maxed out. Recent deploys looked fine, but a marketing campaign had sent traffic to an endpoint that ran an unindexed query. I added a temporary rate limit on that endpoint to protect checkout, which restored latency in about ten minutes, then worked with the DBA to add the index that night.\n\nIn the post-incident review, I proposed adding query performance checks to code review and load testing for campaign-linked endpoints before big events.\"\n\nShow calm diagnosis, protecting the most important flow first, and preventing a repeat."
+    },
+    {
+      "question": "Tell me about a time you had to trade off speed against quality.",
+      "topic": "Judgement",
+      "answer": "\"We had two weeks to launch a seller-facing feature before a festive season. Building it properly, with a new service and full test coverage, would take five weeks.\n\nI proposed launching a limited version inside an existing service, behind a feature flag, covering the most common seller flow, with tests for critical paths only. I documented the shortcuts we were taking and got agreement to spend the following sprint on moving it to a proper service.\n\nWe launched on time, and sellers used it heavily during the sale. The next sprint, we paid back the debt as planned.\"\n\nInterviewers want to see deliberate trade-offs with a plan to fix the shortcuts, not just cutting corners."
+    },
+    {
+      "question": "Tell me about a disagreement with your tech lead.",
+      "topic": "Conflict",
+      "answer": "\"My tech lead wanted to use a NoSQL database for a new reporting feature; I thought a relational database fit better because the reports needed joins and aggregations.\n\nRather than arguing in a meeting, I prototyped two of the key reports on both options over two days and shared the results: the NoSQL version needed duplicated data and complex application code. My lead pointed out a write-volume concern I hadn't considered, so we agreed on a relational database with a read replica for reports.\n\nThe feature shipped on time, and the reports were simple to maintain.\"\n\nShow you used evidence, listened to the other side, and reached a better solution together."
+    },
+    {
+      "question": "Why do you want to join Flipkart?",
+      "topic": "Motivation",
+      "answer": "\"Flipkart solves problems at a scale and with constraints that are unique to India: huge traffic spikes during sales, cash-on-delivery, deliveries to small towns, and users on low-end phones and slow networks. Those are exactly the engineering problems I find interesting. I've worked on scaling a service for a few thousand requests per second, and Flipkart is where I can learn how systems work at a much larger scale. I also like that engineers here own features end to end, from design to production.\"\n\nMention specific Flipkart challenges; generic answers about \"a big company\" are weak."
+    },
+    {
+      "question": "Tell me about a time you learned a new technology quickly.",
+      "topic": "Learning",
+      "answer": "\"My team decided to move from REST polling to Kafka for order events, and I'd never used Kafka. I had three weeks to build the first consumer.\n\nI read the core concepts in the first two days, focusing on partitions, consumer groups and offsets, then built a small prototype that consumed and replayed events. I asked a colleague on another team who'd run Kafka in production to review my design, and he pointed out that I needed idempotent processing because of redelivery.\n\nThe consumer shipped in three weeks and handled the festive sale without issues.\"\n\nShow a structured approach and humility in asking for help."
+    },
+    {
+      "question": "What would you improve in the Flipkart app?",
+      "topic": "Product Thinking",
+      "answer": "Prepare by actually using the app, and pick something specific and reasonable. Frame it as a hypothesis, not a criticism.\n\n\"One thing I noticed is that comparing similar products, say three phones, means switching between product pages. A side-by-side comparison from search results, showing key specs and prices together, could reduce drop-off for considered purchases like electronics. I'd test it as an experiment on a single category first and measure add-to-cart rate and time to purchase.\"\n\nThis shows product sense and a data-driven mindset. Avoid saying the app is bad, and be ready for follow-up questions on how you'd build it."
+    },
+    {
+      "question": "Where do you see yourself in three years?",
+      "topic": "Career Goals",
+      "answer": "\"I'd like to grow into a senior engineer who owns the design of a significant system end to end, and who mentors others on the team. I'm particularly interested in building depth in distributed systems and reliability. Flipkart's scale and ownership culture are a good fit for that growth.\"\n\nKeep it ambitious but tied to the role you're interviewing for. Avoid plans that suggest you'll leave soon, such as a planned move abroad."
+    }
+  ],
+  "tips": [
+    "Know your past projects in depth: architecture, decisions, numbers and your exact role.",
+    "Prepare incident stories that show calm diagnosis and long-term fixes.",
+    "Show deliberate trade-offs, not corner-cutting.",
+    "Use the Flipkart app before the interview and form real opinions.",
+    "Have clear, specific reasons for wanting to join.",
+    "Use STAR and quantify results."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

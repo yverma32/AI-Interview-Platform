@@ -1,0 +1,69 @@
+{
+  "slug": "deloitte-technical-interview",
+  "company": "Deloitte",
+  "round": "Technical Interview",
+  "roundType": "tech",
+  "track": "service",
+  "title": "Deloitte Technical Interview Questions & Answers (2026)",
+  "description": "Deloitte technical interview questions — OOP, DBMS and SQL, cloud basics, SDLC and testing, networking, cybersecurity and project discussion — with model answers.",
+  "intro": "Deloitte's technical interviews for freshers in technology consulting and engineering roles test fundamentals and how clearly you explain them. As a consulting firm, Deloitte values both technical understanding and the ability to communicate it to non-technical people.",
+  "process": [
+    "Technical interviews typically last 20–40 minutes.",
+    "Questions cover programming, OOP, DBMS, networking and cloud basics.",
+    "Interviewers explore your projects and internships in detail.",
+    "Some interviews combine technical and HR questions.",
+    "Clear communication is assessed alongside technical knowledge."
+  ],
+  "questions": [
+    {
+      "question": "Explain inheritance and polymorphism with an example.",
+      "topic": "OOP",
+      "answer": "Inheritance lets a class reuse and extend another class's properties and methods. An Employee class has name and calculatePay(); a Manager class extends Employee and adds a team and bonus.\n\nPolymorphism lets the same method call behave differently depending on the object. If Manager overrides calculatePay() to include the bonus, a list of Employee references can call calculatePay() on each, and managers automatically get the bonus calculation. This is runtime polymorphism.\n\nCompile-time polymorphism is method overloading: the same method name with different parameters.\n\nInheritance should model a genuine \"is-a\" relationship; otherwise, composition is usually a better choice."
+    },
+    {
+      "question": "What are ACID properties in databases?",
+      "topic": "DBMS",
+      "answer": "ACID describes guarantees that database transactions provide.\n\nAtomicity: a transaction completes fully or not at all. In a fund transfer, the debit and credit both happen, or neither does.\n\nConsistency: a transaction moves the database from one valid state to another, respecting constraints such as balances never going negative.\n\nIsolation: concurrent transactions don't interfere with each other; the result is as if they ran in some order.\n\nDurability: once committed, changes survive crashes, because they're written to persistent storage or logs.\n\nRelational databases provide ACID transactions; many NoSQL databases relax some guarantees for scale or availability."
+    },
+    {
+      "question": "Write a SQL query to find employees who earn more than their department's average salary.",
+      "topic": "SQL",
+      "answer": "Assume employees(emp_id, name, dept_id, salary).\n\nUsing a correlated subquery: SELECT e.name, e.salary, e.dept_id FROM employees e WHERE e.salary > (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);\n\nUsing a window function: SELECT name, salary, dept_id FROM (SELECT name, salary, dept_id, AVG(salary) OVER (PARTITION BY dept_id) AS dept_avg FROM employees) t WHERE salary > dept_avg;\n\nThe window function version computes averages in one pass and is often more efficient on large tables.\n\nExplain each part of the query as you write it."
+    },
+    {
+      "question": "What are the benefits of cloud computing for businesses?",
+      "topic": "Cloud Computing",
+      "answer": "Cost: pay for what you use instead of buying hardware upfront, converting capital expense to operating expense.\n\nScalability: add or remove capacity quickly as demand changes, such as during seasonal peaks.\n\nSpeed: provision resources in minutes, so teams can experiment and deliver faster.\n\nReliability: providers offer multiple data centres and managed backups for resilience.\n\nManaged services: databases, analytics and AI services reduce the need to build and maintain everything in-house.\n\nChallenges to mention: cost control as usage grows, security configuration, data residency rules and vendor lock-in. A consulting answer shows both benefits and risks."
+    },
+    {
+      "question": "What are the different levels of software testing?",
+      "topic": "Testing",
+      "answer": "Unit testing checks individual functions or classes in isolation, usually written by developers and automated.\n\nIntegration testing checks that components work together, such as an API with its database.\n\nSystem testing tests the complete application against requirements, including functional and non-functional aspects such as performance and security.\n\nUser acceptance testing (UAT) is done by business users to confirm the system meets their needs before go-live.\n\nOther types: regression testing to make sure changes don't break existing features, smoke testing for basic health checks, and performance testing.\n\nIn consulting projects, UAT with the client is a key milestone."
+    },
+    {
+      "question": "What is the difference between TCP and UDP?",
+      "topic": "Networking",
+      "answer": "TCP is connection-oriented: it establishes a connection with a three-way handshake, guarantees delivery and ordering through acknowledgements and retransmission, and controls flow and congestion. It's used for web pages, email and file transfers, where every byte must arrive correctly.\n\nUDP is connectionless: it sends packets without guarantees of delivery or order, with lower overhead and latency. It's used for video calls, online games, live streaming and DNS lookups, where speed matters more than occasional loss.\n\nApplications built on UDP can add their own reliability where needed; QUIC, used by HTTP/3, does this."
+    },
+    {
+      "question": "What are common cybersecurity threats, and how can organisations protect against them?",
+      "topic": "Cybersecurity",
+      "answer": "Common threats: phishing emails that trick users into revealing credentials; malware and ransomware that encrypt data for ransom; SQL injection and cross-site scripting in web applications; weak or reused passwords; and insider threats.\n\nProtections: multi-factor authentication; regular patching; employee security awareness training; least-privilege access; input validation and parameterised queries in applications; encryption of sensitive data; regular backups stored separately, to recover from ransomware; and monitoring to detect unusual activity.\n\nDeloitte has a large cyber practice, so showing awareness of security basics is valuable even for development roles."
+    },
+    {
+      "question": "Explain your project to someone without a technical background.",
+      "topic": "Communication",
+      "answer": "Consulting roles require explaining technology to business clients, so interviewers may ask this.\n\nStart with the problem and who it helps, not the technology. Use simple analogies and focus on outcomes.\n\nExample: \"Small clinics struggle to manage appointments by phone, so patients wait and slots go unused. We built a website where patients book appointments themselves and get reminders by SMS. Think of it like booking a movie ticket online. In testing with one clinic, missed appointments fell noticeably.\"\n\nThen be ready to go into technical detail if asked: the stack, architecture and your specific role."
+    }
+  ],
+  "tips": [
+    "Revise OOP, DBMS, SQL and networking fundamentals.",
+    "Learn cloud and cybersecurity basics; both are big Deloitte practice areas.",
+    "Practise explaining technical topics in simple terms.",
+    "Know your projects thoroughly, including your exact role.",
+    "Structure answers clearly; communication is assessed throughout.",
+    "Read up on Deloitte's technology consulting services."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "cognizant-coding-round",
+  "company": "Cognizant",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "Cognizant Coding Round Questions & Solutions (2026)",
+  "description": "Cognizant GenC Next and GenC Pro coding questions — stacks, linked lists, strings, binary search and heaps — with approaches and complexity explained.",
+  "intro": "Cognizant's coding assessment matters most for the higher-paying GenC Next and GenC Pro tracks. Problems go beyond basic loops into stacks, linked lists, binary search and heaps, and efficient solutions are needed to pass all test cases.",
+  "process": [
+    "Coding questions are part of the assessment for higher tracks such as GenC Next and GenC Pro.",
+    "You typically get two problems of moderate difficulty in an online editor.",
+    "Common languages such as Java, C++, C and Python are supported.",
+    "Hidden test cases check correctness and efficiency.",
+    "Shortlisted candidates face a technical interview that may go into data structures in more depth."
+  ],
+  "questions": [
+    {
+      "question": "Check whether a string of brackets is balanced, e.g. \"{[()]}\" is balanced but \"{[(])}\" is not.",
+      "topic": "Stacks",
+      "answer": "Use a stack. For each character, if it is an opening bracket, push it. If it is a closing bracket, the stack must not be empty and its top must be the matching opening bracket; pop it if so, otherwise the string is unbalanced.\n\nAt the end, the string is balanced only if the stack is empty, which catches extra opening brackets like \"((\".\n\nThis is O(n) time and O(n) space. A map from each closing bracket to its opening bracket keeps the matching code short. The two classic bugs are forgetting to check for an empty stack before popping and forgetting the final empty check."
+    },
+    {
+      "question": "Reverse a singly linked list.",
+      "topic": "Linked Lists",
+      "answer": "Use three pointers: prev starting at null, curr at the head, and next. While curr is not null: save next = curr.next, point curr.next to prev, then move prev to curr and curr to next. At the end, prev is the new head.\n\nThis is O(n) time and O(1) space.\n\nThe recursive version reverses the rest of the list, then sets head.next.next = head and head.next = null. It is elegant but uses O(n) stack space and can overflow on very long lists, so the iterative version is usually preferred. Draw three nodes and trace the pointers if you get confused."
+    },
+    {
+      "question": "Compress a string by replacing runs of the same character with the character and its count, e.g. \"aaabbc\" becomes \"a3b2c1\".",
+      "topic": "Strings",
+      "answer": "Walk through the string with an index i. For each position, count how many times the same character repeats starting at i, append the character and the count to a StringBuilder, and jump i forward by the count.\n\nThis is O(n) time and O(n) space for the output.\n\nTwo details to confirm with the problem: whether single characters should include the 1 (\"c1\" or \"c\"), and whether to return the original string if the compressed one isn't shorter. Use a StringBuilder in Java; string concatenation in a loop is O(n²)."
+    },
+    {
+      "question": "Search for a target in a sorted array that has been rotated, e.g. [4,5,6,7,0,1,2].",
+      "topic": "Binary Search",
+      "answer": "Use a modified binary search. At each step, at least one half around mid is sorted.\n\nIf arr[low] ≤ arr[mid], the left half is sorted. If the target lies between arr[low] and arr[mid], search left; otherwise search right. If instead the right half is sorted, check whether the target lies between arr[mid] and arr[high], and search accordingly.\n\nThis keeps O(log n) time with O(1) space. A linear scan is O(n) and misses the point of the question. If duplicates are allowed, the worst case degrades to O(n), which is worth mentioning."
+    },
+    {
+      "question": "Find the kth largest element in an array.",
+      "topic": "Heaps",
+      "answer": "Sorting and taking the element at index n − k is O(n log n) and acceptable for small inputs.\n\nA better approach is a min-heap of size k. Push each element; if the heap grows beyond k, pop the smallest. After processing all elements, the top of the heap is the kth largest. This is O(n log k) time and O(k) space, which is much better when k is small.\n\nQuickselect, based on quicksort's partitioning, gives O(n) average time but O(n²) in the worst case. Mentioning it shows depth, but the heap solution is the safe one to code."
+    },
+    {
+      "question": "Find all duplicate elements in an array.",
+      "topic": "Hashing",
+      "answer": "Use a hash set of seen elements and another set for duplicates. For each element, if it is already in seen, add it to duplicates; otherwise add it to seen. This is O(n) time and O(n) space.\n\nIf the array contains values from 1 to n, there is an O(1) space trick: for each value v, look at index |v| − 1. If the number there is negative, v is a duplicate; otherwise negate it. This modifies the input, so mention that.\n\nSorting and checking neighbours is another option at O(n log n) time."
+    },
+    {
+      "question": "Find the majority element, which appears more than n/2 times.",
+      "topic": "Arrays",
+      "answer": "A hash map of counts works in O(n) time and O(n) space.\n\nThe Boyer-Moore voting algorithm does it in O(1) space. Keep a candidate and a count. For each element, if the count is 0, make it the candidate. Then increment the count if the element equals the candidate, otherwise decrement it. Because the majority element appears more than half the time, it survives as the candidate.\n\nIf the problem does not guarantee a majority exists, make a second pass to count the candidate's occurrences and verify it appears more than n/2 times."
+    },
+    {
+      "question": "Rotate an n × n matrix by 90 degrees clockwise in place.",
+      "topic": "Matrices",
+      "answer": "Do it in two steps. First transpose the matrix by swapping matrix[i][j] with matrix[j][i] for all j > i. Then reverse each row.\n\nFor [[1,2],[3,4]], the transpose is [[1,3],[2,4]], and reversing each row gives [[3,1],[4,2]], which is the clockwise rotation.\n\nThis is O(n²) time and O(1) extra space. For an anticlockwise rotation, transpose and then reverse each column instead. The common bug in the transpose is looping over all j instead of j > i, which swaps every pair twice and undoes the work."
+    }
+  ],
+  "tips": [
+    "For GenC Next and GenC Pro, revise stacks, linked lists, binary search, heaps and hashing, not just loops.",
+    "Check input constraints first. Large inputs mean an O(n²) solution will fail hidden tests.",
+    "Always handle empty input, a single element and duplicates.",
+    "Use StringBuilder in Java for string building inside loops.",
+    "Practise tracing pointer manipulation on paper for linked list problems.",
+    "Be ready to explain your code's complexity in the technical interview."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

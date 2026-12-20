@@ -1,0 +1,69 @@
+{
+  "slug": "uber-dsa-interview",
+  "company": "Uber",
+  "round": "DSA Interview",
+  "roundType": "dsa",
+  "track": "faang",
+  "title": "Uber DSA Interview Questions & Answers (2026)",
+  "description": "Uber coding interview questions — shortest paths, nearest drivers, bus routes, surge windows, graph cycles and interval problems — with solutions and complexity.",
+  "intro": "Uber's coding interviews feature medium-to-hard problems, often inspired by maps, routing and real-time data. Interviewers expect optimal solutions, clean code and a clear explanation of the trade-offs.",
+  "process": [
+    "The process usually starts with an online assessment or phone screen.",
+    "Onsite loops typically include two or more coding rounds.",
+    "Problems commonly involve graphs, heaps, intervals and hashing.",
+    "System design and behavioural rounds are included for most roles.",
+    "Some teams include a code-design round focused on clean, extensible code."
+  ],
+  "questions": [
+    {
+      "question": "Find the K drivers closest to a rider's location.",
+      "topic": "Heaps",
+      "answer": "Compute each driver's squared distance from the rider; squared distance avoids square roots and keeps the same order. Keep a max-heap of size K: push each driver, and pop the largest when the heap exceeds K.\n\nTime is O(n log K); space is O(K).\n\nQuickselect finds the K smallest in O(n) on average, but it rearranges the input and has a poor worst case.\n\nIn a real system you wouldn't scan every driver; you'd use a spatial index such as geohashes or S2 cells to fetch only nearby drivers first. Mentioning that shows awareness beyond the algorithm. Straight-line distance also differs from road travel time."
+    },
+    {
+      "question": "Given bus routes, find the minimum number of buses needed to travel from a source stop to a target stop.",
+      "topic": "Graphs / BFS",
+      "answer": "Treat routes as nodes rather than stops: BFS over routes is much smaller.\n\nBuild a map from each stop to the routes that serve it. Start BFS from every route that contains the source, at one bus. For each route dequeued, if it contains the target, return the bus count. Otherwise, for every stop on the route, enqueue unvisited routes that pass through that stop, at count + 1. Mark routes and stops as visited to avoid repeated work.\n\nIf source equals target, return 0.\n\nTime is O(total stops across routes) with the visited sets. Choosing the right graph model is the main insight interviewers look for."
+    },
+    {
+      "question": "Find the cheapest flight from a source to a destination with at most K stops.",
+      "topic": "Graphs / Bellman-Ford",
+      "answer": "Plain Dijkstra fails, because a cheaper path with too many stops can block a slightly more expensive path that fits the stop limit.\n\nBellman-Ford with limited rounds works: run K + 1 rounds, each relaxing every edge using a copy of the previous round's costs, so each round adds at most one edge. The answer is the cost to the destination after K + 1 rounds.\n\nTime is O(K × E).\n\nAlternatively, BFS by levels, or Dijkstra with states of (cost, node, stops used) that allows revisiting a node with fewer stops.\n\nUsing the previous round's copy is the key detail; updating in place lets one round use several edges."
+    },
+    {
+      "question": "Given ride requests with timestamps, find the busiest window of W minutes.",
+      "topic": "Sliding Window",
+      "answer": "Sort the timestamps if they aren't sorted. Use two pointers: move the right pointer forward, and while timestamps[right] − timestamps[left] ≥ W, move left forward. The window size is right − left + 1; track the maximum and its start time.\n\nTime is O(n log n) for sorting, O(n) after that.\n\nFor a live stream, keep a queue of recent timestamps and drop those older than W, giving the current count in amortised O(1) per event.\n\nThis kind of counting drives surge pricing decisions, where demand in an area over the recent window is compared with supply."
+    },
+    {
+      "question": "Given course prerequisites, determine whether all courses can be finished, and return a valid order.",
+      "topic": "Graphs / Topological Sort",
+      "answer": "Model courses as nodes and prerequisites as directed edges. Use Kahn's algorithm: compute in-degrees, enqueue nodes with in-degree 0, then repeatedly dequeue a node, add it to the order, and decrement its neighbours' in-degrees, enqueuing any that reach 0.\n\nIf the order contains every node, it's valid; otherwise there's a cycle.\n\nTime and space are O(V + E).\n\nDFS with three colours (unvisited, visiting, done) also works: reaching a node marked visiting means a cycle, and the reverse post-order gives the topological order. The same pattern resolves build dependencies or service start-up order."
+    },
+    {
+      "question": "Merge overlapping trip time intervals.",
+      "topic": "Intervals",
+      "answer": "Sort intervals by start time. Walk through them: if the current interval starts at or before the end of the last merged interval, extend that interval's end to the maximum of both ends. Otherwise, start a new merged interval.\n\nTime is O(n log n); space is O(n) for the output.\n\nFor [[1,3],[2,6],[8,10],[15,18]], the result is [[1,6],[8,10],[15,18]].\n\nFollow-ups: insert a new interval into a sorted, non-overlapping list in O(n); and find the free gaps between busy intervals, such as when a driver was idle."
+    },
+    {
+      "question": "Design a structure that records ride prices over time and returns the price at any past timestamp.",
+      "topic": "Binary Search / Design",
+      "answer": "For each route or zone, keep a list of (timestamp, price) in increasing timestamp order. set appends; get(t) binary-searches for the last entry at or before t.\n\nset is O(1) and get is O(log n).\n\nIf updates can arrive out of order, use a balanced tree map with a floor lookup.\n\nThis pattern of time-based lookup appears in many forms: config versions, exchange rates and historical surge multipliers. Follow-ups include bounding memory by keeping only recent history, and range queries such as the average price between two times, which benefit from prefix sums over the stored values."
+    },
+    {
+      "question": "Find the number of islands in a grid of land and water.",
+      "topic": "Graphs / DFS",
+      "answer": "Scan every cell. When you find unvisited land, increment the count and flood-fill from it with DFS or BFS, marking all connected land as visited.\n\nTime and space are O(m × n).\n\nUnion-find is an alternative, useful for the follow-up where land is added one cell at a time and you report the island count after each addition: each new land cell starts as its own set, and you union it with adjacent land, adjusting the count when sets merge. That's nearly O(1) per addition.\n\nFor very large grids, use an iterative BFS to avoid stack overflow."
+    }
+  ],
+  "tips": [
+    "Master graph algorithms: BFS, Dijkstra, Bellman-Ford and topological sort.",
+    "Model the graph carefully; choosing what nodes represent is often the key step.",
+    "Mention real-world concerns such as spatial indexing where relevant.",
+    "Write clean, modular code; Uber values maintainability.",
+    "Test your solution with edge cases before declaring it done.",
+    "Communicate your reasoning throughout."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

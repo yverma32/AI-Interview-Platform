@@ -1,0 +1,69 @@
+{
+  "slug": "accenture-coding-round",
+  "company": "Accenture",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "Accenture Coding Round Questions & Solutions (2026)",
+  "description": "Accenture coding assessment questions for freshers — function-completion problems on arrays, strings and math — with approaches and edge cases explained.",
+  "intro": "Accenture's coding assessment usually gives you two problems to solve by completing a function with a fixed signature. The logic is rarely hard, but the problem statements are long, and edge cases like empty arrays or invalid input decide how many test cases you pass.",
+  "process": [
+    "The coding assessment comes after the cognitive and technical assessment.",
+    "You typically get two problems with a combined time limit, and you complete a given function rather than writing input handling.",
+    "Languages such as C, C++, Java and Python are available.",
+    "Solutions are checked against hidden test cases; solving at least one problem fully is often needed to progress.",
+    "A communication assessment and an interview follow."
+  ],
+  "questions": [
+    {
+      "question": "Given n and m, return the difference between the sum of numbers from 1 to n not divisible by m and the sum of numbers divisible by m.",
+      "topic": "Math",
+      "answer": "A loop from 1 to n works in O(n), but there is a cleaner O(1) formula.\n\nTotal sum = n(n + 1)/2. The numbers divisible by m are m, 2m, …, km where k = n / m (integer division), so their sum is m × k(k + 1)/2. The sum of numbers not divisible by m is total − divisible.\n\nThe answer is (total − divisible) − divisible = total − 2 × divisible.\n\nFor n = 10 and m = 3: total = 55, k = 3, divisible = 3 × 6 = 18, answer = 55 − 36 = 19. Use long integers, since n can be large enough to overflow an int."
+    },
+    {
+      "question": "Evaluate a binary string like \"1A0B1C1\", where A means AND, B means OR and C means XOR, applied left to right.",
+      "topic": "Strings",
+      "answer": "Start with the first character as the result. Then step through the string two characters at a time: the operator at index i and the operand at index i + 1. Apply AND for A, OR for B and XOR for C to the running result.\n\nFor \"1A0B1C1\": 1 AND 0 = 0, then 0 OR 1 = 1, then 1 XOR 1 = 0. The answer is 0.\n\nThis is O(n) time and O(1) space. Check the edge cases the problem defines, usually returning -1 for an empty or null string. Convert characters to integers with c − '0'."
+    },
+    {
+      "question": "There are r rats, each needing a fixed amount of food, and an array with the food available in each house. Return the minimum number of houses (from the start) needed to feed all the rats.",
+      "topic": "Arrays / Prefix Sum",
+      "answer": "The total food needed is r × unit. Walk through the houses adding up the food. As soon as the running total reaches or exceeds the requirement, return the number of houses visited, i + 1.\n\nIf you finish the array without reaching the requirement, return 0. If the array is null or empty, return -1, or whatever the problem statement specifies; these special return values are where most people lose test cases.\n\nIt runs in O(n) time with O(1) space. Use a long for r × unit if the values can be large."
+    },
+    {
+      "question": "Count the number of carry operations when adding two numbers.",
+      "topic": "Math",
+      "answer": "Simulate column addition. Keep a carry starting at 0. While either number is greater than 0, take the last digits with % 10, compute digitA + digitB + carry, and if it is 10 or more, increment the count and set carry to 1; otherwise set carry to 0. Remove the last digits with / 10.\n\nFor 451 + 349: 1 + 9 = 10 (carry), 5 + 4 + 1 = 10 (carry), 4 + 3 + 1 = 8. That is 2 carries.\n\nTime is O(d) for d digits. The common bug is forgetting to include the incoming carry in the next column's sum."
+    },
+    {
+      "question": "Check whether a password is valid: at least 6 characters, at least one digit, one uppercase letter, no spaces or slashes, and it must not start with a digit.",
+      "topic": "Strings",
+      "answer": "Check each rule in one pass. First return invalid if the length is below the minimum or the first character is a digit. Then loop through the characters, setting flags when you see a digit and an uppercase letter, and returning invalid immediately if you see a space or slash.\n\nAt the end, return valid only if both the digit flag and the uppercase flag are true.\n\nThis is O(n) time and O(1) space. Read the exact rules in the problem carefully. Accenture's versions vary, and the return values (1/0, or specific strings) must match exactly."
+    },
+    {
+      "question": "Return the difference between the sum of elements at even indices and the sum at odd indices.",
+      "topic": "Arrays",
+      "answer": "Loop once through the array. Add the element to evenSum when the index is even and to oddSum when it is odd. Return evenSum − oddSum, or the absolute difference if the problem asks for it.\n\nThis is O(n) time and O(1) space.\n\nThe detail to confirm is whether positions are counted from 0 or 1. \"Even positions\" in a problem statement written for non-programmers often means the 2nd, 4th and 6th elements, which are odd indices in 0-based arrays. Check against the sample input before submitting."
+    },
+    {
+      "question": "Find the product of all digits of a number, ignoring zeros.",
+      "topic": "Math",
+      "answer": "Start with product = 1. While the number is greater than 0, take the last digit with % 10; if it is not zero, multiply it into the product. Then divide the number by 10.\n\nFor 2045, the non-zero digits are 2, 4 and 5, so the product is 40.\n\nTime is O(d). Handle the edge cases: if the input is 0, or all digits are zero, decide what to return based on the problem (often 0 or 1). For negative input, work with the absolute value."
+    },
+    {
+      "question": "Find the second smallest element in an array; return -1 if it doesn't exist.",
+      "topic": "Arrays",
+      "answer": "Track smallest and second, both starting at the maximum integer value. For each element, if it is smaller than smallest, move smallest into second and update smallest. Otherwise, if it is strictly greater than smallest and smaller than second, update second.\n\nAfter the loop, if second is still the maximum value, no second smallest exists, so return -1.\n\nThis is one pass, O(n) time and O(1) space. The strictly-greater check handles duplicates: for [2, 2, 3] the answer is 3, and for [5, 5] it is -1."
+    }
+  ],
+  "tips": [
+    "Read the whole problem statement, especially the special return values for empty or invalid input. They are worth several test cases.",
+    "You complete a function, so don't write your own input reading; return the value instead of printing it.",
+    "Check whether 'positions' are 0-based or 1-based by working through the sample input.",
+    "Use long integers whenever sums or products can grow large.",
+    "Solve the easier problem fully before attempting the harder one.",
+    "Practise on long-statement problems to get faster at extracting the actual logic."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

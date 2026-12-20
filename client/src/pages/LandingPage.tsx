@@ -1339,6 +1339,7 @@ export default function LandingPage() {
               <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/blog/top-10-ai-mock-interview-mistakes">Mistakes to avoid</Link></li>
               <li><Link to="/blog/tcs-technical-interview-process-step-by-step">TCS interview guide</Link></li>
+              <li><Link to="/interview-questions">Interview questions by company</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>
           </nav>

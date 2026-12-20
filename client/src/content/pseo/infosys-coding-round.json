@@ -1,0 +1,69 @@
+{
+  "slug": "infosys-coding-round",
+  "company": "Infosys",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "Infosys Coding Round Questions & Solutions (2026)",
+  "description": "Infosys coding questions for Specialist Programmer and Digital Specialist Engineer roles: DP, sliding window, greedy and hashing, with approaches explained.",
+  "intro": "Infosys's coding assessments for Specialist Programmer and Digital Specialist Engineer roles are noticeably harder than the standard online test. Expect medium-level problems in dynamic programming, greedy algorithms and sliding windows, with strict time limits on hidden test cases.",
+  "process": [
+    "Coding rounds are mainly used for higher-paying roles such as Specialist Programmer (SP) and Digital Specialist Engineer (DSE), including through the HackWithInfy contest.",
+    "You typically get around three problems of increasing difficulty in an online judge.",
+    "Solutions are scored on hidden test cases, so efficiency matters as much as correctness.",
+    "Shortlisted candidates face a technical interview where you may be asked to explain or optimise your code.",
+    "Strong performance can lead directly to an SP or DSE offer instead of the System Engineer role."
+  ],
+  "questions": [
+    {
+      "question": "Find the maximum sum of a contiguous subarray.",
+      "topic": "Dynamic Programming",
+      "answer": "Use Kadane's algorithm. Walk the array keeping current, the best sum of a subarray ending at this index, and best, the overall maximum. At each element, current = max(element, current + element), then best = max(best, current).\n\nThe idea is that if the running sum becomes worse than starting fresh, you drop it. That gives O(n) time and O(1) space.\n\nThe edge case is an array of all negative numbers: initialise both values with the first element, not zero, otherwise you return 0, which is not a valid subarray sum."
+    },
+    {
+      "question": "Find the length of the longest substring without repeating characters.",
+      "topic": "Sliding Window",
+      "answer": "Use a sliding window with a map from each character to the last index where it appeared. Move a right pointer through the string. If the current character was seen at an index inside the window, move the left pointer to one past that index. Update the character's last index and the best length, right − left + 1.\n\nEach character is processed once, so it runs in O(n) time with O(k) space for the alphabet.\n\nFor \"abcabcbb\" the answer is 3 (\"abc\"). The common bug is moving left backwards when a repeated character's old index is already outside the window; use left = max(left, last[c] + 1)."
+    },
+    {
+      "question": "Given coin denominations and an amount, find the minimum number of coins needed to make the amount.",
+      "topic": "Dynamic Programming",
+      "answer": "Greedy fails for arbitrary denominations: with coins {1, 3, 4} and amount 6, greedy picks 4 + 1 + 1 = 3 coins, but 3 + 3 = 2 coins is optimal.\n\nUse bottom-up DP. dp[0] = 0 and every other dp[a] starts at infinity. For each amount a from 1 to the target, and each coin c ≤ a, set dp[a] = min(dp[a], dp[a − c] + 1). The answer is dp[target], or -1 if it is still infinity.\n\nTime is O(amount × number of coins) and space is O(amount). Explaining why greedy fails, with a counterexample, is what interviewers look for."
+    },
+    {
+      "question": "Merge all overlapping intervals.",
+      "topic": "Sorting / Greedy",
+      "answer": "Sort the intervals by start time. Then walk through them keeping a result list. If the current interval starts after the last merged interval ends, append it. Otherwise they overlap, so extend the last merged interval's end to the maximum of both ends.\n\nSorting dominates, so the time is O(n log n), with O(n) for the output.\n\nFor [[1,3],[2,6],[8,10],[15,18]] the result is [[1,6],[8,10],[15,18]]. Remember to take the max of the ends, because an interval like [1,10] can fully contain the next one, [2,3]."
+    },
+    {
+      "question": "Count the number of subarrays whose sum equals k.",
+      "topic": "Prefix Sums / Hashing",
+      "answer": "A sliding window does not work when the array has negative numbers. Use prefix sums with a hash map instead.\n\nKeep a running sum and a map counting how many times each prefix sum has occurred, starting with {0: 1}. At each element, add it to the running sum. If sum − k has been seen, that many earlier prefixes end a subarray summing to k here, so add its count to the answer. Then record the current sum in the map.\n\nThis runs in O(n) time and O(n) space. The {0: 1} entry handles subarrays that start at index 0, and forgetting it is the classic bug."
+    },
+    {
+      "question": "Find the length of the longest increasing subsequence.",
+      "topic": "Dynamic Programming / Binary Search",
+      "answer": "The O(n²) DP sets dp[i] as the length of the longest increasing subsequence ending at i, checking every earlier j with a smaller value. That is fine for small inputs but can time out on large hidden tests.\n\nThe O(n log n) method keeps an array tails, where tails[len] is the smallest possible tail of an increasing subsequence of length len + 1. For each number, binary-search for the first tail ≥ it and replace it, or append if none exists. The length of tails is the answer.\n\nNote that tails is not the subsequence itself, only a record of the best tails, which is a point interviewers often probe."
+    },
+    {
+      "question": "Given arrival and departure times of trains, find the minimum number of platforms needed.",
+      "topic": "Greedy / Sorting",
+      "answer": "Sort the arrival times and departure times separately. Use two pointers. If the next event is an arrival that comes before or at the next departure, a train needs a platform, so increment the count and move the arrival pointer. Otherwise a train leaves, so decrement and move the departure pointer. Track the maximum count.\n\nSorting makes it O(n log n) time with O(1) extra space.\n\nClarify with the problem whether a train arriving at the exact minute another departs can reuse the platform; that decides whether you compare with ≤ or <."
+    },
+    {
+      "question": "Count the number of distinct ways to climb n stairs if you can take 1 or 2 steps at a time.",
+      "topic": "Dynamic Programming",
+      "answer": "To reach step n, your last move was from step n − 1 or n − 2, so ways(n) = ways(n − 1) + ways(n − 2), with ways(1) = 1 and ways(2) = 2. It is the Fibonacci sequence shifted by one.\n\nCompute it iteratively with two variables for O(n) time and O(1) space. Plain recursion without memoisation is exponential and will time out.\n\nFor large n, problems usually ask for the answer modulo 10⁹ + 7; apply the modulo at every addition. If the allowed steps change, for example {1, 3, 5}, generalise to ways(n) = sum of ways(n − s) for each step s."
+    }
+  ],
+  "tips": [
+    "Prioritise dynamic programming, sliding window, prefix sums and greedy with sorting; they cover most Infosys SP and DSE problems.",
+    "Check the input size before choosing an approach. Around 10⁵ elements means you need O(n log n) or better.",
+    "Use modulo 10⁹ + 7 whenever a problem says so, applying it at every step to avoid overflow.",
+    "Write a brute-force solution first if you are stuck. Passing some test cases still scores.",
+    "Practise on timed contests, since HackWithInfy-style rounds reward speed.",
+    "Be ready to explain the complexity of your submitted code in the interview."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

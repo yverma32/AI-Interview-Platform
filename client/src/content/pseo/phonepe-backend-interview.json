@@ -1,0 +1,69 @@
+{
+  "slug": "phonepe-backend-interview",
+  "company": "PhonePe",
+  "round": "Backend Interview",
+  "roundType": "tech",
+  "track": "startup",
+  "title": "PhonePe Backend Interview Questions & Answers (2026)",
+  "description": "PhonePe backend interview questions — how UPI works, distributed locks, consistent hashing, Java concurrency, retries and replication lag — with model answers.",
+  "intro": "PhonePe's backend interviews go deep into distributed systems and Java fundamentals, with a strong focus on correctness under very high transaction volumes. Understanding how UPI works end to end is a real advantage.",
+  "process": [
+    "Backend depth rounds typically last about an hour.",
+    "Questions cover distributed systems, concurrency, databases and payments.",
+    "Interviewers expect you to reason about failure scenarios and edge cases.",
+    "Java and JVM knowledge is often tested for Java-based roles.",
+    "Your past systems are discussed in detail, including scale and incidents."
+  ],
+  "questions": [
+    {
+      "question": "Explain how a UPI payment works end to end.",
+      "topic": "Payments Domain",
+      "answer": "The participants are the payer's UPI app (a payment service provider, or PSP), NPCI, which runs the UPI switch, the payer's bank, and the payee's bank and PSP.\n\nThe user enters the payee's VPA (such as name@bank) and amount and authorises with their UPI PIN, which is encrypted on the device. The PSP sends the request to NPCI, which resolves the payee's VPA to their bank account. NPCI asks the payer's bank to verify the PIN and debit the account, then asks the payee's bank to credit the payee. NPCI sends the final status back to both PSPs.\n\nFor backend engineers, the important parts are timeouts and unclear outcomes: if a response is lost, the transaction is pending, and the PSP must check the status with NPCI rather than retrying the payment. Reconciliation with NPCI and banks settles any mismatches."
+    },
+    {
+      "question": "How do you implement a distributed lock, and what can go wrong?",
+      "topic": "Distributed Systems",
+      "answer": "A distributed lock ensures only one process across many machines does something at a time, such as processing a particular transaction.\n\nA common implementation uses Redis: SET key owner-id NX PX 30000 acquires the lock only if it doesn't exist, with an expiry so a crashed holder doesn't block others forever. Release it with a script that deletes the key only if the owner ID matches, so you never release someone else's lock. ZooKeeper or etcd provide stronger guarantees using consensus.\n\nWhat can go wrong: a process can pause, for example during a long garbage collection, past the lock's expiry, then continue believing it still holds the lock. The fix is fencing tokens: each lock acquisition returns an increasing number, and the resource rejects writes with an older token.\n\nWhere possible, prefer database constraints or idempotency over locks."
+    },
+    {
+      "question": "What is consistent hashing, and why is it useful?",
+      "topic": "Distributed Systems",
+      "answer": "With simple hashing, key → hash % N servers, changing N remaps almost every key, which is disastrous for caches and partitioned data.\n\nConsistent hashing places servers and keys on a ring of hash values. Each key belongs to the first server clockwise from it. When a server is added or removed, only the keys between it and its neighbour move, roughly 1/N of the keys.\n\nWith few servers, the ring can be unbalanced, so each physical server is given many virtual nodes at different positions, spreading load evenly and letting more powerful servers take more virtual nodes.\n\nIt's used in distributed caches, databases like Cassandra and DynamoDB, and load balancers that need sticky routing."
+    },
+    {
+      "question": "How does ConcurrentHashMap achieve thread safety, and how do you size a thread pool?",
+      "topic": "Java Concurrency",
+      "answer": "ConcurrentHashMap allows concurrent reads without locking, and since Java 8 locks only individual buckets for writes, using CAS operations when a bucket is empty. Many threads can write to different buckets simultaneously, unlike a synchronized map with one global lock. Compound operations should use atomic methods such as computeIfAbsent or merge, since a separate get then put is not atomic.\n\nThread pool sizing depends on the work. For CPU-bound work, about the number of cores is right; more threads just add context switching. For I/O-bound work, threads spend time waiting, so more threads help: roughly cores × (1 + wait time / compute time).\n\nAlways use bounded queues and a rejection policy, so overload produces fast failures instead of unbounded memory growth, and measure under realistic load."
+    },
+    {
+      "question": "How should you implement retries for calls to other services?",
+      "topic": "Reliability",
+      "answer": "Retry only failures that are likely temporary, such as timeouts, connection errors and 503s, not validation errors like 400s.\n\nUse exponential backoff, waiting longer after each attempt, and add random jitter so many clients retrying at once don't hit the service in synchronised waves. Cap the number of attempts and the total time.\n\nRetries are only safe for idempotent operations. For payments, use idempotency keys, or check the status of the original request before retrying, because a timeout doesn't mean the request failed.\n\nCombine retries with circuit breakers: when a service is clearly down, stop retrying for a while. Avoid retries at many layers at once, since retries multiply: three layers with three retries each can turn one request into 27."
+    },
+    {
+      "question": "What is replication lag, and how do you handle read-your-writes consistency?",
+      "topic": "Databases",
+      "answer": "With asynchronous replication, writes go to the primary and are copied to replicas shortly after. Reads from a replica can return stale data during this lag, which is usually milliseconds but can be seconds under heavy load.\n\nThe classic problem: a user completes a payment, then their transaction history, read from a replica, doesn't show it yet, and they panic.\n\nSolutions: read the user's own recent data from the primary, for example for a short time after they write; track the position of the user's last write and only read from replicas that have caught up to it; or have the client show the new transaction optimistically.\n\nMonitor replication lag, and remove replicas that fall too far behind from the read pool."
+    },
+    {
+      "question": "What is event sourcing, and when would you use it?",
+      "topic": "Architecture",
+      "answer": "In event sourcing, you store every state change as an immutable event, such as WalletCredited or WalletDebited, instead of storing only the current state. The current state is derived by replaying events, usually with periodic snapshots for speed.\n\nBenefits: a complete audit trail, the ability to reconstruct the state at any point in time, and easy creation of new read models by replaying events. That fits financial domains well, where history and auditability matter.\n\nCosts: more complexity, schema changes to events must be handled carefully, and queries usually need separate read models built from the events (CQRS), which are eventually consistent.\n\nUse it where history is part of the domain, such as ledgers and wallets, not for simple CRUD data."
+    },
+    {
+      "question": "How do you secure communication between internal services?",
+      "topic": "Security",
+      "answer": "Don't assume the internal network is safe; apply zero-trust principles.\n\nEncrypt all traffic with TLS, and use mutual TLS so both sides prove their identity with certificates. A service mesh can manage certificates and rotation automatically.\n\nFor authorisation, services pass signed tokens, such as JWTs issued by an internal identity service, carrying the calling service's identity and, where relevant, the end user's. Each service checks that the caller is allowed to perform the action.\n\nStore secrets in a secrets manager, never in code or config files, and rotate them regularly. Apply least privilege to database access.\n\nLog and monitor service-to-service calls to detect unusual patterns, which matters a lot in payments."
+    }
+  ],
+  "tips": [
+    "Learn how UPI works end to end, including pending states and reconciliation.",
+    "Understand distributed locks, consistent hashing and replication deeply.",
+    "Revise Java concurrency: thread pools, ConcurrentHashMap and the memory model.",
+    "Always discuss failure modes and how your design handles them.",
+    "Think about security and auditability, which are essential in fintech.",
+    "Prepare detailed stories about systems you've built and scaled."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}

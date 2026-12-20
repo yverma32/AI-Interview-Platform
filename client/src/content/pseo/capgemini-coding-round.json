@@ -1,0 +1,69 @@
+{
+  "slug": "capgemini-coding-round",
+  "company": "Capgemini",
+  "round": "Coding Round",
+  "roundType": "dsa",
+  "track": "service",
+  "title": "Capgemini Coding Round Questions & Solutions (2026)",
+  "description": "Capgemini coding questions for freshers — arrays, strings, bits and number problems — with clear approaches, complexity and edge cases for each.",
+  "intro": "Capgemini's coding questions are generally easy to moderate: array manipulation, strings, number logic and basic bit tricks. The difference between passing and failing is usually edge cases and choosing an O(n) approach over a nested loop.",
+  "process": [
+    "Coding is commonly part of the assessment for roles such as Senior Analyst, after the pseudocode and aptitude sections.",
+    "You typically get one or two problems in an online editor.",
+    "Common languages such as C, C++, Java and Python are available.",
+    "Solutions are evaluated on hidden test cases.",
+    "Interviewers may ask you to walk through your logic later."
+  ],
+  "questions": [
+    {
+      "question": "Sort an array containing only 0s, 1s and 2s in a single pass.",
+      "topic": "Arrays / Two Pointers",
+      "answer": "Use the Dutch National Flag algorithm with three pointers: low and mid start at 0, high at the end.\n\nWhile mid ≤ high: if arr[mid] is 0, swap it with arr[low] and move both low and mid forward. If it is 1, just move mid forward. If it is 2, swap it with arr[high] and move high back, but don't move mid, because the swapped-in value hasn't been checked yet.\n\nThis is O(n) time and O(1) space in one pass. Counting the 0s, 1s and 2s and rewriting the array also works in O(n), but takes two passes."
+    },
+    {
+      "question": "Move all zeros to the end of an array while keeping the order of the other elements.",
+      "topic": "Arrays / Two Pointers",
+      "answer": "Keep a write pointer starting at 0. Scan the array, and every time you see a non-zero element, write it at the write pointer and advance the pointer. After the scan, fill the rest of the array from the write pointer onward with zeros.\n\nThis is O(n) time and O(1) space, and it preserves the relative order of non-zero elements.\n\nFor [0, 1, 0, 3, 12], the non-zeros are written as [1, 3, 12], then two zeros fill the end, giving [1, 3, 12, 0, 0]. Shifting elements left each time you find a zero is O(n²)."
+    },
+    {
+      "question": "Find the longest common prefix among an array of strings.",
+      "topic": "Strings",
+      "answer": "Take the first string as the candidate prefix. For each other string, while it doesn't start with the prefix, shorten the prefix by one character from the end. If the prefix becomes empty, return an empty string.\n\nAn alternative is vertical scanning: compare the characters at index 0 of all strings, then index 1, and stop at the first mismatch or at the end of the shortest string.\n\nBoth run in O(S) time, where S is the total number of characters. For [\"flower\", \"flow\", \"flight\"] the answer is \"fl\". Handle an empty array by returning an empty string."
+    },
+    {
+      "question": "Check whether a number is a palindrome without converting it to a string.",
+      "topic": "Math",
+      "answer": "Reverse the number arithmetically: start with reversed = 0, and while the number is greater than 0, set reversed = reversed × 10 + number % 10 and divide the number by 10. Compare the reversed value with a saved copy of the original.\n\nThis is O(d) time for d digits and O(1) space.\n\nNegative numbers are not palindromes because of the minus sign. To avoid overflow on large inputs, you can reverse only half the digits: stop when the reversed half is greater than or equal to the remaining number, then compare them, allowing for the middle digit when the length is odd."
+    },
+    {
+      "question": "Count the number of set bits (1s) in the binary representation of a number.",
+      "topic": "Bit Manipulation",
+      "answer": "The simple method checks the last bit with n & 1, adds it to a count and shifts n right, repeating until n is 0. That takes one step per bit.\n\nBrian Kernighan's trick is faster: n & (n − 1) clears the lowest set bit. Count how many times you can do this before n becomes 0. It takes one step per set bit.\n\nFor 13 (binary 1101): 13 & 12 = 12, 12 & 11 = 8, 8 & 7 = 0, so there are 3 set bits. Most languages also have a built-in, such as Integer.bitCount in Java, but interviewers usually want the manual method."
+    },
+    {
+      "question": "Find the maximum product of any two numbers in an array.",
+      "topic": "Arrays",
+      "answer": "The trap is negative numbers: the two most negative numbers can give the largest product. In [−10, −3, 5, 6], the answer is (−10) × (−3) = 30, not 5 × 6.\n\nIn one pass, track the two largest and the two smallest values. The answer is the larger of (largest × second largest) and (smallest × second smallest).\n\nThis is O(n) time and O(1) space. Sorting and comparing the same two products also works in O(n log n). Use a long for the product if the values can be large."
+    },
+    {
+      "question": "Find the sum of all prime numbers between two numbers a and b.",
+      "topic": "Math",
+      "answer": "For a small range, check each number for primality by trial division up to its square root and add the primes. Remember that 1 is not prime and 2 is the only even prime.\n\nFor a large range or many queries, use the Sieve of Eratosthenes up to b, then sum the primes in [a, b]. The sieve costs O(b log log b) time once.\n\nFor a = 10 and b = 20, the primes are 11, 13, 17 and 19, so the sum is 60. Use a long for the sum, and clarify whether the range includes its endpoints."
+    },
+    {
+      "question": "Print the frequency of each element in an array, in order of first appearance.",
+      "topic": "Hashing",
+      "answer": "Use a hash map that preserves insertion order, such as LinkedHashMap in Java or a regular dict in Python 3.7+. For each element, increment its count. Then print each key with its count.\n\nThis is O(n) time and O(k) space for k distinct elements.\n\nIf the values are small non-negative integers, an int array of counts is faster, but then you need a separate pass over the original array to print in order of first appearance, skipping elements already printed. Using a plain HashMap prints in an unpredictable order, which fails tests that expect a specific order."
+    }
+  ],
+  "tips": [
+    "Practise two-pointer techniques; many Capgemini problems are array rearrangements.",
+    "Watch for negative numbers in product and sum problems.",
+    "Learn basic bit tricks such as n & (n − 1), checking odd/even with n & 1 and XOR properties.",
+    "Check the expected output order carefully, especially for frequency problems.",
+    "Test with empty input, a single element and large values.",
+    "Keep your code readable; you may need to explain it in the interview."
+  ],
+  "updated": "2026-12-20",
+  "reviewed": true
+}
