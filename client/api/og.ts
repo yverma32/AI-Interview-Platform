@@ -1,9 +1,8 @@
 import { ImageResponse } from '@vercel/og';
 
-// Vercel Edge Function: GET /api/og?score=8.2&round=System%20Design&persona=Priya → 1200x630 PNG.
+// Vercel Node function (edge bundle exceeds the 1 MB Hobby limit): GET /api/og?score=8.2&round=System%20Design&persona=Priya → 1200x630 PNG.
 // Used as og:image by the API's share page (ShareController) so LinkedIn shows the actual score.
 // Inputs are validated/whitelisted so nobody can render arbitrary text on our domain.
-export const config = { runtime: 'edge' };
 
 const PERSONAS = new Set(['Alex', 'Priya', 'Rohan', 'Ananya', 'Vikram']);
 
@@ -21,7 +20,7 @@ export function parseParams(url: string) {
   return { score, round, persona };
 }
 
-export default function handler(req: Request) {
+export function GET(req: Request) {
   const { score, round, persona } = parseParams(req.url);
   const subtitle = `${round} mock interview${persona ? ` with ${persona}` : ''}`;
 
